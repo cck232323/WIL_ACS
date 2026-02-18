@@ -1,0 +1,4 @@
+project_id = "jixfdcobltghgkffwahr"
+
+[functions.seed-sample-activities]
+verify_jwt = true

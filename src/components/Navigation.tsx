@@ -1,0 +1,164 @@
+import { Button } from "@/components/ui/button";
+import { Heart, Menu, X, User, Users } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import AuthModal from "./AuthModal";
+import NotificationDropdown from "./NotificationDropdown";
+
+const Navigation = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user } = useAuth();
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-card">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="flex justify-between items-center h-16">
+          <Link to="/" className="flex items-center space-x-2">
+            <div className="gradient-accent rounded-full p-2">
+              <Heart className="w-6 h-6 text-white" />
+            </div>
+            <span className="text-2xl font-bold text-foreground">Petamant</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="/#activities" className="text-foreground hover:text-primary transition-smooth">
+              Activities
+            </a>
+            <Link to="/groups" className="text-foreground hover:text-primary transition-smooth">
+              Groups
+            </Link>
+            {user && (
+              <>
+                <Link to="/pets" className="text-foreground hover:text-primary transition-smooth">
+                  My Pets
+                </Link>
+                <Link to="/profile" className="text-foreground hover:text-primary transition-smooth">
+                  My Profile
+                </Link>
+              </>
+            )}
+            <Link to="/for-merchants" className="text-foreground hover:text-primary transition-smooth">
+              For Merchants
+            </Link>
+            <a href="#" className="text-foreground hover:text-primary transition-smooth">
+              About
+            </a>
+          </nav>
+
+          <div className="hidden md:flex items-center space-x-4">
+            {user ? (
+              <div className="flex items-center gap-3">
+                <NotificationDropdown />
+                <Link to="/profile">
+                  <Button variant="pet" className="transition-smooth flex items-center gap-2">
+                    <User className="w-4 h-4" />
+                    Profile
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <>
+                <AuthModal>
+                  <Button variant="outline" className="transition-smooth">
+                    Sign In
+                  </Button>
+                </AuthModal>
+                <AuthModal>
+                  <Button variant="pet" className="transition-smooth">
+                    Join Now
+                  </Button>
+                </AuthModal>
+              </>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 md:hidden">
+            {user && <NotificationDropdown />}
+            <Button 
+              variant="ghost" 
+              size="icon"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </Button>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden py-4 border-t border-border">
+            <div className="px-4 py-2 space-y-3">
+              <a 
+                href="/#activities" 
+                className="block text-foreground hover:text-primary transition-smooth"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Activities
+              </a>
+              <Link 
+                to="/groups" 
+                className="block text-foreground hover:text-primary transition-smooth"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Groups
+              </Link>
+              {user && (
+                <>
+                  <Link 
+                    to="/pets" 
+                    className="block text-foreground hover:text-primary transition-smooth"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    My Pets
+                  </Link>
+                  <Link 
+                    to="/profile" 
+                    className="block text-foreground hover:text-primary transition-smooth"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    My Profile
+                  </Link>
+                </>
+              )}
+              <Link 
+                to="/for-merchants" 
+                className="block text-foreground hover:text-primary transition-smooth"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                For Merchants
+              </Link>
+              <a href="#" className="block text-foreground hover:text-primary transition-smooth">
+                About
+              </a>
+              <div className="pt-3 space-y-2">
+                {user ? (
+                  <Link to="/profile" onClick={() => setIsMenuOpen(false)}>
+                    <Button variant="pet" className="w-full transition-smooth flex items-center gap-2">
+                      <User className="w-4 h-4" />
+                      Profile
+                    </Button>
+                  </Link>
+                ) : (
+                  <>
+                    <AuthModal>
+                      <Button variant="outline" className="w-full transition-smooth">
+                        Sign In
+                      </Button>
+                    </AuthModal>
+                    <AuthModal>
+                      <Button variant="pet" className="w-full transition-smooth">
+                        Join Now
+                      </Button>
+                    </AuthModal>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default Navigation;
