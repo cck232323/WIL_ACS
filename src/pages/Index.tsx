@@ -1,9 +1,29 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import FeaturedActivities from "@/components/FeaturedActivities";
 import SEO from "@/components/SEO";
 
 const Index = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!location.hash) return;
+
+    const targetId = location.hash.replace("#", "");
+    const scrollToTarget = () => {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    scrollToTarget();
+    const timer = window.setTimeout(scrollToTarget, 100);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",

@@ -163,23 +163,23 @@ const ProfileView = () => {
           </Card>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Created Activities */}
+            {/* Created Campaigns */}
             <Card className="card-glass">
               <CardHeader>
                 <div className="flex justify-between items-center">
                   <CardTitle className="text-xl font-bold text-foreground">
-                    My Activities ({userActivities.length})
+                    My Campaigns ({userActivities.length})
                   </CardTitle>
                   <Dialog open={creatingActivity} onOpenChange={setCreatingActivity}>
                     <DialogTrigger asChild>
                       <Button variant="pet" size="sm" className="flex items-center gap-2">
                         <Plus className="w-4 h-4" />
-                        Create Activity
+                        Create Campaign
                       </Button>
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Create New Activity</DialogTitle>
+                        <DialogTitle>Create New Campaign</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-4">
                         <div>
@@ -188,7 +188,7 @@ const ProfileView = () => {
                             id="title"
                             value={activityForm.title}
                             onChange={(e) => setActivityForm({ ...activityForm, title: e.target.value })}
-                            placeholder="Activity title"
+                            placeholder="Campaign title"
                           />
                         </div>
                         <div>
@@ -197,7 +197,7 @@ const ProfileView = () => {
                             id="description"
                             value={activityForm.description}
                             onChange={(e) => setActivityForm({ ...activityForm, description: e.target.value })}
-                            placeholder="Activity description"
+                            placeholder="Campaign description"
                             rows={3}
                           />
                         </div>
@@ -216,7 +216,7 @@ const ProfileView = () => {
                             id="location"
                             value={activityForm.location}
                             onChange={(e) => setActivityForm({ ...activityForm, location: e.target.value })}
-                            placeholder="Activity location"
+                            placeholder="Campaign location"
                           />
                         </div>
                         {userMerchants.length > 0 && (
@@ -286,12 +286,12 @@ const ProfileView = () => {
                           images={activityForm.images}
                           onImagesChange={(images) => setActivityForm({ ...activityForm, images })}
                           maxImages={2}
-                          label="Activity Images (Optional)"
+                          label="Campaign Images (Optional)"
                           bucketName="activity-images"
                         />
                         
                         <Button onClick={handleCreateActivity} className="w-full">
-                          Create Activity
+                          Create Campaign
                         </Button>
                       </div>
                     </DialogContent>
@@ -301,8 +301,8 @@ const ProfileView = () => {
               <CardContent>
                 {userActivities.length === 0 ? (
                   <div className="text-center py-8">
-                    <p className="text-muted-foreground">No activities created yet</p>
-                    <p className="text-sm text-muted-foreground mt-2">Create your first activity to get started!</p>
+                    <p className="text-muted-foreground">No campaigns created yet</p>
+                    <p className="text-sm text-muted-foreground mt-2">Create your first campaign to get started!</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -480,12 +480,12 @@ const ProfileView = () => {
               </CardContent>
             </Card>
 
-            {/* Created Groups */}
+            {/* Created Communities */}
             <Card className="card-glass">
               <CardHeader>
                 <div className="flex justify-between items-center">
                   <CardTitle className="text-xl font-bold text-foreground">
-                    My Groups ({userGroups.length})
+                    My Communities ({userGroups.length})
                   </CardTitle>
                   <CreateGroupDialog
                     open={creatingGroup}
@@ -499,15 +499,15 @@ const ProfileView = () => {
                     onClick={() => setCreatingGroup(true)}
                   >
                     <Plus className="w-4 h-4" />
-                    Create Group
+                    Create Community
                   </Button>
                 </div>
               </CardHeader>
               <CardContent>
                 {userGroups.length === 0 ? (
                   <div className="text-center py-8">
-                    <p className="text-muted-foreground">No groups created yet</p>
-                    <p className="text-sm text-muted-foreground mt-2">Create your first group to get started!</p>
+                    <p className="text-muted-foreground">No communities created yet</p>
+                    <p className="text-sm text-muted-foreground mt-2">Create your first community to get started!</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -534,7 +534,7 @@ const ProfileView = () => {
                         <p className="text-sm text-muted-foreground mb-3">{group.description}</p>
                         <div className="flex flex-wrap gap-2 text-xs">
                           <Badge variant="outline" className="flex items-center gap-1 capitalize">
-                            {group.group_type} group
+                            {group.group_type} community
                           </Badge>
                           {(group.city || group.state) && (
                             <Badge variant="outline" className="flex items-center gap-1">
@@ -556,18 +556,18 @@ const ProfileView = () => {
               </CardContent>
             </Card>
 
-            {/* Registered Groups */}
+            {/* Joined Communities */}
             <Card className="card-glass">
               <CardHeader>
                 <CardTitle className="text-xl font-bold text-foreground">
-                  Registered Groups ({userGroupRegistrations.length})
+                  Joined Communities ({userGroupRegistrations.length})
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {userGroupRegistrations.length === 0 ? (
                   <div className="text-center py-8">
-                    <p className="text-muted-foreground">No group memberships yet</p>
-                    <p className="text-sm text-muted-foreground mt-2">Join some groups to get started!</p>
+                    <p className="text-muted-foreground">No community memberships yet</p>
+                    <p className="text-sm text-muted-foreground mt-2">Join some communities to get started!</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -579,7 +579,7 @@ const ProfileView = () => {
                       >
                         <div className="flex justify-between items-start mb-2">
                           <h4 className="font-semibold text-foreground">
-                            {membership.groups?.name || 'Unknown Group'}
+                            {membership.groups?.name || 'Unknown Community'}
                           </h4>
                           <Button
                             onClick={(e) => {
@@ -596,7 +596,7 @@ const ProfileView = () => {
                         <div className="flex flex-wrap gap-2 text-xs">
                           {membership.groups?.group_type && (
                             <Badge variant="outline" className="flex items-center gap-1 capitalize">
-                              {membership.groups.group_type} group
+                              {membership.groups.group_type} community
                             </Badge>
                           )}
                           {(membership.groups?.city || membership.groups?.state) && (
@@ -616,18 +616,18 @@ const ProfileView = () => {
               </CardContent>
             </Card>
 
-            {/* Registered Activities */}
+            {/* Registered Campaigns */}
             <Card className="card-glass">
               <CardHeader>
                 <CardTitle className="text-xl font-bold text-foreground">
-                  Registered Activities ({userRegistrations.length})
+                  Registered Campaigns ({userRegistrations.length})
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {userRegistrations.length === 0 ? (
                   <div className="text-center py-8">
                     <p className="text-muted-foreground">No registrations yet</p>
-                    <p className="text-sm text-muted-foreground mt-2">Join some activities to get started!</p>
+                    <p className="text-sm text-muted-foreground mt-2">Join some campaigns to get started!</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -639,7 +639,7 @@ const ProfileView = () => {
                       >
                         <div className="flex justify-between items-start mb-2">
                           <h4 className="font-semibold text-foreground">
-                            {registration.activities?.title || 'Unknown Activity'}
+                            {registration.activities?.title || 'Unknown Campaign'}
                           </h4>
                           <Button
                             onClick={(e) => {

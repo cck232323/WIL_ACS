@@ -418,7 +418,7 @@ const ActivityDetail = () => {
         <div className="flex justify-center items-center h-96">
           <div className="text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto"></div>
-            <p className="mt-4 text-muted-foreground">Loading activity...</p>
+            <p className="mt-4 text-muted-foreground">Loading campaign...</p>
           </div>
         </div>
       </div>
@@ -432,7 +432,7 @@ const ActivityDetail = () => {
         <div className="container mx-auto px-4 py-8">
           <Card className="card-glass text-center">
             <CardContent className="py-12">
-              <p className="text-muted-foreground text-lg">Activity not found</p>
+              <p className="text-muted-foreground text-lg">Campaign not found</p>
               <Link to="/activities">
               <Button variant="pet" className="mt-4">
                   Back to Campaigns
@@ -526,7 +526,7 @@ const ActivityDetail = () => {
                             <span className="text-green-700 font-medium text-sm">Already Registered</span>
                           </div>
                           <p className="text-xs text-muted-foreground text-center">
-                            To join another activity, cancel this registration in your profile first
+                            To join another campaign, cancel this registration in your profile first
                           </p>
                         </div>
                       ) : (
@@ -563,7 +563,7 @@ const ActivityDetail = () => {
                   <div className="gradient-accent rounded-full p-2">
                     <Users className="w-5 h-5 text-white" />
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">Registered Users</h2>
+                  <h2 className="text-2xl font-bold text-foreground">Registered Participants</h2>
                   <Badge variant="secondary" className="ml-auto">
                     {registeredUsers.length} {registeredUsers.length === 1 ? 'user' : 'users'}
                   </Badge>
@@ -576,8 +576,8 @@ const ActivityDetail = () => {
                 ) : registeredUsers.length === 0 ? (
                   <div className="text-center py-12 bg-secondary/20 rounded-2xl">
                     <Users className="w-12 h-12 text-muted-foreground mx-auto mb-3 opacity-50" />
-                    <p className="text-muted-foreground text-lg">No users registered yet</p>
-                    <p className="text-sm text-muted-foreground mt-2">Share this activity to get more participants!</p>
+                    <p className="text-muted-foreground text-lg">No participants registered yet</p>
+                    <p className="text-sm text-muted-foreground mt-2">Share this campaign to get more participants!</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">

@@ -14,41 +14,41 @@ interface PetCardProps {
 
 export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardProps) {
   const getAgeDisplay = () => {
-    if (!pet.age_years && !pet.age_months) return 'Age unknown';
+    if (!pet.age_years && !pet.age_months) return 'Timeline not specified';
     
     const years = pet.age_years || 0;
     const months = pet.age_months || 0;
     
-    if (years === 0) return `${months} months`;
-    if (months === 0) return `${years} years`;
-    return `${years}y ${months}m`;
+    if (years === 0) return `${months} mo active`;
+    if (months === 0) return `${years} yr active`;
+    return `${years}y ${months}m active`;
   };
 
   const getSizeDisplay = () => {
     const sizeMap = {
-      small: 'Small',
-      medium: 'Medium', 
-      large: 'Large',
-      extra_large: 'X-Large'
+      small: 'Local',
+      medium: 'Regional', 
+      large: 'Statewide',
+      extra_large: 'National'
     };
     return pet.size_category ? sizeMap[pet.size_category] : '';
   };
 
   const getVaccinationBadge = () => {
     const statusMap = {
-      up_to_date: { label: 'Vaccinated', variant: 'default' as const, icon: Shield },
-      partial: { label: 'Partial', variant: 'secondary' as const, icon: Shield },
-      overdue: { label: 'Overdue', variant: 'destructive' as const, icon: Shield },
-      unknown: { label: 'Unknown', variant: 'outline' as const, icon: Shield }
+      up_to_date: { label: 'Verified', variant: 'default' as const, icon: Shield },
+      partial: { label: 'Partially Verified', variant: 'secondary' as const, icon: Shield },
+      overdue: { label: 'Needs Update', variant: 'destructive' as const, icon: Shield },
+      unknown: { label: 'Not Set', variant: 'outline' as const, icon: Shield }
     };
     
     return pet.vaccination_status ? statusMap[pet.vaccination_status] : null;
   };
 
   const getGenderIcon = () => {
-    if (pet.gender === 'male') return '♂';
-    if (pet.gender === 'female') return '♀';
-    return '?';
+    if (pet.gender === 'male') return 'P';
+    if (pet.gender === 'female') return 'S';
+    return 'E';
   };
 
   return (
@@ -75,7 +75,7 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
               </h3>
               <p className="text-sm text-muted-foreground flex items-center gap-2">
                 <Crown className="w-4 h-4 text-pet-coral" />
-                {pet.breed || 'Mixed breed'} • {getAgeDisplay()}
+                {pet.breed || 'General issue'} • {getAgeDisplay()}
               </p>
             </div>
           </div>
@@ -113,7 +113,7 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
           )}
           {pet.weight_kg && (
             <Badge variant="outline" className="text-xs bg-pet-sage/10 text-pet-sage border-pet-sage/20">
-              {pet.weight_kg}kg
+              Priority {pet.weight_kg}
             </Badge>
           )}
         </div>
@@ -142,15 +142,15 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
         <div className="grid grid-cols-3 gap-2">
           <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-pet-coral/10 to-pet-orange/10">
             <Heart className={`h-5 w-5 mb-1 ${pet.is_friendly_with_dogs ? 'text-pet-coral' : 'text-gray-300'}`} />
-            <span className="text-xs font-medium">Dogs</span>
+            <span className="text-xs font-medium">NGOs</span>
           </div>
           <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-pet-blue/10 to-pet-ocean/10">
             <Heart className={`h-5 w-5 mb-1 ${pet.is_friendly_with_cats ? 'text-pet-blue' : 'text-gray-300'}`} />
-            <span className="text-xs font-medium">Cats</span>
+            <span className="text-xs font-medium">SMBs</span>
           </div>
           <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-pet-sage/10 to-pet-cream/10">
             <Heart className={`h-5 w-5 mb-1 ${pet.is_friendly_with_children ? 'text-pet-sage' : 'text-gray-300'}`} />
-            <span className="text-xs font-medium">Kids</span>
+            <span className="text-xs font-medium">Families</span>
           </div>
         </div>
 
@@ -159,7 +159,7 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Star className="w-4 h-4 text-pet-orange" />
-              <p className="text-xs font-medium text-foreground">Personality</p>
+              <p className="text-xs font-medium text-foreground">Focus Tags</p>
             </div>
             <div className="flex flex-wrap gap-1">
               {pet.personality_traits.slice(0, 3).map((trait, index) => (
@@ -179,7 +179,7 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
         {/* Medical Notes */}
         {pet.medical_notes && (
           <div className="bg-secondary/10 rounded-lg p-3">
-            <p className="text-xs font-medium text-foreground mb-1">Medical Notes</p>
+            <p className="text-xs font-medium text-foreground mb-1">Action Notes</p>
             <p className="text-xs text-muted-foreground line-clamp-2">
               {pet.medical_notes}
             </p>

@@ -24,7 +24,7 @@ export class PetService {
       if (error) throw error;
       return pet as Pet;
     } catch (error: any) {
-      throw new AppError(error.message || '创建宠物档案失败', error.code);
+      throw new AppError(error.message || 'Failed to create cause profile', error.code);
     }
   }
 
@@ -46,7 +46,7 @@ export class PetService {
       if (error) throw error;
       return (pets || []) as Pet[];
     } catch (error: any) {
-      throw new AppError(error.message || '获取宠物列表失败', error.code);
+      throw new AppError(error.message || 'Failed to load cause profiles', error.code);
     }
   }
 
@@ -66,11 +66,11 @@ export class PetService {
         .single();
 
       if (error) throw error;
-      if (!pet) throw new Error('宠物不存在');
+      if (!pet) throw new Error('Cause profile not found');
       
       return pet as Pet;
     } catch (error: any) {
-      throw new AppError(error.message || '获取宠物详情失败', error.code);
+      throw new AppError(error.message || 'Failed to load cause profile', error.code);
     }
   }
 
@@ -92,11 +92,11 @@ export class PetService {
         .single();
 
       if (error) throw error;
-      if (!pet) throw new Error('宠物不存在或无权限修改');
+      if (!pet) throw new Error('Cause profile not found or access denied');
       
       return pet as Pet;
     } catch (error: any) {
-      throw new AppError(error.message || '更新宠物信息失败', error.code);
+      throw new AppError(error.message || 'Failed to update cause profile', error.code);
     }
   }
 
@@ -111,7 +111,7 @@ export class PetService {
 
       if (error) throw error;
     } catch (error: any) {
-      throw new AppError(error.message || '删除宠物档案失败', error.code);
+      throw new AppError(error.message || 'Failed to delete cause profile', error.code);
     }
   }
 
@@ -149,7 +149,7 @@ export class PetService {
       if (error) throw error;
       return (pets || []) as Partial<Pet>[];
     } catch (error: any) {
-      throw new AppError(error.message || '搜索宠物失败', error.code);
+      throw new AppError(error.message || 'Failed to search cause profiles', error.code);
     }
   }
 
@@ -174,7 +174,7 @@ export class PetService {
       if (error) throw error;
       return (pets || []) as Partial<Pet>[];
     } catch (error: any) {
-      throw new AppError(error.message || '获取兼容宠物失败', error.code);
+      throw new AppError(error.message || 'Failed to load compatibility profiles', error.code);
     }
   }
 }

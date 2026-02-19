@@ -23,7 +23,7 @@ const PLANS: Plan[] = [
     note: "For trying the platform",
     highlights: [
       "Create a merchant profile",
-      "Publish free activities",
+      "Publish free campaigns",
       "Basic registration management",
     ],
   },
@@ -33,8 +33,8 @@ const PLANS: Plan[] = [
     note: "Best for growing businesses",
     popular: true,
     highlights: [
-      "Publish paid activities (Phase 2)",
-      "Unlimited activities",
+      "Publish paid campaigns (Phase 2)",
+      "Unlimited campaigns",
       "Merchant dashboard analytics",
       "Priority review",
       "Support email access",
@@ -61,8 +61,8 @@ export default function Pricing() {
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/20">
       <SEO
         title="Pricing"
-        description="Simple pricing for pet businesses. Start free, upgrade when you’re ready."
-        keywords="pricing, pet events platform, merchant subscription"
+        description="Simple pricing for social impact organisations and small businesses. Start free, upgrade when you’re ready."
+        keywords="pricing, social campaign platform, merchant subscription"
         type="website"
       />
       <Navigation />

@@ -17,7 +17,7 @@ const NearbyActivities = () => {
       <div className="flex items-center gap-3 mb-6">
         <Navigation className="w-6 h-6 text-pet-blue" />
         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-          Nearby Activities
+          Nearby Campaigns
         </h2>
       </div>
       

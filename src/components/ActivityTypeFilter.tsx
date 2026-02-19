@@ -22,7 +22,7 @@ const ActivityTypeFilter = ({
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div>
-        <label className="text-sm font-medium mb-2 block">Activity Type</label>
+        <label className="text-sm font-medium mb-2 block">Campaign Type</label>
         <Select value={selectedType || undefined} onValueChange={(value) => onTypeChange(value === "all" ? "" : value)}>
           <SelectTrigger>
             <SelectValue placeholder="All Types" />

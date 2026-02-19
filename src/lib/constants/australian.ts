@@ -49,20 +49,20 @@ export const AUSTRALIAN_CITIES = [
 
 // Activity Types
 export const ACTIVITY_TYPES = [
-  { value: 'dog_park', label: '🐕 Dog Park', description: 'Off-leash dog park meetup' },
-  { value: 'beach', label: '🏖️ Beach Walk', description: 'Beach activities and swimming' },
-  { value: 'park', label: '🌳 Park Walk', description: 'General park walk or picnic' },
-  { value: 'trail', label: '🥾 Bush Trail', description: 'Hiking or bush walking' },
-  { value: 'cafe', label: '☕ Pet-Friendly Cafe', description: 'Social meetup at cafe' },
-  { value: 'indoor', label: '🏠 Indoor Activity', description: 'Indoor pet-friendly venue' },
-  { value: 'event', label: '🎉 Special Event', description: 'Pet shows, festivals, competitions' },
-  { value: 'other', label: '📍 Other', description: 'Other pet activities' },
+  { value: 'dog_park', label: '📣 Community Rally', description: 'Public awareness rally or grassroots mobilisation' },
+  { value: 'beach', label: '🌊 Coastal Clean-Up', description: 'Beach and waterway restoration action' },
+  { value: 'park', label: '🌳 Public Park Outreach', description: 'Open-air outreach, stalls, or local awareness sessions' },
+  { value: 'trail', label: '🚶 Street Canvassing', description: 'Neighbourhood walk, canvassing, or advocacy route' },
+  { value: 'cafe', label: '☕ Small Business Meetup', description: 'Networking with local business owners and partners' },
+  { value: 'indoor', label: '🏛️ Town Hall Session', description: 'Indoor forum, workshop, or policy briefing' },
+  { value: 'event', label: '🎉 Signature Campaign Event', description: 'Major social impact event or public program' },
+  { value: 'other', label: '📍 Other Initiative', description: 'Other social campaign activity' },
 ] as const;
 
 // Group Types
 export const GROUP_TYPES = [
-  { value: 'breed', label: '🐶 Breed Specific', description: 'Groups for specific dog breeds' },
-  { value: 'activity', label: '🎾 Activity Based', description: 'Groups focused on specific activities' },
-  { value: 'location', label: '📍 Location Based', description: 'Local community groups' },
-  { value: 'general', label: '👥 General', description: 'General pet owner groups' },
+  { value: 'breed', label: '🎯 Issue Focused', description: 'Communities dedicated to a specific social issue' },
+  { value: 'activity', label: '🛠️ Action Focused', description: 'Groups organised around campaign methods and activities' },
+  { value: 'location', label: '📍 Location Based', description: 'Local communities by city, suburb, or region' },
+  { value: 'general', label: '👥 General Advocacy', description: 'Broad communities for civic engagement and awareness' },
 ] as const;

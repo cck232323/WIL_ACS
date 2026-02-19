@@ -22,10 +22,10 @@ interface PetRestrictionFieldsProps {
 }
 
 const PET_SIZES = [
-  { value: 'small', label: 'Small (< 10kg)' },
-  { value: 'medium', label: 'Medium (10-25kg)' },
-  { value: 'large', label: 'Large (25-45kg)' },
-  { value: 'extra_large', label: 'Extra Large (> 45kg)' },
+  { value: 'small', label: 'Local Scope' },
+  { value: 'medium', label: 'Regional Scope' },
+  { value: 'large', label: 'Statewide Scope' },
+  { value: 'extra_large', label: 'National Scope' },
 ];
 
 export function PetRestrictionFields({
@@ -48,16 +48,16 @@ export function PetRestrictionFields({
     <div className="space-y-6 p-6 bg-gradient-to-br from-pet-sage/5 to-pet-blue/5 rounded-xl border border-pet-sage/20">
       <div className="space-y-2">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          📋 Participation Requirements & Safety Settings
+          📋 Participation Requirements & Quality Settings
         </h3>
         <p className="text-sm text-muted-foreground">
-          Set requirements to ensure a safe and compatible environment for all participants
+          Set clear criteria so participants understand fit, readiness, and collaboration expectations
         </p>
       </div>
 
-      {/* Allowed Pet Sizes */}
+      {/* Participation scope */}
       <div className="space-y-3">
-        <Label className="text-base">Allowed Pet Sizes (Leave empty for all sizes)</Label>
+        <Label className="text-base">Participation Scope (Leave empty for all scopes)</Label>
         <div className="flex flex-wrap gap-2">
           {PET_SIZES.map((size) => (
             <Badge
@@ -79,29 +79,29 @@ export function PetRestrictionFields({
         </div>
       </div>
 
-      {/* Vaccination Requirement */}
+      {/* Evidence requirement */}
       <div className="space-y-2">
         <Label htmlFor="vaccination_requirement" className="text-base">
-          Vaccination Requirement
+          Evidence Requirement
         </Label>
         <Select
           value={requiredVaccinationStatus}
           onValueChange={onRequiredVaccinationStatusChange}
         >
           <SelectTrigger id="vaccination_requirement">
-            <SelectValue placeholder="Select vaccination requirement" />
+            <SelectValue placeholder="Select requirement level" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="not_required">Not Required</SelectItem>
-            <SelectItem value="up_to_date">Up-to-date Vaccinations Required</SelectItem>
-            <SelectItem value="partial">Partial Vaccinations Acceptable</SelectItem>
+            <SelectItem value="not_required">No Additional Verification</SelectItem>
+            <SelectItem value="up_to_date">Verified Campaign Brief Required</SelectItem>
+            <SelectItem value="partial">Preliminary Brief Acceptable</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
-      {/* Social Requirements */}
+      {/* Collaboration preferences */}
       <div className="space-y-3">
-        <Label className="text-base">Social Behavior Requirements</Label>
+        <Label className="text-base">Collaboration Preferences</Label>
         <div className="space-y-3">
           <div className="flex items-center space-x-3">
             <Checkbox
@@ -118,7 +118,7 @@ export function PetRestrictionFields({
               htmlFor="friendly_dogs"
               className="text-sm font-normal cursor-pointer"
             >
-              Must be friendly with other dogs
+              Must support cross-organisation collaboration
             </Label>
           </div>
 
@@ -137,7 +137,7 @@ export function PetRestrictionFields({
               htmlFor="friendly_cats"
               className="text-sm font-normal cursor-pointer"
             >
-              Must be friendly with cats
+              Must support small-business collaboration
             </Label>
           </div>
 
@@ -156,7 +156,7 @@ export function PetRestrictionFields({
               htmlFor="friendly_children"
               className="text-sm font-normal cursor-pointer"
             >
-              Must be friendly with children
+              Must include family-accessible participation
             </Label>
           </div>
         </div>
@@ -164,9 +164,9 @@ export function PetRestrictionFields({
 
       <div className="p-4 bg-pet-orange/5 border border-pet-orange/20 rounded-lg">
         <p className="text-sm text-muted-foreground">
-          <strong className="text-pet-orange">⚠️ Liability Notice:</strong> As the organizer, you are responsible for
-          setting appropriate safety requirements. These settings help participants understand if they are
-          suitable, but ultimate responsibility for safety rests with you.
+          <strong className="text-pet-orange">⚠️ Responsibility Notice:</strong> As the organizer, you are responsible for
+          setting accurate campaign requirements. These settings guide participant expectations, but final
+          responsibility for safety and compliance remains with your team.
         </p>
       </div>
     </div>

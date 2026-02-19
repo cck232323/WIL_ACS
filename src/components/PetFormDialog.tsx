@@ -16,7 +16,7 @@ import { PetService } from '@/lib/services/PetService';
 import { Pet, CreatePetDTO, UpdatePetDTO } from '@/lib/types/entities';
 
 const petFormSchema = z.object({
-  name: z.string().min(1, 'Please enter pet name'),
+  name: z.string().min(1, 'Please enter a cause name'),
   breed: z.string().optional(),
   age_years: z.number().min(0).max(30).optional(),
   age_months: z.number().min(0).max(11).optional(),
@@ -130,14 +130,14 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
         // 更新宠物
         await PetService.updatePet(pet.id, petData as UpdatePetDTO, user.id);
         toast({
-          title: 'Pet Updated',
+          title: 'Cause Updated',
           description: `Successfully updated "${data.name}"`,
         });
       } else {
         // Create new pet
         await PetService.createPet(petData as CreatePetDTO, user.id);
         toast({
-          title: 'Pet Added',
+          title: 'Cause Added',
           description: `Successfully added "${data.name}"`,
         });
       }
@@ -148,7 +148,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{pet ? 'Edit Pet Information' : 'Add New Pet'}</DialogTitle>
+          <DialogTitle>{pet ? 'Edit Cause Profile' : 'Add New Cause Profile'}</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
@@ -160,9 +160,9 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="name"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Pet Name *</FormLabel>
+                  <FormLabel>Cause Name *</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter your pet's name" {...field} />
+                    <Input placeholder="Enter your cause name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -174,9 +174,9 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="breed"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Breed</FormLabel>
+                  <FormLabel>Issue Category</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g., Golden Retriever, Persian Cat" {...field} />
+                    <Input placeholder="e.g., Climate Action, Digital Inclusion, Mental Health" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -188,17 +188,17 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="gender"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Gender</FormLabel>
+                  <FormLabel>Focus Tier</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select gender" />
+                        <SelectValue placeholder="Select focus tier" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="male">Male</SelectItem>
-                      <SelectItem value="female">Female</SelectItem>
-                      <SelectItem value="unknown">Unknown</SelectItem>
+                      <SelectItem value="male">Primary</SelectItem>
+                      <SelectItem value="female">Supporting</SelectItem>
+                      <SelectItem value="unknown">Exploratory</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -211,18 +211,18 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="size_category"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Size</FormLabel>
+                  <FormLabel>Scope</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select size" />
+                        <SelectValue placeholder="Select scope" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="small">Small</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="large">Large</SelectItem>
-                      <SelectItem value="extra_large">Extra Large</SelectItem>
+                      <SelectItem value="small">Local</SelectItem>
+                      <SelectItem value="medium">Regional</SelectItem>
+                      <SelectItem value="large">Statewide</SelectItem>
+                      <SelectItem value="extra_large">National</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -235,7 +235,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="age_years"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Age (Years)</FormLabel>
+                  <FormLabel>Duration (Years)</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
@@ -254,7 +254,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
               name="age_months"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Age (Months)</FormLabel>
+                  <FormLabel>Duration (Months)</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
@@ -273,12 +273,12 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="weight_kg"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Weight (kg)</FormLabel>
+                  <FormLabel>Priority Score</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       step="0.1"
-                      placeholder="0.0"
+                      placeholder="e.g., 80"
                       {...field}
                       onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
                     />
@@ -293,17 +293,17 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 name="vaccination_status"
                 render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Vaccination Status</FormLabel>
+                  <FormLabel>Verification Status</FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select vaccination status" />
+                        <SelectValue placeholder="Select verification status" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="up_to_date">Up to Date</SelectItem>
-                      <SelectItem value="partial">Partial</SelectItem>
-                      <SelectItem value="overdue">Overdue</SelectItem>
+                      <SelectItem value="up_to_date">Verified</SelectItem>
+                      <SelectItem value="partial">Partially Verified</SelectItem>
+                      <SelectItem value="overdue">Needs Update</SelectItem>
                       <SelectItem value="unknown">Unknown</SelectItem>
                     </SelectContent>
                   </Select>
@@ -319,10 +319,10 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
               name="personality_traits"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Personality Traits</FormLabel>
+                  <FormLabel>Focus Tags</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="e.g., Playful, Gentle, Smart (comma separated)"
+                      placeholder="e.g., Policy Reform, Youth Programs, Community Safety (comma separated)"
                       {...field}
                     />
                   </FormControl>
@@ -331,9 +331,9 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
               )}
             />
 
-            {/* Friendliness */}
+            {/* Collaboration preferences */}
             <div className="space-y-3">
-              <FormLabel>Friendliness</FormLabel>
+              <FormLabel>Collaboration Preferences</FormLabel>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <FormField
                   control={form.control}
@@ -347,7 +347,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                         />
                       </FormControl>
                       <div className="space-y-1 leading-none">
-                        <FormLabel>Friendly with Dogs</FormLabel>
+                        <FormLabel>Open to NGO Partnerships</FormLabel>
                       </div>
                     </FormItem>
                   )}
@@ -365,7 +365,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                         />
                       </FormControl>
                       <div className="space-y-1 leading-none">
-                        <FormLabel>Friendly with Cats</FormLabel>
+                        <FormLabel>Open to Small-Business Partnerships</FormLabel>
                       </div>
                     </FormItem>
                   )}
@@ -383,7 +383,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                         />
                       </FormControl>
                       <div className="space-y-1 leading-none">
-                        <FormLabel>Friendly with Children</FormLabel>
+                        <FormLabel>Family-Accessible Campaign Style</FormLabel>
                       </div>
                     </FormItem>
                   )}
@@ -391,16 +391,16 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
               </div>
             </div>
 
-            {/* Medical Notes */}
+            {/* Action Notes */}
             <FormField
               control={form.control}
               name="medical_notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Medical Notes</FormLabel>
+                  <FormLabel>Action Notes</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="e.g., Allergies, chronic conditions, special care requirements"
+                      placeholder="e.g., target outcomes, delivery constraints, stakeholder notes"
                       {...field}
                     />
                   </FormControl>
@@ -418,7 +418,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                   <FormLabel>Photo URL</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="https://example.com/pet-photo.jpg"
+                      placeholder="https://example.com/cause-image.jpg"
                       {...field}
                     />
                   </FormControl>
@@ -437,7 +437,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
                 Cancel
               </Button>
               <Button type="submit" disabled={loading} className="btn-pet">
-                {loading ? 'Saving...' : pet ? 'Update' : 'Add Pet'}
+                {loading ? 'Saving...' : pet ? 'Update' : 'Add Cause'}
               </Button>
             </div>
           </form>

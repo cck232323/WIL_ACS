@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Heart, PawPrint, Sparkles } from 'lucide-react';
+import { Plus, Heart, Globe, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
@@ -33,7 +33,7 @@ export default function Pets() {
       setPets(userPets);
     } catch (error: any) {
       toast({
-        title: 'Failed to fetch pets',
+        title: 'Failed to load causes',
         description: error.message,
         variant: 'destructive',
       });
@@ -55,18 +55,18 @@ export default function Pets() {
   const handleDeletePet = async (pet: Pet) => {
     if (!user) return;
     
-    if (!confirm(`Are you sure you want to delete "${pet.name}"?`)) return;
+    if (!confirm(`Are you sure you want to delete the cause profile "${pet.name}"?`)) return;
 
     try {
       await PetService.deletePet(pet.id, user.id);
       toast({
-        title: 'Pet deleted successfully',
-        description: `"${pet.name}" has been removed from your pets`,
+        title: 'Cause deleted successfully',
+        description: `"${pet.name}" has been removed from your causes`,
       });
       fetchUserPets();
     } catch (error: any) {
       toast({
-        title: 'Failed to delete pet',
+        title: 'Failed to delete cause',
         description: error.message,
         variant: 'destructive',
       });
@@ -111,7 +111,7 @@ export default function Pets() {
           <div className="flex justify-center mb-6">
             <div className="relative">
               <div className="gradient-accent rounded-full p-4 shadow-warm">
-                <PawPrint className="w-12 h-12 text-white" />
+                <Globe className="w-12 h-12 text-white" />
               </div>
               <div className="absolute -top-2 -right-2">
                 <Heart className="w-6 h-6 text-pet-coral animate-bounce" />
@@ -147,7 +147,7 @@ export default function Pets() {
           </div>
         ) : (
           <>
-            {/* Add Pet Button */}
+            {/* Add Cause Button */}
             <div className="flex justify-center mb-12">
               <Button 
                 onClick={handleAddPet} 
@@ -160,7 +160,7 @@ export default function Pets() {
               </Button>
             </div>
 
-            {/* Pets Grid */}
+            {/* Causes Grid */}
             <div className="responsive-grid-3 animate-slide-up">
               {pets.map((pet, index) => (
                 <div 

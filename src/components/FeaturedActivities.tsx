@@ -92,7 +92,7 @@ const FeaturedActivities = () => {
           </div>
         ) : activities.length === 0 ? (
           <div className="text-center py-12">
-            <p className="text-muted-foreground">No activities available yet. Be the first to create one!</p>
+            <p className="text-muted-foreground">No campaigns available yet. Be the first to create one!</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -178,7 +178,7 @@ const FeaturedActivities = () => {
           </div>
         )}
 
-        <div className="text-center mt-12">
+        <div id="view-all-campaigns" className="text-center mt-12 scroll-mt-24">
           <Link to="/activities">
             <Button variant="outline" size="lg" className="transition-bounce hover:shadow-card">
               View All Campaigns

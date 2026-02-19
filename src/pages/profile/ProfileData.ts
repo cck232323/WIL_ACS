@@ -345,7 +345,7 @@ export const useProfileData = () => {
     if (!activityForm.title || !activityForm.activity_date || !activityForm.location) {
       toast({
         title: "Validation Error",
-        description: "Title, date, and location are required",
+        description: "Campaign title, date, and location are required",
         variant: "destructive",
       });
       return;
@@ -356,7 +356,7 @@ export const useProfileData = () => {
     if (activityDate <= new Date()) {
       toast({
         title: "Validation Error",
-        description: "Activity date must be in the future",
+        description: "Campaign date must be in the future",
         variant: "destructive",
       });
       return;
@@ -376,7 +376,7 @@ export const useProfileData = () => {
     if (priceCents > 0 && !activityForm.merchant_id) {
       toast({
         title: "Merchant Required",
-        description: "Paid activities must be published under a merchant",
+        description: "Paid campaigns must be published under a merchant",
         variant: "destructive",
       });
       return;
@@ -434,7 +434,7 @@ export const useProfileData = () => {
 
       toast({
         title: "Success",
-        description: "Activity created successfully!",
+        description: "Campaign created successfully!",
       });
 
       setCreatingActivity(false);
@@ -459,14 +459,14 @@ export const useProfileData = () => {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to create activity",
+        description: error.message || "Failed to create campaign",
         variant: "destructive",
       });
     }
   };
 
   const handleDeleteActivity = async (activityId: string) => {
-    if (!user || !confirm('Are you sure you want to delete this activity?')) return;
+    if (!user || !confirm('Are you sure you want to delete this campaign?')) return;
 
     try {
       const { error } = await supabase
@@ -479,21 +479,21 @@ export const useProfileData = () => {
       
       toast({
         title: "Success",
-        description: "Activity deleted successfully!",
+        description: "Campaign deleted successfully!",
       });
       
       fetchUserData();
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to delete activity",
+        description: error.message || "Failed to delete campaign",
         variant: "destructive",
       });
     }
   };
 
   const handleDeleteGroup = async (groupId: string) => {
-    if (!user || !confirm('Are you sure you want to delete this group?')) return;
+    if (!user || !confirm('Are you sure you want to delete this community?')) return;
 
     try {
       const { error } = await supabase
@@ -506,21 +506,21 @@ export const useProfileData = () => {
 
       toast({
         title: "Success",
-        description: "Group deleted successfully!",
+        description: "Community deleted successfully!",
       });
 
       fetchUserData();
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to delete group",
+        description: error.message || "Failed to delete community",
         variant: "destructive",
       });
     }
   };
 
   const handleCancelRegistration = async (activityId: string) => {
-    if (!user || !confirm('Are you sure you want to cancel this registration? You can then join other activities.')) return;
+    if (!user || !confirm('Are you sure you want to cancel this registration? You can then join other campaigns.')) return;
 
     try {
       const { error } = await supabase
@@ -533,7 +533,7 @@ export const useProfileData = () => {
       
       toast({
         title: "Success", 
-        description: "Registration cancelled successfully! You can now join other activities.",
+        description: "Registration cancelled successfully! You can now join other campaigns.",
       });
       
       fetchUserData();
@@ -547,7 +547,7 @@ export const useProfileData = () => {
   };
 
   const handleLeaveGroup = async (groupId: string) => {
-    if (!user || !confirm('Are you sure you want to leave this group?')) return;
+    if (!user || !confirm('Are you sure you want to leave this community?')) return;
 
     try {
       const { error } = await supabase
@@ -560,14 +560,14 @@ export const useProfileData = () => {
 
       toast({
         title: "Success",
-        description: "You have left the group successfully!",
+        description: "You have left the community successfully!",
       });
 
       fetchUserData();
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to leave group",
+        description: error.message || "Failed to leave community",
         variant: "destructive",
       });
     }

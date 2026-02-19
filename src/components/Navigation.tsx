@@ -22,7 +22,7 @@ const Navigation = () => {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
-            <Link to="/#activities" className="text-foreground hover:text-primary transition-smooth">
+            <Link to="/#view-all-campaigns" className="text-foreground hover:text-primary transition-smooth">
               Campaigns
             </Link>
             <Link to="/groups" className="text-foreground hover:text-primary transition-smooth">
@@ -89,7 +89,7 @@ const Navigation = () => {
           <div className="md:hidden py-4 border-t border-border">
             <div className="px-4 py-2 space-y-3">
               <Link 
-                to="/#activities" 
+                to="/#view-all-campaigns" 
                 className="block text-foreground hover:text-primary transition-smooth"
                 onClick={() => setIsMenuOpen(false)}
               >

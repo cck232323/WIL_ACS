@@ -68,7 +68,7 @@ const ActivityRegistration = () => {
       if (isRegistered) {
         toast({
           title: "Already Registered",
-          description: "You have already registered for this activity.",
+          description: "You have already registered for this campaign.",
         });
         navigate(`/activities/${id}`);
         return;
@@ -77,7 +77,7 @@ const ActivityRegistration = () => {
     } catch (error: any) {
       toast({
         title: "Error",
-        description: error.message || "Failed to load activity details",
+        description: error.message || "Failed to load campaign details",
         variant: "destructive",
       });
       navigate("/activities");
@@ -98,7 +98,7 @@ const ActivityRegistration = () => {
     onSuccess: () => {
       navigate(`/activities/${id}`);
     },
-    successMessage: "Successfully registered for the activity!",
+    successMessage: "Successfully registered for the campaign!",
     debounceMs: 2000, // 更长的防抖时间用于注册
   });
 
@@ -109,7 +109,7 @@ const ActivityRegistration = () => {
     if (!formData.ownerName.trim()) {
       toast({
         title: "Validation Error",
-        description: "Owner name is required",
+        description: "Registrant name is required",
         variant: "destructive",
       });
       return;
@@ -171,7 +171,7 @@ const ActivityRegistration = () => {
         <div className="container mx-auto px-4 py-8">
           <Card className="card-glass text-center">
             <CardContent className="py-12">
-              <p className="text-muted-foreground text-lg">Activity not found</p>
+              <p className="text-muted-foreground text-lg">Campaign not found</p>
               <Link to="/activities">
               <Button variant="pet" className="mt-4">
                   Back to Campaigns
@@ -220,7 +220,7 @@ const ActivityRegistration = () => {
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="ownerName">Owner Name *</Label>
+                  <Label htmlFor="ownerName">Registrant Name *</Label>
                   <Input
                     id="ownerName"
                     name="ownerName"

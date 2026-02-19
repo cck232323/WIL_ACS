@@ -63,14 +63,14 @@ const ActivityMap = ({ latitude, longitude, location, title }: ActivityMapProps)
         },
       });
 
-      // Optional: Search for nearby dog parks
+      // Optional: Search for nearby community hubs
       const service = new window.google.maps.places.PlacesService(map);
       service.nearbySearch(
         {
           location: position,
           radius: 2000, // 2km radius
           type: 'park',
-          keyword: 'dog park',
+          keyword: 'community center',
         },
         (results, status) => {
           if (status === window.google.maps.places.PlacesServiceStatus.OK && results) {
@@ -129,7 +129,7 @@ const ActivityMap = ({ latitude, longitude, location, title }: ActivityMapProps)
             <span>{location}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-2">
-            🟢 Nearby dog parks shown in green
+            🟢 Nearby community hubs shown in green
           </p>
         </div>
       </CardContent>

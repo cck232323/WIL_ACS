@@ -1,12 +1,12 @@
 import type { Pet } from "@/lib/types/entities";
 
 /**
- * Service for checking pet compatibility with activities and groups
- * Helps organizers enforce safety requirements
+ * Service for checking profile compatibility with campaigns and communities
+ * Helps organizers enforce participation requirements
  */
 export class PetCompatibilityService {
   /**
-   * Check if a pet meets the requirements for an activity/group
+   * Check if a profile meets the requirements for a campaign/community
    */
   static checkCompatibility(
     pet: Pet,
@@ -28,28 +28,28 @@ export class PetCompatibilityService {
     const warnings: string[] = [];
     const blockers: string[] = [];
 
-    // Check pet size
+    // Check profile scope
     if (requirements.allowed_pet_sizes && requirements.allowed_pet_sizes.length > 0) {
       if (!pet.size_category) {
-        warnings.push("Pet size is not specified in your profile");
+        warnings.push("Profile scope is not specified in your cause profile");
       } else if (!requirements.allowed_pet_sizes.includes(pet.size_category)) {
         blockers.push(
-          `This activity only allows ${requirements.allowed_pet_sizes.join(", ")} pets. Your pet is ${pet.size_category}.`
+          `This campaign is prioritizing ${requirements.allowed_pet_sizes.join(", ")} scope profiles. Your current scope is ${pet.size_category}.`
         );
       }
     }
 
-    // Check vaccination status
+    // Check verification status
     if (requirements.required_vaccination_status && requirements.required_vaccination_status !== 'not_required') {
       if (!pet.vaccination_status) {
-        warnings.push("Pet vaccination status is not specified in your profile");
+        warnings.push("Verification status is not specified in your cause profile");
       } else {
         const requiresUpToDate = requirements.required_vaccination_status === 'up_to_date';
         const petIsUpToDate = pet.vaccination_status === 'up_to_date';
         
         if (requiresUpToDate && !petIsUpToDate) {
           blockers.push(
-            `This activity requires pets to have up-to-date vaccinations. Your pet's status is: ${pet.vaccination_status}`
+            `This campaign requires a verified profile. Your current status is: ${pet.vaccination_status}`
           );
         }
       }
@@ -61,25 +61,25 @@ export class PetCompatibilityService {
 
       if (social.friendly_with_dogs !== undefined && social.friendly_with_dogs) {
         if (pet.is_friendly_with_dogs === false) {
-          blockers.push("This activity requires pets to be friendly with other dogs");
+          blockers.push("This campaign requires openness to cross-organisation collaboration");
         } else if (pet.is_friendly_with_dogs === null) {
-          warnings.push("You haven't specified if your pet is friendly with other dogs");
+          warnings.push("You haven't specified cross-organisation collaboration preference");
         }
       }
 
       if (social.friendly_with_cats !== undefined && social.friendly_with_cats) {
         if (pet.is_friendly_with_cats === false) {
-          blockers.push("This activity requires pets to be friendly with cats");
+          blockers.push("This campaign requires openness to small-business collaboration");
         } else if (pet.is_friendly_with_cats === null) {
-          warnings.push("You haven't specified if your pet is friendly with cats");
+          warnings.push("You haven't specified small-business collaboration preference");
         }
       }
 
       if (social.friendly_with_children !== undefined && social.friendly_with_children) {
         if (pet.is_friendly_with_children === false) {
-          blockers.push("This activity requires pets to be friendly with children");
+          blockers.push("This campaign requires family-accessible participation settings");
         } else if (pet.is_friendly_with_children === null) {
-          warnings.push("You haven't specified if your pet is friendly with children");
+          warnings.push("You haven't specified family-accessible participation preference");
         }
       }
     }
@@ -92,7 +92,7 @@ export class PetCompatibilityService {
   }
 
   /**
-   * Get a compatibility score (0-100) for a pet
+   * Get a compatibility score (0-100) for a profile
    */
   static getCompatibilityScore(
     pet: Pet,
@@ -136,11 +136,11 @@ export class PetCompatibilityService {
     const result = this.checkCompatibility(pet, requirements);
 
     if (result.isCompatible && result.warnings.length === 0) {
-      return `✅ ${pet.name} meets all requirements for this activity!`;
+      return `✅ ${pet.name} meets all participation requirements for this campaign!`;
     }
 
     if (!result.isCompatible) {
-      return `❌ ${pet.name} cannot join this activity:\n${result.blockers.join("\n")}`;
+      return `❌ ${pet.name} cannot join this campaign:\n${result.blockers.join("\n")}`;
     }
 
     return `⚠️ ${pet.name} can join, but please note:\n${result.warnings.join("\n")}`;

@@ -170,7 +170,7 @@ const MerchantDashboard = () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
                   <Card className="card-glass">
                     <CardHeader>
-                      <CardTitle className="text-sm text-muted-foreground">Total Activities</CardTitle>
+                      <CardTitle className="text-sm text-muted-foreground">Total Campaigns</CardTitle>
                     </CardHeader>
                     <CardContent className="text-2xl font-bold">{metrics.activities_total}</CardContent>
                   </Card>
@@ -205,11 +205,11 @@ const MerchantDashboard = () => {
 
               <Card className="card-glass">
                 <CardHeader>
-                  <CardTitle className="text-lg font-bold">Activity Performance</CardTitle>
+                  <CardTitle className="text-lg font-bold">Campaign Performance</CardTitle>
                 </CardHeader>
                 <CardContent>
                   {activityMetrics.length === 0 ? (
-                    <p className="text-muted-foreground">No activities found for this merchant.</p>
+                    <p className="text-muted-foreground">No campaigns found for this merchant.</p>
                   ) : (
                     <div className="space-y-4">
                       {activityMetrics.map((activity) => (

@@ -37,7 +37,7 @@ const RecommendedActivities = () => {
                 </Badge>
                 {activity.matchingPet && (
                   <span className="text-xs text-muted-foreground">
-                    Perfect for {activity.matchingPet.name}
+                    Aligned with {activity.matchingPet.name}
                   </span>
                 )}
               </div>

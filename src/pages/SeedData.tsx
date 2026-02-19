@@ -19,7 +19,7 @@ const SeedData = () => {
     if (!user) {
       toast({
         title: "Authentication Required",
-        description: "Please log in to create sample activities.",
+        description: "Please log in to create sample campaigns.",
         variant: "destructive",
       });
       return;
@@ -36,7 +36,7 @@ const SeedData = () => {
       setIsComplete(true);
       toast({
         title: "Success!",
-        description: `${data.activities.length} sample activities have been created.`,
+        description: `${data.activities.length} sample campaigns have been created.`,
       });
 
       // Redirect to activities page after 2 seconds
@@ -47,7 +47,7 @@ const SeedData = () => {
       console.error('Error seeding activities:', error);
       toast({
         title: "Error",
-        description: error.message || "Failed to create sample activities",
+        description: error.message || "Failed to create sample campaigns",
         variant: "destructive",
       });
     } finally {
@@ -113,7 +113,7 @@ const SeedData = () => {
                   <div className="bg-pet-orange/10 border border-pet-orange/20 rounded-lg p-4">
                     <p className="text-sm">
                       <strong>Note:</strong> All campaigns will be created with you as the organizer. 
-                      These are sample campaigns scheduled for October-November 2025 across various Melbourne locations.
+                      These are sample campaigns across major locations to support testing and demos.
                     </p>
                   </div>
 

@@ -40,7 +40,7 @@ export const updateActivitySchema = createActivitySchema.partial();
 
 // Registration validation schemas
 export const createRegistrationSchema = z.object({
-  owner_name: z.string().min(1, "Owner name is required").max(100),
+  owner_name: z.string().min(1, "Registrant name is required").max(100),
   phone: z.string().max(20).optional(),
   emergency_contact: z.string().max(200).optional(),
   special_notes: z.string().max(500).optional(),
