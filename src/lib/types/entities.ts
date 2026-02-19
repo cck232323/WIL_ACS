@@ -45,7 +45,6 @@ export interface Activity {
   } | null;
   profiles?: Pick<Profile, 'display_name' | 'username'>;
 }
-}
 
 export interface Registration {
   id: string;
@@ -59,7 +58,6 @@ export interface Registration {
   created_at: string;
   profiles?: Pick<Profile, 'display_name' | 'username'>;
   activities?: Pick<Activity, 'title' | 'activity_date' | 'location'>;
-}
 }
 
 // Registration data for activity creators (includes emergency contacts for safety)
@@ -114,7 +112,6 @@ export interface CreateActivityDTO {
     friendly_with_children?: boolean;
   };
 }
-}
 
 export interface UpdateActivityDTO {
   title?: string;
@@ -142,7 +139,6 @@ export interface UpdateActivityDTO {
     friendly_with_children?: boolean;
   };
 }
-}
 
 export interface CreateRegistrationDTO {
   owner_name: string;
@@ -150,7 +146,6 @@ export interface CreateRegistrationDTO {
   emergency_contact?: string;
   special_notes?: string;
   order_id?: string | null;
-}
 }
 
 export interface CreateCommentDTO {

@@ -22,9 +22,9 @@ const Navigation = () => {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="/#activities" className="text-foreground hover:text-primary transition-smooth">
+            <Link to="/#activities" className="text-foreground hover:text-primary transition-smooth">
               Activities
-            </a>
+            </Link>
             <Link to="/groups" className="text-foreground hover:text-primary transition-smooth">
               Groups
             </Link>
@@ -41,9 +41,9 @@ const Navigation = () => {
             <Link to="/for-merchants" className="text-foreground hover:text-primary transition-smooth">
               For Merchants
             </Link>
-            <a href="#" className="text-foreground hover:text-primary transition-smooth">
+            <Link to="#" className="text-foreground hover:text-primary transition-smooth">
               About
-            </a>
+            </Link>
           </nav>
 
           <div className="hidden md:flex items-center space-x-4">
@@ -88,13 +88,13 @@ const Navigation = () => {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-border">
             <div className="px-4 py-2 space-y-3">
-              <a 
-                href="/#activities" 
+              <Link 
+                to="/#activities" 
                 className="block text-foreground hover:text-primary transition-smooth"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Activities
-              </a>
+              </Link>
               <Link 
                 to="/groups" 
                 className="block text-foreground hover:text-primary transition-smooth"
@@ -127,9 +127,9 @@ const Navigation = () => {
               >
                 For Merchants
               </Link>
-              <a href="#" className="block text-foreground hover:text-primary transition-smooth">
+              <Link to="#" className="block text-foreground hover:text-primary transition-smooth">
                 About
-              </a>
+              </Link>
               <div className="pt-3 space-y-2">
                 {user ? (
                   <Link to="/profile" onClick={() => setIsMenuOpen(false)}>
