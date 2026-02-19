@@ -575,7 +575,7 @@ export const useProfileData = () => {
 
   const handleSignOut = async () => {
     await signOut();
-    window.location.href = '/';
+    navigate('/');
   };
 
   return {
