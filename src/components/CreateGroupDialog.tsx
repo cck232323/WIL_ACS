@@ -117,9 +117,9 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Create a New Group</DialogTitle>
+          <DialogTitle>Create a New Community</DialogTitle>
           <DialogDescription>
-            Create a group to connect with other pet owners who share your interests
+            Create a community to connect with other advocates who share your interests
           </DialogDescription>
         </DialogHeader>
 
@@ -130,7 +130,7 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
               id="name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="e.g., Sydney Border Collie Owners"
+              placeholder="e.g., Sydney Climate Action Group"
               required
               maxLength={100}
             />
@@ -142,7 +142,7 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
               id="description"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Tell people what your group is about..."
+              placeholder="Tell people what your community is about..."
               rows={4}
               maxLength={500}
             />
@@ -281,7 +281,7 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
               Cancel
             </Button>
             <Button type="submit" disabled={isSubmitting} className="btn-pet">
-              {isSubmitting ? "Creating..." : "Create Group"}
+              {isSubmitting ? "Creating..." : "Create Community"}
             </Button>
           </div>
         </form>

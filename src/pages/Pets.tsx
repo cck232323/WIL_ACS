@@ -87,7 +87,7 @@ export default function Pets() {
           <div className="flex justify-center items-center h-64">
             <div className="text-center">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent mx-auto mb-4"></div>
-              <div className="text-lg text-muted-foreground">Loading your furry friends...</div>
+              <div className="text-lg text-muted-foreground">Loading your causes...</div>
             </div>
           </div>
         </div>
@@ -98,9 +98,9 @@ export default function Pets() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/20">
       <SEO 
-        title="My Pets - Pet Profile Management"
-        description="Manage your pet profiles on Petamant. Create detailed pet profiles, track vaccination status, and find the perfect activities for your beloved companions."
-        keywords="pet profile, dog profile, cat profile, pet management, pet vaccination, pet information"
+        title="My Causes - Cause Management"
+        description="Manage your causes on AwareNet. Create detailed cause profiles, track progress, and find the perfect campaigns for the issues you care about."
+        keywords="cause profile, social cause, advocacy, cause management, social awareness"
         type="website"
       />
       <Navigation />
@@ -119,20 +119,20 @@ export default function Pets() {
             </div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            My Pet <span className="text-gradient">Family</span>
+            My <span className="text-gradient">Causes</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Manage your pet profiles and find the perfect activities for your beloved companions
+            Manage your causes and find the perfect campaigns to support
           </p>
         </div>
 
         {pets.length === 0 ? (
           <div className="text-center py-16 animate-scale-in">
             <div className="max-w-md mx-auto card-glass rounded-3xl p-12">
-              <div className="text-8xl mb-6 animate-bounce-in">🐕</div>
-              <h3 className="text-2xl font-bold mb-4 text-foreground">No Pet Profiles Yet</h3>
+              <div className="text-8xl mb-6 animate-bounce-in">🌍</div>
+              <h3 className="text-2xl font-bold mb-4 text-foreground">No Causes Yet</h3>
               <p className="text-muted-foreground mb-8 leading-relaxed">
-                Add your first pet profile and start discovering amazing activities together!
+                Add your first cause and start discovering impactful campaigns together!
               </p>
               <Button 
                 onClick={handleAddPet} 
@@ -140,7 +140,7 @@ export default function Pets() {
                 className="btn-pet flex items-center gap-3 text-lg px-8 py-4"
               >
                 <Plus className="h-5 w-5" />
-                Add Your First Pet
+                Add Your First Cause
                 <Sparkles className="h-4 w-4" />
               </Button>
             </div>
@@ -155,7 +155,7 @@ export default function Pets() {
                 className="btn-pet flex items-center gap-3 text-lg px-8 py-4 hover-lift"
               >
                 <Plus className="h-5 w-5" />
-                Add New Pet
+                Add New Cause
                 <Sparkles className="h-4 w-4" />
               </Button>
             </div>

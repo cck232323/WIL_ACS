@@ -135,7 +135,7 @@ export default function Pricing() {
 
           <div className="mt-10 text-center">
             <Button variant="outline" asChild>
-              <Link to="/for-merchants">Back to merchant page</Link>
+              <Link to="/for-merchants">Back to business page</Link>
             </Button>
           </div>
         </div>

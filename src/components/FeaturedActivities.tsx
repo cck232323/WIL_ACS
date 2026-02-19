@@ -79,10 +79,10 @@ const FeaturedActivities = () => {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Featured Activities
+            Featured Campaigns
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Discover amazing pet activities happening near you this week
+            Discover impactful social campaigns happening near you this week
           </p>
         </div>
 
@@ -104,9 +104,9 @@ const FeaturedActivities = () => {
                       variant="secondary" 
                       className="bg-pet-cream text-pet-orange border-pet-orange/20"
                     >
-                      Activity
+                      Campaign
                     </Badge>
-                    <div className="text-4xl">🐾</div>
+                    <div className="text-4xl">🌍</div>
                   </div>
                   <CardTitle className="text-xl font-semibold text-foreground">
                     {activity.title}
@@ -160,13 +160,13 @@ const FeaturedActivities = () => {
                       {user ? (
                         <Link to={`/activities/${activity.id}/register`} className="w-full block">
                           <Button variant="hero" size="sm" className="w-full transition-bounce">
-                            Join Activity
+                            Join Campaign
                           </Button>
                         </Link>
                       ) : (
                         <AuthModal onSuccess={() => navigate(`/activities/${activity.id}/register`)}>
                           <Button variant="hero" size="sm" className="w-full transition-bounce">
-                            Join Activity
+                         Join Campaign
                           </Button>
                         </AuthModal>
                       )}
@@ -181,7 +181,7 @@ const FeaturedActivities = () => {
         <div className="text-center mt-12">
           <Link to="/activities">
             <Button variant="outline" size="lg" className="transition-bounce hover:shadow-card">
-              View All Activities
+              View All Campaigns
             </Button>
           </Link>
         </div>

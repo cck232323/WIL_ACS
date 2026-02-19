@@ -111,9 +111,9 @@ const Groups = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/20">
       <SEO 
-        title="Pet Groups & Communities"
-        description="Connect with local pet communities. Join breed-specific groups, activity clubs, and pet social groups across Australia. Find your pet's perfect playmates."
-        keywords="pet groups, dog clubs, cat communities, breed groups, pet social clubs, local pet groups Australia"
+        title="Communities & Advocacy Groups"
+        description="Connect with local advocacy communities. Join cause-specific groups, campaign clubs, and social awareness groups across Australia. Find your perfect community."
+        keywords="advocacy groups, social clubs, cause communities, campaign groups, social awareness clubs, local community groups Australia"
         type="website"
       />
       <Navigation />
@@ -122,10 +122,10 @@ const Groups = () => {
         {/* Header */}
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="text-4xl sm:text-5xl font-bold gradient-text mb-4">
-            Pet Groups
+            Communities
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Connect with other pet owners in your area. Join breed-specific groups, activity clubs, and local communities.
+            Connect with other advocates in your area. Join cause-specific groups, campaign clubs, and local communities.
           </p>
         </div>
 
@@ -198,7 +198,7 @@ const Groups = () => {
               {user && (
                 <Button onClick={() => setShowCreateDialog(true)} className="btn-pet">
                   <Plus className="w-4 h-4 mr-2" />
-                  Create Group
+                  Create Community
                 </Button>
               )}
             </div>
@@ -224,7 +224,7 @@ const Groups = () => {
               {user && (
                 <Button onClick={() => setShowCreateDialog(true)} className="btn-pet">
                   <Plus className="w-4 h-4 mr-2" />
-                  Create Group
+                  Create Community
                 </Button>
               )}
             </CardContent>
@@ -310,7 +310,7 @@ const Groups = () => {
                       }
                     }}
                   >
-                    {(group.is_member || group.creator_id === user?.id) ? 'View Group' : 'Join Group'}
+                    {(group.is_member || group.creator_id === user?.id) ? 'View Community' : 'Join Community'}
                   </Button>
                 </CardContent>
               </Card>

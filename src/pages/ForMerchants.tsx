@@ -15,9 +15,9 @@ export default function ForMerchants() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/20">
       <SEO
-        title="For Merchants — Grow your pet business"
-        description="List paid and free pet-friendly events, manage registrations, and track performance. Built for pet businesses in Australia."
-        keywords="pet events platform, dog training bookings, pet business marketing, Australia"
+        title="For Small Businesses — Grow your business"
+        description="List paid and free community events, manage registrations, and track performance. Built for small businesses in Australia."
+        keywords="small business platform, community events, business marketing, Australia"
         type="website"
       />
       <Navigation />
@@ -25,25 +25,25 @@ export default function ForMerchants() {
       <div className="container-responsive section-spacing pt-24">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <Badge variant="secondary" className="mb-4">For pet businesses</Badge>
+            <Badge variant="secondary" className="mb-4">For small businesses</Badge>
             <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-              Turn your events into predictable revenue
+              Turn your campaigns into predictable growth
             </h1>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Paw-fect Gatherings helps dog trainers, pet stores, indoor training venues, and community organisers
-              publish events, manage registrations, and measure performance — all in one place.
+              AwareNet helps small businesses, community organisers, and social enterprises
+              publish campaigns, manage registrations, and reach potential customers — all in one place.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
               {user ? (
                 <Button className="btn-pet" size="lg" onClick={() => navigate("/merchant")}>
-                  Open Merchant Dashboard
+                  Open Business Dashboard
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               ) : (
                 <AuthModal>
                   <Button className="btn-pet" size="lg">
-                    Create a merchant profile
+                    Create a business profile
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>
                 </AuthModal>
@@ -68,7 +68,7 @@ export default function ForMerchants() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Create paid or free activities. We’ll handle checkout & confirmation in the next phase.
+                Create paid or free campaigns. We'll handle checkout & confirmation in the next phase.
               </CardContent>
             </Card>
 
@@ -80,7 +80,7 @@ export default function ForMerchants() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Collect attendee details, cap participants, and keep your events organised.
+                Collect attendee details, cap participants, and keep your campaigns organised.
               </CardContent>
             </Card>
 
@@ -92,7 +92,7 @@ export default function ForMerchants() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Track activity performance and revenue in your Merchant Dashboard.
+                Track campaign performance and engagement in your Business Dashboard.
               </CardContent>
             </Card>
           </div>
@@ -106,7 +106,7 @@ export default function ForMerchants() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground space-y-2">
-                <p>Clear refund flow, review status, and merchant verification signals help convert better.</p>
+                <p>Clear refund flow, review status, and business verification signals help convert better.</p>
                 <p className="text-xs">(Payments + automated refunds will be added in Phase 2.)</p>
               </CardContent>
             </Card>
@@ -119,7 +119,7 @@ export default function ForMerchants() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Add a paid “Featured” boost to get more visibility on the activities page.
+                Add a paid "Featured" boost to get more visibility on the campaigns page.
               </CardContent>
             </Card>
           </div>
@@ -129,11 +129,11 @@ export default function ForMerchants() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Store className="w-4 h-4 text-primary" />
-                  Who it’s for
+                  Who it's for
                 </CardTitle>
               </CardHeader>
               <CardContent className="text-sm text-muted-foreground">
-                Dog training schools • Indoor training venues • Pet-friendly cafés • Pet stores • Groomers • Community organisers
+                Small businesses • Social enterprises • Community organisers • Non-profits • Local shops • Service providers
               </CardContent>
             </Card>
           </div>

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Heart, Menu, X, User, Users } from "lucide-react";
+import { Globe, Menu, X, User, Users } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,22 +16,22 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2">
             <div className="gradient-accent rounded-full p-2">
-              <Heart className="w-6 h-6 text-white" />
+              <Globe className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold text-foreground">Petamant</span>
+            <span className="text-2xl font-bold text-foreground">AwareNet</span>
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8">
             <Link to="/#activities" className="text-foreground hover:text-primary transition-smooth">
-              Activities
+              Campaigns
             </Link>
             <Link to="/groups" className="text-foreground hover:text-primary transition-smooth">
-              Groups
+              Communities
             </Link>
             {user && (
               <>
                 <Link to="/pets" className="text-foreground hover:text-primary transition-smooth">
-                  My Pets
+                  My Causes
                 </Link>
                 <Link to="/profile" className="text-foreground hover:text-primary transition-smooth">
                   My Profile
@@ -39,7 +39,7 @@ const Navigation = () => {
               </>
             )}
             <Link to="/for-merchants" className="text-foreground hover:text-primary transition-smooth">
-              For Merchants
+              For Small Business
             </Link>
             <Link to="#" className="text-foreground hover:text-primary transition-smooth">
               About
@@ -93,14 +93,14 @@ const Navigation = () => {
                 className="block text-foreground hover:text-primary transition-smooth"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Activities
+                Campaigns
               </Link>
               <Link 
                 to="/groups" 
                 className="block text-foreground hover:text-primary transition-smooth"
                 onClick={() => setIsMenuOpen(false)}
               >
-                Groups
+                Communities
               </Link>
               {user && (
                 <>
@@ -109,7 +109,7 @@ const Navigation = () => {
                     className="block text-foreground hover:text-primary transition-smooth"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    My Pets
+                    My Causes
                   </Link>
                   <Link 
                     to="/profile" 
@@ -125,7 +125,7 @@ const Navigation = () => {
                 className="block text-foreground hover:text-primary transition-smooth"
                 onClick={() => setIsMenuOpen(false)}
               >
-                For Merchants
+                For Small Business
               </Link>
               <Link to="#" className="block text-foreground hover:text-primary transition-smooth">
                 About

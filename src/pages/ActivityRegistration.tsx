@@ -173,8 +173,8 @@ const ActivityRegistration = () => {
             <CardContent className="py-12">
               <p className="text-muted-foreground text-lg">Activity not found</p>
               <Link to="/activities">
-                <Button variant="pet" className="mt-4">
-                  Back to Activities
+              <Button variant="pet" className="mt-4">
+                  Back to Campaigns
                 </Button>
               </Link>
             </CardContent>
@@ -193,7 +193,7 @@ const ActivityRegistration = () => {
           {/* Activity Summary */}
           <Card className="card-glass mb-8">
             <CardHeader>
-              <CardTitle className="text-2xl text-foreground">Register for Activity</CardTitle>
+              <CardTitle className="text-2xl text-foreground">Register for Campaign</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="bg-secondary/20 rounded-lg p-4">
@@ -279,7 +279,7 @@ const ActivityRegistration = () => {
                       ? 'Registering...'
                       : activity?.price_cents && activity.price_cents > 0
                       ? 'Pay & Register'
-                      : 'Register for Activity'}
+                      : 'Register for Campaign'}
                   </Button>
                   <Link to={`/activities/${id}`} className="flex-1">
                     <Button type="button" variant="outline" className="w-full">

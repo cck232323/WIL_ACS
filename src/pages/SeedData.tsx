@@ -84,9 +84,9 @@ const SeedData = () => {
               <div className="flex items-center gap-3">
                 <Sparkles className="w-8 h-8 text-pet-orange" />
                 <div>
-                  <CardTitle className="text-2xl">Seed Sample Activities</CardTitle>
+                  <CardTitle className="text-2xl">Seed Sample Campaigns</CardTitle>
                   <CardDescription className="mt-2">
-                    Create 10 sample pet activities for testing and demonstration
+                    Create 10 sample social campaigns for testing and demonstration
                   </CardDescription>
                 </div>
               </div>
@@ -97,23 +97,23 @@ const SeedData = () => {
                   <div className="space-y-4">
                     <h3 className="font-semibold text-lg">What will be created:</h3>
                     <ul className="space-y-2 text-sm text-muted-foreground">
-                      <li>• Puppy Playdate in the Park</li>
-                      <li>• Dog-Friendly Beach Walk</li>
-                      <li>• Cat Social & Coffee Meetup</li>
-                      <li>• Halloween Pet Costume Parade</li>
-                      <li>• Obedience Training Workshop</li>
-                      <li>• Sunday Morning Dog Yoga</li>
-                      <li>• Pet Adoption Awareness Picnic</li>
-                      <li>• Agility Course Fun Day</li>
-                      <li>• Pet Photography Day</li>
-                      <li>• Senior Dogs Meetup</li>
+                      <li>• Community Clean-Up Day</li>
+                      <li>• Mental Health Awareness Walk</li>
+                      <li>• Local Business Networking Event</li>
+                      <li>• Environmental Sustainability Forum</li>
+                      <li>• Youth Empowerment Workshop</li>
+                      <li>• Charity Fundraiser Brunch</li>
+                      <li>• Homelessness Awareness Campaign</li>
+                      <li>• Digital Literacy Workshop</li>
+                      <li>• Cultural Diversity Celebration</li>
+                      <li>• Senior Community Support Drive</li>
                     </ul>
                   </div>
 
                   <div className="bg-pet-orange/10 border border-pet-orange/20 rounded-lg p-4">
                     <p className="text-sm">
-                      <strong>Note:</strong> All activities will be created with you as the organizer. 
-                      These are sample activities scheduled for October-November 2025 across various Melbourne locations.
+                      <strong>Note:</strong> All campaigns will be created with you as the organizer. 
+                      These are sample campaigns scheduled for October-November 2025 across various Melbourne locations.
                     </p>
                   </div>
 
@@ -126,12 +126,12 @@ const SeedData = () => {
                     {isLoading ? (
                       <>
                         <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                        Creating Activities...
+                        Creating Campaigns...
                       </>
                     ) : (
                       <>
                         <Sparkles className="w-5 h-5 mr-2" />
-                        Create Sample Activities
+                        Create Sample Campaigns
                       </>
                     )}
                   </Button>
@@ -141,10 +141,10 @@ const SeedData = () => {
                   <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-foreground mb-2">Success!</h3>
                   <p className="text-muted-foreground mb-4">
-                    10 sample activities have been created successfully.
+                    10 sample campaigns have been created successfully.
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Redirecting to activities page...
+                    Redirecting to campaigns page...
                   </p>
                 </div>
               )}

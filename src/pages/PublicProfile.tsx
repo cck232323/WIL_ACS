@@ -139,7 +139,7 @@ const PublicProfile = () => {
               <Link to="/activities">
                 <Button variant="pet">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Activities
+                  Back to Campaigns
                 </Button>
               </Link>
             </CardContent>
@@ -191,10 +191,10 @@ const PublicProfile = () => {
                   {userStats && (
                     <div className="flex flex-wrap gap-4 mt-4">
                       <Badge variant="secondary" className="bg-pet-blue/10 text-pet-blue border-pet-blue/20">
-                        {userStats.activitiesCreated} Activities Created
+                        {userStats.activitiesCreated} Campaigns Created
                       </Badge>
                       <Badge variant="secondary" className="bg-pet-sage/10 text-pet-sage border-pet-sage/20">
-                        {userStats.activitiesJoined} Activities Joined
+                        {userStats.activitiesJoined} Campaigns Joined
                       </Badge>
                       <Badge variant="secondary" className="bg-pet-coral/10 text-pet-coral border-pet-coral/20">
                         {userStats.commentsPosted} Comments Posted
@@ -210,15 +210,15 @@ const PublicProfile = () => {
           <Card className="card-glass">
             <CardHeader>
               <CardTitle className="text-xl font-bold text-foreground">
-                Activities Created by {profile.display_name} ({userActivities.length})
+                Campaigns Created by {profile.display_name} ({userActivities.length})
               </CardTitle>
             </CardHeader>
             <CardContent>
               {userActivities.length === 0 ? (
                 <div className="text-center py-12">
-                  <div className="text-6xl mb-4">🐾</div>
+                  <div className="text-6xl mb-4">🌍</div>
                   <p className="text-muted-foreground text-lg">
-                    No activities created yet.
+                    No campaigns created yet.
                   </p>
                 </div>
               ) : (

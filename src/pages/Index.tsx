@@ -7,12 +7,12 @@ const Index = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Petamant",
-    "url": "https://petamant.com",
-    "description": "Australia's premier pet social platform connecting pet lovers through activities, events, and community groups",
+    "name": "AwareNet",
+    "url": "https://awarenet.com",
+    "description": "Australia's premier social awareness platform connecting advocates through campaigns, events, and community groups",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://petamant.com/activities?search={search_term_string}",
+      "target": "https://awarenet.com/activities?search={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -20,9 +20,9 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEO 
-        title="Connect with Pet Lovers"
-        description="Join Petamant's vibrant community of pet enthusiasts. Discover amazing pet activities, make new friends, and create unforgettable memories with your beloved pets."
-        keywords="pet activities, pet community, dog meetups, cat events, pet social platform, pet lovers Australia"
+        title="Connect with Changemakers"
+        description="Join AwareNet's vibrant community of advocates. Discover social campaigns, connect with changemakers, and drive the impact you want to see in the world."
+        keywords="social awareness, campaigns, community advocacy, social change, small business advertising, social issues Australia"
         structuredData={structuredData}
       />
       <Navigation />

@@ -48,10 +48,10 @@ export function PetRestrictionFields({
     <div className="space-y-6 p-6 bg-gradient-to-br from-pet-sage/5 to-pet-blue/5 rounded-xl border border-pet-sage/20">
       <div className="space-y-2">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          🐾 Pet Requirements & Safety Settings
+          📋 Participation Requirements & Safety Settings
         </h3>
         <p className="text-sm text-muted-foreground">
-          Set requirements to ensure a safe and compatible environment for all pets
+          Set requirements to ensure a safe and compatible environment for all participants
         </p>
       </div>
 
@@ -165,7 +165,7 @@ export function PetRestrictionFields({
       <div className="p-4 bg-pet-orange/5 border border-pet-orange/20 rounded-lg">
         <p className="text-sm text-muted-foreground">
           <strong className="text-pet-orange">⚠️ Liability Notice:</strong> As the organizer, you are responsible for
-          setting appropriate safety requirements. These settings help participants understand if their pets are
+          setting appropriate safety requirements. These settings help participants understand if they are
           suitable, but ultimate responsibility for safety rests with you.
         </p>
       </div>

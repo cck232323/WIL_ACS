@@ -18,7 +18,7 @@ const RecommendedActivities = () => {
       <div className="flex items-center gap-3 mb-6">
         <Sparkles className="w-6 h-6 text-pet-orange" />
         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-          Recommended for Your Pets
+          Recommended for You
         </h2>
       </div>
       
