@@ -130,7 +130,7 @@ const MerchantDashboard = () => {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between mb-8">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-foreground">Merchant Dashboard</h1>
-              <p className="text-muted-foreground mt-2">Track performance for your dog social & indoor training events.</p>
+              <p className="text-muted-foreground mt-2">Track performance for your social campaigns and community events.</p>
             </div>
             {merchants.length > 0 && (
               <Select

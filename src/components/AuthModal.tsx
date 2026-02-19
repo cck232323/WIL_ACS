@@ -97,7 +97,7 @@ const AuthModal = ({ children, onSuccess, redirectPath }: { children: React.Reac
       } else {
         toast({
           title: "注册成功",
-          description: "账户创建成功！您现在可以开始使用 Petamant",
+          description: "账户创建成功！您现在可以开始使用 AwareNet",
         });
         setIsOpen(false);
         if (onSuccess) {
@@ -134,7 +134,7 @@ const AuthModal = ({ children, onSuccess, redirectPath }: { children: React.Reac
             </div>
           </div>
           <DialogTitle className="text-2xl font-bold text-foreground">
-            Welcome to Petamant
+            Welcome to AwareNet
           </DialogTitle>
         </DialogHeader>
 

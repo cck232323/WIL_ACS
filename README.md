@@ -1,5 +1,5 @@
-🐾 Paw-fect Gatherings
-Paw-fect Gatherings is a web application designed to help pet lovers organize and discover pet-friendly events and meetups. Built with a modern tech stack for speed, scalability, and delightful user experience.
+🌍 AwareNet - Social Awareness Network
+AwareNet is a web application designed to help advocates organize and discover social campaigns, community events, and awareness drives. Built with a modern tech stack for speed, scalability, and delightful user experience.
 
 🚀 Tech Stack
 Frontend: Vite + React + TypeScript + TailwindCSS + ShadCN UI
@@ -13,15 +13,23 @@ Linting & Config: ESLint, PostCSS
 SEO: Optimized via index.html enhancements
 
 📦 Features
-Browse and create pet-friendly gatherings
+Browse and create social awareness campaigns
+
+Homepage with featured campaigns
+
+User registration and authentication (Login/Logout)
+
+Community groups for advocacy and collaboration
+
+Small business advertising platform
 
 Responsive design for mobile and desktop
-
-Multilingual support (including Chinese)
 
 Secure backend API integration
 
 SEO-optimized for discoverability
+
+Single-page application (SPA) architecture
 
 📁 Project Structure
 Code

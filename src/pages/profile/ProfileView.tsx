@@ -444,7 +444,7 @@ const ProfileView = () => {
                 {userMerchants.length === 0 ? (
                   <div className="text-center py-8">
                     <p className="text-muted-foreground">No merchant profiles yet</p>
-                    <p className="text-sm text-muted-foreground mt-2">Create one to publish paid activities.</p>
+                    <p className="text-sm text-muted-foreground mt-2">Create one to publish paid campaigns.</p>
                   </div>
                 ) : (
                   <div className="space-y-4">

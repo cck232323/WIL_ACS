@@ -13,14 +13,14 @@ interface SEOProps {
 const SEO = ({ 
   title, 
   description, 
-  keywords = "pet activities, pet community, dog meetups, cat social, pet events, pet lovers",
+  keywords = "social awareness, campaigns, community advocacy, social change, small business, social issues",
   image = "/petamant-logo.png",
   type = "website",
   structuredData
 }: SEOProps) => {
   const location = useLocation();
-  const fullTitle = `${title} | Petamant`;
-  const canonicalUrl = `https://petamant.com${location.pathname}`;
+  const fullTitle = `${title} | AwareNet`;
+  const canonicalUrl = `https://awarenet.com${location.pathname}`;
 
   useEffect(() => {
     // Update document title

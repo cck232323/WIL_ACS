@@ -434,8 +434,8 @@ const ActivityDetail = () => {
             <CardContent className="py-12">
               <p className="text-muted-foreground text-lg">Activity not found</p>
               <Link to="/activities">
-                <Button variant="pet" className="mt-4">
-                  Back to Activities
+              <Button variant="pet" className="mt-4">
+                  Back to Campaigns
                 </Button>
               </Link>
             </CardContent>
@@ -532,7 +532,7 @@ const ActivityDetail = () => {
                       ) : (
                         <Link to={`/activities/${activity.id}/register`}>
                           <Button size="lg" className="w-full btn-pet text-lg">
-                            {activity.price_cents > 0 ? 'Pay & Register' : 'Join Activity'}
+                            {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                           </Button>
                         </Link>
                       )}
@@ -541,13 +541,13 @@ const ActivityDetail = () => {
                   {!user && (
                     <AuthModal onSuccess={() => navigate(`/activities/${activity.id}/register`)}>
                       <Button size="lg" className="w-full btn-pet text-lg">
-                        {activity.price_cents > 0 ? 'Pay & Register' : 'Join Activity'}
+                        {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                       </Button>
                     </AuthModal>
                   )}
                   <Link to="/activities">
                     <Button variant="outline" className="w-full hover:border-pet-orange hover:text-pet-orange">
-                      Back to Activities
+                      Back to Campaigns
                     </Button>
                   </Link>
                 </div>
@@ -626,7 +626,7 @@ const ActivityDetail = () => {
                   <Textarea
                     value={newComment}
                     onChange={(e) => setNewComment(e.target.value)}
-                    placeholder="Share your thoughts about this activity..."
+                    placeholder="Share your thoughts about this campaign..."
                     className="min-h-[100px] mb-4 border-0 bg-white/50 focus:bg-white transition-colors"
                   />
                   <Button

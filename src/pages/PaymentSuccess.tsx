@@ -72,7 +72,7 @@ export default function PaymentSuccess() {
               )}
 
               <div className="flex flex-col sm:flex-row gap-2">
-                <Button className="btn-pet" onClick={() => navigate("/activities")}>Browse activities</Button>
+                <Button className="btn-pet" onClick={() => navigate("/activities")}>Browse campaigns</Button>
                 <Button variant="outline" onClick={() => navigate("/profile")}>Go to profile</Button>
               </div>
             </CardContent>

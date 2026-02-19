@@ -57,9 +57,9 @@ const Activities = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/20">
       <SEO 
-        title="Pet Activities & Events"
-        description="Join exciting pet activities in your area. Discover dog meetups, cat socials, pet training sessions, and community events for pet lovers across Australia."
-        keywords="pet activities, dog meetups, cat events, pet social events, pet training, dog park events, pet community Australia"
+        title="Social Campaigns & Events"
+        description="Join impactful social campaigns in your area. Discover community events, advocacy meetups, awareness drives, and social change initiatives across Australia."
+        keywords="social campaigns, community events, advocacy meetups, awareness drives, social change, community initiatives Australia"
         type="website"
       />
       <Navigation />
@@ -68,10 +68,10 @@ const Activities = () => {
         {/* Header Section */}
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Upcoming <span className="text-gradient">Activities</span>
+            Upcoming <span className="text-gradient">Campaigns</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Join exciting pet activities in your area and meet fellow pet enthusiasts!
+            Join impactful social campaigns in your area and connect with fellow advocates!
           </p>
         </div>
 
@@ -84,22 +84,22 @@ const Activities = () => {
         {/* All Activities Section */}
         <div className="mb-6">
           <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-            All Activities
+            All Campaigns
           </h2>
         </div>
 
         {activities.length === 0 ? (
           <div className="text-center py-16 animate-scale-in">
             <div className="max-w-md mx-auto card-glass rounded-3xl p-12">
-              <div className="text-8xl mb-6">🎾</div>
-              <h3 className="text-2xl font-bold mb-4 text-foreground">No Activities Available</h3>
+              <div className="text-8xl mb-6">🌍</div>
+              <h3 className="text-2xl font-bold mb-4 text-foreground">No Campaigns Available</h3>
               <p className="text-muted-foreground mb-8 leading-relaxed">
-                Be the first to create an activity and bring the pet community together!
+                Be the first to create a campaign and bring the community together!
               </p>
               {user && (
                 <Link to="/profile">
                   <Button variant="pet" size="lg" className="btn-pet">
-                    Create Activity
+                    Create Campaign
                   </Button>
                 </Link>
               )}
@@ -159,13 +159,13 @@ const Activities = () => {
                         {user ? (
                           <Link to={`/activities/${activity.id}/register`} className="flex-1">
                             <Button className="w-full btn-pet">
-                              {activity.price_cents > 0 ? 'Pay & Register' : 'Join Activity'}
+                              {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                             </Button>
                           </Link>
                         ) : (
                           <AuthModal onSuccess={() => navigate(`/activities/${activity.id}/register`)}>
                             <Button className="w-full btn-pet">
-                              {activity.price_cents > 0 ? 'Pay & Register' : 'Join Activity'}
+                              {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                             </Button>
                           </AuthModal>
                         )}
