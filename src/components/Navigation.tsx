@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { Globe, Menu, X, User, Users } from "lucide-react";
+import { Globe, Menu, X, User, Users, Shield } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAdminRole } from "@/hooks/useAdminRole";
 import AuthModal from "./AuthModal";
 import NotificationDropdown from "./NotificationDropdown";
 
