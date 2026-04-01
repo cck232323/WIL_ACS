@@ -9,7 +9,7 @@ export class UserService {
    */
   static async getUserProfile(userId: string): Promise<Profile> {
     try {
-      let { data: profile, error } = await supabase
+      const { data: profile, error } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', userId)
@@ -17,19 +17,6 @@ export class UserService {
 
       if (error) throw handleSupabaseError(error);
       if (profile) return profile as Profile;
-
-      try {
-        const { data: profile, error } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', userId)
-          .maybeSingle();
-
-        if (error) throw handleSupabaseError(error);
-        if (profile) return profile as Profile;
-      } catch (err: any) {
-        throw handleSupabaseError(err);
-      }
 
       throw new NotFoundError('User profile');
     } catch (error: any) {
