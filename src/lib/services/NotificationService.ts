@@ -22,7 +22,7 @@ export class NotificationService {
       .order('created_at', { ascending: false });
 
     if (error) throw error;
-    return (data || []) as Notification[];
+    return (data || []) as unknown as Notification[];
   }
 
   static async getUnreadCount(userId: string): Promise<number> {
@@ -41,7 +41,6 @@ export class NotificationService {
       .from('notifications')
       .update({ read_at: new Date().toISOString() })
       .eq('id', notificationId);
-
     if (error) throw error;
   }
 
@@ -51,7 +50,6 @@ export class NotificationService {
       .update({ read_at: new Date().toISOString() })
       .eq('user_id', userId)
       .is('read_at', null);
-
     if (error) throw error;
   }
 
@@ -60,7 +58,6 @@ export class NotificationService {
       .from('notifications')
       .delete()
       .eq('id', notificationId);
-
     if (error) throw error;
   }
 

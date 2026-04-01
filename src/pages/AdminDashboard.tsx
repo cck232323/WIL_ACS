@@ -81,13 +81,13 @@ const AdminDashboard = () => {
     try {
       const activitiesRes = await supabase
         .from('activities')
-        .select('id, title, description, location, activity_date, creator_id, review_status, created_at, profiles!creator_id(display_name, username)')
+        .select('id, title, description, location, activity_date, creator_id, review_status, created_at')
         .eq('review_status', 'pending')
         .order('created_at', { ascending: true });
 
-      const groupsRes = await (supabase
-        .from('groups') as any)
-        .select('id, name, description, group_type, city, state, creator_id, review_status, created_at, profiles!creator_id(display_name, username)')
+      const groupsRes = await supabase
+        .from('groups')
+        .select('id, name, description, group_type, city, state, creator_id, review_status, created_at')
         .eq('review_status', 'pending')
         .order('created_at', { ascending: true });
 
@@ -98,9 +98,9 @@ const AdminDashboard = () => {
         .eq('status', 'pending')
         .order('created_at', { ascending: true });
 
-      setPendingActivities((activitiesRes.data as PendingActivity[]) || []);
+      setPendingActivities((activitiesRes.data as unknown as PendingActivity[]) || []);
       setPendingGroups((groupsRes.data as unknown as PendingGroup[]) || []);
-      setPendingMerchants((merchantsRes.data as PendingMerchant[]) || []);
+      setPendingMerchants((merchantsRes.data as unknown as PendingMerchant[]) || []);
     } catch (error) {
       console.error('Error fetching pending content:', error);
     } finally {

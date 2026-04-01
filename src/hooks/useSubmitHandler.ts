@@ -36,7 +36,7 @@ export const useSubmitHandler = (options: UseSubmitHandlerOptions = {}) => {
     hasSubmitted: false,
   });
 
-  const debounceTimerRef = useRef<NodeJS.Timeout>();
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout>>();
   const requestCacheRef = useRef<Map<string, Promise<any>>>(new Map());
   const lastSubmissionRef = useRef<number>(0);
 
