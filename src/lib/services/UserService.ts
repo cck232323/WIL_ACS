@@ -57,24 +57,8 @@ export class UserService {
         throw handleSupabaseError(error);
       }
 
-      if (!profile) {
-        try {
-          const fallback = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('user_id', user.id)
-            .maybeSingle();
-          if (fallback.error) throw handleSupabaseError(fallback.error);
-          if (fallback.data) {
-            return fallback.data as Profile;
-          }
-        } catch (fallbackError: any) {
-          const message = fallbackError?.message || '';
-          if (!message.includes('column') || !message.includes('user_id')) {
-            throw fallbackError;
-          }
-        }
-      }
+      // Profile not found by id - that's it
+
 
       // 如果用户资料不存在，创建一个
       if (!profile) {
