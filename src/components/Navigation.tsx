@@ -43,6 +43,12 @@ const Navigation = () => {
             <Link to="/for-merchants" className="text-foreground hover:text-primary transition-smooth">
               For Small Business
             </Link>
+            {isAdmin && (
+              <Link to="/admin" className="text-foreground hover:text-primary transition-smooth flex items-center gap-1">
+                <Shield className="w-4 h-4" />
+                Admin
+              </Link>
+            )}
             <Link to="#" className="text-foreground hover:text-primary transition-smooth">
               About
             </Link>
