@@ -184,6 +184,9 @@ export const useProfileData = () => {
       return;
     }
 
+    let fetchedActivities: Activity[] = [];
+    let fetchedGroups: Group[] = [];
+
     try {
       // 获取用户创建的活动
       const { data: activitiesData, error: activitiesError } = await supabase
@@ -193,7 +196,8 @@ export const useProfileData = () => {
         .order('created_at', { ascending: false });
 
       if (activitiesError) throw activitiesError;
-      setUserActivities(activitiesData || []);
+      fetchedActivities = activitiesData || [];
+      setUserActivities(fetchedActivities);
     } catch (error: any) {
       console.warn('Error fetching user activities:', error);
       setUserActivities([]);
@@ -208,7 +212,8 @@ export const useProfileData = () => {
         .order('created_at', { ascending: false });
 
       if (groupsError) throw groupsError;
-      setUserGroups(groupsData || []);
+      fetchedGroups = groupsData || [];
+      setUserGroups(fetchedGroups);
     } catch (error: any) {
       console.warn('Error fetching user groups:', error);
       setUserGroups([]);
