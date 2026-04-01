@@ -99,7 +99,7 @@ const AdminDashboard = () => {
       ]);
 
       setPendingActivities((activitiesRes.data as PendingActivity[]) || []);
-      setPendingGroups((groupsRes.data as PendingGroup[]) || []);
+      setPendingGroups((groupsRes.data as unknown as PendingGroup[]) || []);
       setPendingMerchants((merchantsRes.data as PendingMerchant[]) || []);
     } catch (error) {
       console.error('Error fetching pending content:', error);
