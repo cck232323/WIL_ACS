@@ -87,8 +87,8 @@ const AdminDashboard = () => {
           .order('created_at', { ascending: true }),
         supabase
           .from('groups')
-          .select('id, name, description, group_type, city, state, creator_id, review_status, created_at, profiles!creator_id(display_name, username)')
-          .eq('review_status', 'pending')
+          .select('id, name, description, group_type, city, state, creator_id, review_status, created_at, profiles!creator_id(display_name, username)' as any)
+          .eq('review_status' as any, 'pending')
           .order('created_at', { ascending: true }),
         supabase
           .from('merchants')
