@@ -79,17 +79,7 @@ export class UserService {
           .maybeSingle());
 
         if (insertError) {
-          const message = insertError?.message || '';
-          if (message.includes('user_id') || message.includes('null value')) {
-            ({ data: newProfile, error: insertError } = await supabase
-              .from('profiles')
-              .insert({
-                user_id: user.id,
-                ...basePayload,
-              })
-              .select('*')
-              .maybeSingle());
-          }
+          throw handleSupabaseError(insertError);
         }
 
         if (insertError) {
