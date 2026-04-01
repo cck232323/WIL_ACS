@@ -422,7 +422,7 @@ export const useProfileData = () => {
         }
       }
 
-      const { error } = await supabase
+      const { data: newActivity, error } = await supabase
         .from('activities')
         .insert({
           title: activityForm.title,
@@ -443,9 +443,23 @@ export const useProfileData = () => {
             ? activityForm.social_requirements 
             : null,
           image_url: activityForm.images.length > 0 ? activityForm.images[0] : null,
-        });
+        })
+        .select('id')
+        .single();
 
       if (error) throw error;
+
+      // Auto-register the creator for their own campaign
+      if (newActivity) {
+        const displayName = profile?.display_name || user.email?.split('@')[0] || 'Creator';
+        await supabase
+          .from('registrations')
+          .insert({
+            activity_id: newActivity.id,
+            user_id: creatorId,
+            owner_name: displayName,
+          });
+      }
 
       toast({
         title: "Success",
