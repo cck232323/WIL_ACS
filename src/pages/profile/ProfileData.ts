@@ -263,8 +263,9 @@ export const useProfileData = () => {
 
       if (registrationsError) throw registrationsError;
       // Filter out activities where user is the creator (those show in "My Campaigns")
+      const createdActivityIds = new Set(fetchedActivities.map((a: Activity) => a.id));
       const filteredRegistrations = (registrationsData || []).filter(
-        (reg: any) => !userActivities.some((a: any) => a.id === reg.activity_id)
+        (reg: any) => !createdActivityIds.has(reg.activity_id)
       );
       setUserRegistrations(filteredRegistrations);
     } catch (error: any) {
