@@ -184,6 +184,9 @@ export const useProfileData = () => {
       return;
     }
 
+    let fetchedActivities: Activity[] = [];
+    let fetchedGroups: Group[] = [];
+
     try {
       // 获取用户创建的活动
       const { data: activitiesData, error: activitiesError } = await supabase
@@ -193,7 +196,8 @@ export const useProfileData = () => {
         .order('created_at', { ascending: false });
 
       if (activitiesError) throw activitiesError;
-      setUserActivities(activitiesData || []);
+      fetchedActivities = activitiesData || [];
+      setUserActivities(fetchedActivities);
     } catch (error: any) {
       console.warn('Error fetching user activities:', error);
       setUserActivities([]);
@@ -208,7 +212,8 @@ export const useProfileData = () => {
         .order('created_at', { ascending: false });
 
       if (groupsError) throw groupsError;
-      setUserGroups(groupsData || []);
+      fetchedGroups = groupsData || [];
+      setUserGroups(fetchedGroups);
     } catch (error: any) {
       console.warn('Error fetching user groups:', error);
       setUserGroups([]);
@@ -234,7 +239,12 @@ export const useProfileData = () => {
         .order('joined_at', { ascending: false });
 
       if (groupRegistrationsError) throw groupRegistrationsError;
-      setUserGroupRegistrations(groupRegistrationsData || []);
+      // Filter out groups where user is the creator (those show in "My Communities")
+      const createdGroupIds = new Set(fetchedGroups.map((g: Group) => g.id));
+      const filteredGroupRegistrations = (groupRegistrationsData || []).filter(
+        (membership: any) => !createdGroupIds.has(membership.group_id)
+      );
+      setUserGroupRegistrations(filteredGroupRegistrations);
     } catch (error: any) {
       console.warn('Error fetching group memberships:', error);
       setUserGroupRegistrations([]);
@@ -252,7 +262,12 @@ export const useProfileData = () => {
         .order('created_at', { ascending: false });
 
       if (registrationsError) throw registrationsError;
-      setUserRegistrations(registrationsData || []);
+      // Filter out activities where user is the creator (those show in "My Campaigns")
+      const createdActivityIds = new Set(fetchedActivities.map((a: Activity) => a.id));
+      const filteredRegistrations = (registrationsData || []).filter(
+        (reg: any) => !createdActivityIds.has(reg.activity_id)
+      );
+      setUserRegistrations(filteredRegistrations);
     } catch (error: any) {
       console.warn('Error fetching registrations:', error);
       setUserRegistrations([]);
@@ -407,7 +422,7 @@ export const useProfileData = () => {
         }
       }
 
-      const { error } = await supabase
+      const { data: newActivity, error } = await supabase
         .from('activities')
         .insert({
           title: activityForm.title,
@@ -428,9 +443,23 @@ export const useProfileData = () => {
             ? activityForm.social_requirements 
             : null,
           image_url: activityForm.images.length > 0 ? activityForm.images[0] : null,
-        });
+        })
+        .select('id')
+        .single();
 
       if (error) throw error;
+
+      // Auto-register the creator for their own campaign
+      if (newActivity) {
+        const displayName = profile?.display_name || user.email?.split('@')[0] || 'Creator';
+        await supabase
+          .from('registrations')
+          .insert({
+            activity_id: newActivity.id,
+            user_id: creatorId,
+            owner_name: displayName,
+          });
+      }
 
       toast({
         title: "Success",
