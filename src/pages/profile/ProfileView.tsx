@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Calendar, MapPin, Users, Edit, Trash2 } from "lucide-react";
+import { Plus, Calendar, MapPin, Users, Edit, Trash2, Clock, XCircle, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 import Navigation from "@/components/Navigation";
 import { PetRestrictionFields } from "@/components/PetRestrictionFields";
