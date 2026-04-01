@@ -315,7 +315,7 @@ const AdminDashboard = () => {
                             </div>
                           </div>
                           <div className="flex gap-2 ml-4">
-                            <Button size="sm" onClick={() => handleApprove('group', group.id)} className="bg-green-600 hover:bg-green-700 text-white">
+                            <Button size="sm" onClick={() => handleApprove('group', group.id)} className="bg-primary hover:bg-primary/90 text-primary-foreground">
                               <CheckCircle className="w-4 h-4 mr-1" /> Approve
                             </Button>
                             <Button size="sm" variant="destructive" onClick={() => openRejectDialog('group', group.id)}>
