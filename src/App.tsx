@@ -32,6 +32,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:identifier" element={<PublicProfile />} />
             <Route path="/pets" element={<Pets />} />

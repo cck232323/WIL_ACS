@@ -419,7 +419,7 @@ export const useProfileData = () => {
           merchant_id: activityForm.merchant_id || null,
           price_cents: priceCents,
           currency: 'AUD',
-          review_status: 'live',
+          review_status: 'pending',
           allowed_pet_sizes: activityForm.allowed_pet_sizes.length > 0 ? activityForm.allowed_pet_sizes : null,
           required_vaccination_status: activityForm.required_vaccination_status !== 'not_required' ? activityForm.required_vaccination_status : null,
           social_requirements: (activityForm.social_requirements.friendly_with_dogs || 

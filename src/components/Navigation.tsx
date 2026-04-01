@@ -135,6 +135,16 @@ const Navigation = () => {
               >
                 For Small Business
               </Link>
+              {isAdmin && (
+                <Link 
+                  to="/admin" 
+                  className="block text-foreground hover:text-primary transition-smooth flex items-center gap-1"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <Shield className="w-4 h-4" />
+                  Admin Dashboard
+                </Link>
+              )}
               <Link to="#" className="block text-foreground hover:text-primary transition-smooth">
                 About
               </Link>

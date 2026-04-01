@@ -42,15 +42,16 @@ export class GroupService {
     offset?: number;
   } = {}): Promise<Group[]> {
     try {
-      let query = supabase
-        .from('groups')
+      let query = (supabase
+        .from('groups') as any)
         .select(`
           *,
           profiles:creator_id (
             display_name,
             username
           )
-        `);
+        `)
+        .eq('review_status', 'approved');
 
       if (filters.group_type) {
         query = query.eq('group_type', filters.group_type);

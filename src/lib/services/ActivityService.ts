@@ -65,7 +65,7 @@ export class ActivityService {
           profiles!creator_id (display_name, username)
         `)
         .gte('activity_date', new Date().toISOString())
-        .in('review_status', ['live', 'under_review'])
+        .eq('review_status', 'live')
         .order('activity_date', { ascending: true });
 
       // 应用过滤器
