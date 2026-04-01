@@ -19,18 +19,16 @@ export class UserService {
       if (profile) return profile as Profile;
 
       try {
-        const fallback = await supabase
+        const { data: profile, error } = await supabase
           .from('profiles')
           .select('*')
-          .eq('user_id', userId)
+          .eq('id', userId)
           .maybeSingle();
-        if (fallback.error) throw handleSupabaseError(fallback.error);
-        if (fallback.data) return fallback.data as Profile;
-      } catch (fallbackError: any) {
-        const message = fallbackError?.message || '';
-        if (!message.includes('column') || !message.includes('user_id')) {
-          throw fallbackError;
-        }
+
+        if (error) throw handleSupabaseError(error);
+        if (profile) return profile as Profile;
+      } catch (err: any) {
+        throw handleSupabaseError(err);
       }
 
       throw new NotFoundError('User profile');
