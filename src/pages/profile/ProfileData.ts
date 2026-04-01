@@ -234,7 +234,11 @@ export const useProfileData = () => {
         .order('joined_at', { ascending: false });
 
       if (groupRegistrationsError) throw groupRegistrationsError;
-      setUserGroupRegistrations(groupRegistrationsData || []);
+      // Filter out groups where user is the creator (those show in "My Communities")
+      const filteredGroupRegistrations = (groupRegistrationsData || []).filter(
+        (membership: any) => !userGroups.some((g: any) => g.id === membership.group_id)
+      );
+      setUserGroupRegistrations(filteredGroupRegistrations);
     } catch (error: any) {
       console.warn('Error fetching group memberships:', error);
       setUserGroupRegistrations([]);
