@@ -240,8 +240,9 @@ export const useProfileData = () => {
 
       if (groupRegistrationsError) throw groupRegistrationsError;
       // Filter out groups where user is the creator (those show in "My Communities")
+      const createdGroupIds = new Set(fetchedGroups.map((g: Group) => g.id));
       const filteredGroupRegistrations = (groupRegistrationsData || []).filter(
-        (membership: any) => !userGroups.some((g: any) => g.id === membership.group_id)
+        (membership: any) => !createdGroupIds.has(membership.group_id)
       );
       setUserGroupRegistrations(filteredGroupRegistrations);
     } catch (error: any) {
