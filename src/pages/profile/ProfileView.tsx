@@ -481,9 +481,23 @@ const ProfileView = () => {
                             <h4 className="font-semibold text-foreground">{merchant.name}</h4>
                             <p className="text-sm text-muted-foreground mt-1">{merchant.description}</p>
                           </div>
-                          <Badge variant="outline" className="capitalize">
-                            {merchant.verification_status.replace('_', ' ')}
-                          </Badge>
+                          <div className="flex flex-col items-end gap-1">
+                            {merchant.verification_status === 'unverified' && merchant.status === 'pending' && (
+                              <Badge variant="outline" className="text-yellow-600 border-yellow-400 flex items-center gap-1">
+                                <Clock className="w-3 h-3" /> Pending Review
+                              </Badge>
+                            )}
+                            {merchant.verification_status === 'verified' && (
+                              <Badge variant="outline" className="text-primary border-primary/40 flex items-center gap-1 capitalize">
+                                <CheckCircle className="w-3 h-3" /> Verified
+                              </Badge>
+                            )}
+                            {merchant.verification_status === 'rejected' && (
+                              <Badge variant="destructive" className="flex items-center gap-1">
+                                <XCircle className="w-3 h-3" /> Rejected
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                         <div className="flex flex-wrap gap-2 text-xs mt-3">
                           {merchant.contact_email && (
