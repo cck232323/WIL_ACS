@@ -65,8 +65,9 @@ export class NotificationService {
     userId: string,
     onNotification: (notification: Notification) => void
   ) {
+    const channelName = `notifications-${userId}-${Date.now()}`;
     return supabase
-      .channel('notifications')
+      .channel(channelName)
       .on(
         'postgres_changes',
         {
