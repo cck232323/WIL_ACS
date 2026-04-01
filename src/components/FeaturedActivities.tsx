@@ -42,7 +42,7 @@ const FeaturedActivities = () => {
 
   const fetchFeaturedActivities = async () => {
     try {
-      const data = await ActivityService.getRuleRecommendedActivities(3);
+      const data = await ActivityService.getActivities({ limit: 6 });
       setActivities(data as unknown as Activity[] || []);
     } catch (error) {
       console.error('Error fetching featured activities:', error);
