@@ -157,11 +157,19 @@ const Activities = () => {
                           </Button>
                         </Link>
                         {user ? (
-                          <Link to={`/activities/${activity.id}/register`} className="flex-1">
-                            <Button className="w-full btn-pet">
-                              {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
-                            </Button>
-                          </Link>
+                          user.id === activity.creator_id ? (
+                            <div className="flex-1">
+                              <Button className="w-full btn-pet opacity-80" disabled>
+                                ✓ Joined (Creator)
+                              </Button>
+                            </div>
+                          ) : (
+                            <Link to={`/activities/${activity.id}/register`} className="flex-1">
+                              <Button className="w-full btn-pet">
+                                {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
+                              </Button>
+                            </Link>
+                          )
                         ) : (
                           <AuthModal onSuccess={() => navigate(`/activities/${activity.id}/register`)}>
                             <Button className="w-full btn-pet">
