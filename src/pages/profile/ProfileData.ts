@@ -317,7 +317,7 @@ export const useProfileData = () => {
 
       toast({
         title: "Success",
-        description: "Merchant profile created successfully!",
+        description: "Merchant profile created! It will be visible after admin review.",
       });
 
       setMerchantForm({
