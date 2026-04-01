@@ -78,7 +78,7 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
       
       toast({
         title: "Success!",
-        description: "Group created successfully",
+        description: "Community created! It will be visible after admin review.",
       });
       
       setFormData({

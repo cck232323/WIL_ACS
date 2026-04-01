@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Calendar, MapPin, Users, Edit, Trash2 } from "lucide-react";
+import { Plus, Calendar, MapPin, Users, Edit, Trash2, Clock, XCircle, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 import Navigation from "@/components/Navigation";
 import { PetRestrictionFields } from "@/components/PetRestrictionFields";
@@ -313,7 +313,24 @@ const ProfileView = () => {
                         onClick={() => navigate(`/activities/${activity.id}`)}
                       >
                         <div className="flex justify-between items-start mb-2">
-                          <h4 className="font-semibold text-foreground">{activity.title}</h4>
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-semibold text-foreground">{activity.title}</h4>
+                            {(activity as any).review_status === 'pending' && (
+                              <Badge variant="outline" className="text-yellow-600 border-yellow-400 flex items-center gap-1">
+                                <Clock className="w-3 h-3" /> Pending Review
+                              </Badge>
+                            )}
+                            {(activity as any).review_status === 'live' && (
+                              <Badge variant="outline" className="text-primary border-primary/40 flex items-center gap-1">
+                                <CheckCircle className="w-3 h-3" /> Approved
+                              </Badge>
+                            )}
+                            {(activity as any).review_status === 'rejected' && (
+                              <Badge variant="destructive" className="flex items-center gap-1">
+                                <XCircle className="w-3 h-3" /> Rejected
+                              </Badge>
+                            )}
+                          </div>
                           <Button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -327,6 +344,12 @@ const ProfileView = () => {
                           </Button>
                         </div>
                         <p className="text-sm text-muted-foreground mb-3">{activity.description}</p>
+                        {(activity as any).review_status === 'rejected' && (activity as any).review_notes && (
+                          <div className="bg-destructive/10 border border-destructive/20 rounded-md p-3 mb-3">
+                            <p className="text-sm text-destructive font-medium">Rejection reason:</p>
+                            <p className="text-sm text-muted-foreground">{(activity as any).review_notes}</p>
+                          </div>
+                        )}
                         <div className="flex flex-wrap gap-2 text-xs">
                           <Badge variant="outline" className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
@@ -458,9 +481,23 @@ const ProfileView = () => {
                             <h4 className="font-semibold text-foreground">{merchant.name}</h4>
                             <p className="text-sm text-muted-foreground mt-1">{merchant.description}</p>
                           </div>
-                          <Badge variant="outline" className="capitalize">
-                            {merchant.verification_status.replace('_', ' ')}
-                          </Badge>
+                          <div className="flex flex-col items-end gap-1">
+                            {merchant.verification_status === 'unverified' && merchant.status === 'pending' && (
+                              <Badge variant="outline" className="text-yellow-600 border-yellow-400 flex items-center gap-1">
+                                <Clock className="w-3 h-3" /> Pending Review
+                              </Badge>
+                            )}
+                            {merchant.verification_status === 'verified' && (
+                              <Badge variant="outline" className="text-primary border-primary/40 flex items-center gap-1 capitalize">
+                                <CheckCircle className="w-3 h-3" /> Verified
+                              </Badge>
+                            )}
+                            {merchant.verification_status === 'rejected' && (
+                              <Badge variant="destructive" className="flex items-center gap-1">
+                                <XCircle className="w-3 h-3" /> Rejected
+                              </Badge>
+                            )}
+                          </div>
                         </div>
                         <div className="flex flex-wrap gap-2 text-xs mt-3">
                           {merchant.contact_email && (
@@ -518,7 +555,24 @@ const ProfileView = () => {
                         onClick={() => navigate(`/groups/${group.id}`)}
                       >
                         <div className="flex justify-between items-start mb-2">
-                          <h4 className="font-semibold text-foreground">{group.name}</h4>
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-semibold text-foreground">{group.name}</h4>
+                            {(group as any).review_status === 'pending' && (
+                              <Badge variant="outline" className="text-yellow-600 border-yellow-400 flex items-center gap-1">
+                                <Clock className="w-3 h-3" /> Pending Review
+                              </Badge>
+                            )}
+                            {(group as any).review_status === 'approved' && (
+                              <Badge variant="outline" className="text-primary border-primary/40 flex items-center gap-1">
+                                <CheckCircle className="w-3 h-3" /> Approved
+                              </Badge>
+                            )}
+                            {(group as any).review_status === 'rejected' && (
+                              <Badge variant="destructive" className="flex items-center gap-1">
+                                <XCircle className="w-3 h-3" /> Rejected
+                              </Badge>
+                            )}
+                          </div>
                           <Button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -532,6 +586,12 @@ const ProfileView = () => {
                           </Button>
                         </div>
                         <p className="text-sm text-muted-foreground mb-3">{group.description}</p>
+                        {(group as any).review_status === 'rejected' && (group as any).review_notes && (
+                          <div className="bg-destructive/10 border border-destructive/20 rounded-md p-3 mb-3">
+                            <p className="text-sm text-destructive font-medium">Rejection reason:</p>
+                            <p className="text-sm text-muted-foreground">{(group as any).review_notes}</p>
+                          </div>
+                        )}
                         <div className="flex flex-wrap gap-2 text-xs">
                           <Badge variant="outline" className="flex items-center gap-1 capitalize">
                             {group.group_type} community

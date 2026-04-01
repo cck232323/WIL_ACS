@@ -1,14 +1,16 @@
 import { Button } from "@/components/ui/button";
-import { Globe, Menu, X, User, Users } from "lucide-react";
+import { Globe, Menu, X, User, Users, Shield } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAdminRole } from "@/hooks/useAdminRole";
 import AuthModal from "./AuthModal";
 import NotificationDropdown from "./NotificationDropdown";
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useAuth();
+  const { isAdmin } = useAdminRole();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-card">
@@ -41,6 +43,12 @@ const Navigation = () => {
             <Link to="/for-merchants" className="text-foreground hover:text-primary transition-smooth">
               For Small Business
             </Link>
+            {isAdmin && (
+              <Link to="/admin" className="text-foreground hover:text-primary transition-smooth flex items-center gap-1">
+                <Shield className="w-4 h-4" />
+                Admin
+              </Link>
+            )}
             <Link to="#" className="text-foreground hover:text-primary transition-smooth">
               About
             </Link>
@@ -127,6 +135,16 @@ const Navigation = () => {
               >
                 For Small Business
               </Link>
+              {isAdmin && (
+                <Link 
+                  to="/admin" 
+                  className="block text-foreground hover:text-primary transition-smooth flex items-center gap-1"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  <Shield className="w-4 h-4" />
+                  Admin Dashboard
+                </Link>
+              )}
               <Link to="#" className="block text-foreground hover:text-primary transition-smooth">
                 About
               </Link>

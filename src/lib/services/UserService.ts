@@ -9,7 +9,7 @@ export class UserService {
    */
   static async getUserProfile(userId: string): Promise<Profile> {
     try {
-      let { data: profile, error } = await supabase
+      const { data: profile, error } = await supabase
         .from('profiles')
         .select('*')
         .eq('id', userId)
@@ -17,21 +17,6 @@ export class UserService {
 
       if (error) throw handleSupabaseError(error);
       if (profile) return profile as Profile;
-
-      try {
-        const fallback = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('user_id', userId)
-          .maybeSingle();
-        if (fallback.error) throw handleSupabaseError(fallback.error);
-        if (fallback.data) return fallback.data as Profile;
-      } catch (fallbackError: any) {
-        const message = fallbackError?.message || '';
-        if (!message.includes('column') || !message.includes('user_id')) {
-          throw fallbackError;
-        }
-      }
 
       throw new NotFoundError('User profile');
     } catch (error: any) {
@@ -59,24 +44,8 @@ export class UserService {
         throw handleSupabaseError(error);
       }
 
-      if (!profile) {
-        try {
-          const fallback = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('user_id', user.id)
-            .maybeSingle();
-          if (fallback.error) throw handleSupabaseError(fallback.error);
-          if (fallback.data) {
-            return fallback.data as Profile;
-          }
-        } catch (fallbackError: any) {
-          const message = fallbackError?.message || '';
-          if (!message.includes('column') || !message.includes('user_id')) {
-            throw fallbackError;
-          }
-        }
-      }
+      // Profile not found by id - that's it
+
 
       // 如果用户资料不存在，创建一个
       if (!profile) {
@@ -97,17 +66,7 @@ export class UserService {
           .maybeSingle());
 
         if (insertError) {
-          const message = insertError?.message || '';
-          if (message.includes('user_id') || message.includes('null value')) {
-            ({ data: newProfile, error: insertError } = await supabase
-              .from('profiles')
-              .insert({
-                user_id: user.id,
-                ...basePayload,
-              })
-              .select('*')
-              .maybeSingle());
-          }
+          throw handleSupabaseError(insertError);
         }
 
         if (insertError) {
