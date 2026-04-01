@@ -313,7 +313,24 @@ const ProfileView = () => {
                         onClick={() => navigate(`/activities/${activity.id}`)}
                       >
                         <div className="flex justify-between items-start mb-2">
-                          <h4 className="font-semibold text-foreground">{activity.title}</h4>
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-semibold text-foreground">{activity.title}</h4>
+                            {(activity as any).review_status === 'pending' && (
+                              <Badge variant="outline" className="text-yellow-600 border-yellow-400 flex items-center gap-1">
+                                <Clock className="w-3 h-3" /> Pending Review
+                              </Badge>
+                            )}
+                            {(activity as any).review_status === 'live' && (
+                              <Badge variant="outline" className="text-primary border-primary/40 flex items-center gap-1">
+                                <CheckCircle className="w-3 h-3" /> Approved
+                              </Badge>
+                            )}
+                            {(activity as any).review_status === 'rejected' && (
+                              <Badge variant="destructive" className="flex items-center gap-1">
+                                <XCircle className="w-3 h-3" /> Rejected
+                              </Badge>
+                            )}
+                          </div>
                           <Button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -327,6 +344,12 @@ const ProfileView = () => {
                           </Button>
                         </div>
                         <p className="text-sm text-muted-foreground mb-3">{activity.description}</p>
+                        {(activity as any).review_status === 'rejected' && (activity as any).review_notes && (
+                          <div className="bg-destructive/10 border border-destructive/20 rounded-md p-3 mb-3">
+                            <p className="text-sm text-destructive font-medium">Rejection reason:</p>
+                            <p className="text-sm text-muted-foreground">{(activity as any).review_notes}</p>
+                          </div>
+                        )}
                         <div className="flex flex-wrap gap-2 text-xs">
                           <Badge variant="outline" className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
