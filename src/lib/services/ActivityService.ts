@@ -36,7 +36,7 @@ export class ActivityService {
           merchant_id: validatedData.merchant_id || null,
           price_cents: validatedData.price_cents ?? 0,
           currency: validatedData.currency || 'AUD',
-          review_status: 'live',
+          review_status: 'pending',
         })
         .select(`
           *,
