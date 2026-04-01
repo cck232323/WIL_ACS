@@ -158,9 +158,9 @@ const AdminDashboard = () => {
           .eq('id', id);
         if (error) throw error;
       } else if (type === 'group') {
-        const { error } = await supabase
-          .from('groups')
-          .update({ review_status: 'rejected', review_notes: rejectReason.trim(), reviewed_at: new Date().toISOString() } as any)
+        const { error } = await (supabase
+          .from('groups') as any)
+          .update({ review_status: 'rejected', review_notes: rejectReason.trim(), reviewed_at: new Date().toISOString() })
           .eq('id', id);
         if (error) throw error;
       } else if (type === 'merchant') {
