@@ -192,10 +192,14 @@ const GroupDetail = () => {
                 {user && (
                   <>
                     {group.is_member ? (
-                      <Button onClick={handleLeaveGroup} variant="outline">
-                        <LogOut className="w-4 h-4 mr-2" />
-                        Leave Group
-                      </Button>
+                      group.creator_id !== user.id ? (
+                        <Button onClick={handleLeaveGroup} variant="outline">
+                          <LogOut className="w-4 h-4 mr-2" />
+                          Leave Group
+                        </Button>
+                      ) : (
+                        <Badge variant="secondary">Creator</Badge>
+                      )
                     ) : (
                       <div className="flex flex-col gap-2">
                         <Select value={joinRole} onValueChange={(value) => setJoinRole(value as 'admin' | 'moderator' | 'member')}>

@@ -256,7 +256,11 @@ export const useProfileData = () => {
         .order('created_at', { ascending: false });
 
       if (registrationsError) throw registrationsError;
-      setUserRegistrations(registrationsData || []);
+      // Filter out activities where user is the creator (those show in "My Campaigns")
+      const filteredRegistrations = (registrationsData || []).filter(
+        (reg: any) => !userActivities.some((a: any) => a.id === reg.activity_id)
+      );
+      setUserRegistrations(filteredRegistrations);
     } catch (error: any) {
       console.warn('Error fetching registrations:', error);
       setUserRegistrations([]);
