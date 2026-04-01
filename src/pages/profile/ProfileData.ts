@@ -434,7 +434,7 @@ export const useProfileData = () => {
 
       toast({
         title: "Success",
-        description: "Campaign created successfully!",
+        description: "Campaign created! It will be visible after admin review.",
       });
 
       setCreatingActivity(false);
