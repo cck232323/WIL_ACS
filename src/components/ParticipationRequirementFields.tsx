@@ -4,11 +4,11 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { X } from "lucide-react";
 
-interface PetRestrictionFieldsProps {
-  allowedPetSizes: string[];
-  onAllowedPetSizesChange: (sizes: string[]) => void;
-  requiredVaccinationStatus: string;
-  onRequiredVaccinationStatusChange: (status: string) => void;
+interface ParticipationRequirementFieldsProps {
+  allowedScopeLevels: string[];
+  onAllowedScopeLevelsChange: (levels: string[]) => void;
+  requiredVerificationStatus: string;
+  onRequiredVerificationStatusChange: (status: string) => void;
   socialRequirements: {
     friendly_with_dogs?: boolean;
     friendly_with_cats?: boolean;
@@ -21,31 +21,31 @@ interface PetRestrictionFieldsProps {
   }) => void;
 }
 
-const PET_SIZES = [
+const SCOPE_OPTIONS = [
   { value: 'small', label: 'Local Scope' },
   { value: 'medium', label: 'Regional Scope' },
   { value: 'large', label: 'Statewide Scope' },
   { value: 'extra_large', label: 'National Scope' },
 ];
 
-export function PetRestrictionFields({
-  allowedPetSizes,
-  onAllowedPetSizesChange,
-  requiredVaccinationStatus,
-  onRequiredVaccinationStatusChange,
+export function ParticipationRequirementFields({
+  allowedScopeLevels,
+  onAllowedScopeLevelsChange,
+  requiredVerificationStatus,
+  onRequiredVerificationStatusChange,
   socialRequirements,
   onSocialRequirementsChange,
-}: PetRestrictionFieldsProps) {
-  const togglePetSize = (size: string) => {
-    if (allowedPetSizes.includes(size)) {
-      onAllowedPetSizesChange(allowedPetSizes.filter((s) => s !== size));
+}: ParticipationRequirementFieldsProps) {
+  const toggleScopeLevel = (size: string) => {
+    if (allowedScopeLevels.includes(size)) {
+      onAllowedScopeLevelsChange(allowedScopeLevels.filter((s) => s !== size));
     } else {
-      onAllowedPetSizesChange([...allowedPetSizes, size]);
+      onAllowedScopeLevelsChange([...allowedScopeLevels, size]);
     }
   };
 
   return (
-    <div className="space-y-6 p-6 bg-gradient-to-br from-pet-sage/5 to-pet-blue/5 rounded-xl border border-pet-sage/20">
+    <div className="space-y-6 p-6 bg-gradient-to-br from-cause-sage/5 to-cause-blue/5 rounded-xl border border-cause-sage/20">
       <div className="space-y-2">
         <h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
           📋 Participation Requirements & Quality Settings
@@ -59,19 +59,19 @@ export function PetRestrictionFields({
       <div className="space-y-3">
         <Label className="text-base">Participation Scope (Leave empty for all scopes)</Label>
         <div className="flex flex-wrap gap-2">
-          {PET_SIZES.map((size) => (
+          {SCOPE_OPTIONS.map((size) => (
             <Badge
               key={size.value}
-              variant={allowedPetSizes.includes(size.value) ? "default" : "outline"}
+              variant={allowedScopeLevels.includes(size.value) ? "default" : "outline"}
               className={`cursor-pointer transition-all hover:scale-105 ${
-                allowedPetSizes.includes(size.value)
-                  ? "bg-pet-sage text-white hover:bg-pet-sage/80"
-                  : "hover:border-pet-sage"
+                allowedScopeLevels.includes(size.value)
+                  ? "bg-cause-sage text-white hover:bg-cause-sage/80"
+                  : "hover:border-cause-sage"
               }`}
-              onClick={() => togglePetSize(size.value)}
+              onClick={() => toggleScopeLevel(size.value)}
             >
               {size.label}
-              {allowedPetSizes.includes(size.value) && (
+              {allowedScopeLevels.includes(size.value) && (
                 <X className="ml-1 h-3 w-3" />
               )}
             </Badge>
@@ -85,8 +85,8 @@ export function PetRestrictionFields({
           Evidence Requirement
         </Label>
         <Select
-          value={requiredVaccinationStatus}
-          onValueChange={onRequiredVaccinationStatusChange}
+          value={requiredVerificationStatus}
+          onValueChange={onRequiredVerificationStatusChange}
         >
           <SelectTrigger id="vaccination_requirement">
             <SelectValue placeholder="Select requirement level" />
@@ -162,9 +162,9 @@ export function PetRestrictionFields({
         </div>
       </div>
 
-      <div className="p-4 bg-pet-orange/5 border border-pet-orange/20 rounded-lg">
+      <div className="p-4 bg-cause-orange/5 border border-cause-orange/20 rounded-lg">
         <p className="text-sm text-muted-foreground">
-          <strong className="text-pet-orange">⚠️ Responsibility Notice:</strong> As the organizer, you are responsible for
+          <strong className="text-cause-orange">⚠️ Responsibility Notice:</strong> As the organizer, you are responsible for
           setting accurate campaign requirements. These settings guide participant expectations, but final
           responsibility for safety and compliance remains with your team.
         </p>

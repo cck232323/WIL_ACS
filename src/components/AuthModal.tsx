@@ -181,7 +181,7 @@ const AuthModal = ({ children, onSuccess, redirectPath }: { children: React.Reac
             </div>
             <Button 
               className="w-full" 
-              variant="pet"
+              variant="cause"
               onClick={handleSignIn}
               disabled={loading || !formData.signin.email || !formData.signin.password}
             >

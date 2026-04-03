@@ -1,15 +1,15 @@
-import type { Pet } from "@/lib/types/entities";
+import type { CauseProfile } from "@/lib/types/entities";
 
 /**
  * Service for checking profile compatibility with campaigns and communities
  * Helps organizers enforce participation requirements
  */
-export class PetCompatibilityService {
+export class CauseProfileCompatibilityService {
   /**
    * Check if a profile meets the requirements for a campaign/community
    */
   static checkCompatibility(
-    pet: Pet,
+    causeProfile: CauseProfile,
     requirements: {
       allowed_pet_sizes?: string[] | null;
       required_vaccination_status?: string | null;
@@ -30,26 +30,26 @@ export class PetCompatibilityService {
 
     // Check profile scope
     if (requirements.allowed_pet_sizes && requirements.allowed_pet_sizes.length > 0) {
-      if (!pet.size_category) {
+      if (!causeProfile.size_category) {
         warnings.push("Profile scope is not specified in your cause profile");
-      } else if (!requirements.allowed_pet_sizes.includes(pet.size_category)) {
+      } else if (!requirements.allowed_pet_sizes.includes(causeProfile.size_category)) {
         blockers.push(
-          `This campaign is prioritizing ${requirements.allowed_pet_sizes.join(", ")} scope profiles. Your current scope is ${pet.size_category}.`
+          `This campaign is prioritizing ${requirements.allowed_pet_sizes.join(", ")} scope profiles. Your current scope is ${causeProfile.size_category}.`
         );
       }
     }
 
     // Check verification status
     if (requirements.required_vaccination_status && requirements.required_vaccination_status !== 'not_required') {
-      if (!pet.vaccination_status) {
+      if (!causeProfile.vaccination_status) {
         warnings.push("Verification status is not specified in your cause profile");
       } else {
         const requiresUpToDate = requirements.required_vaccination_status === 'up_to_date';
-        const petIsUpToDate = pet.vaccination_status === 'up_to_date';
+        const causeProfileIsUpToDate = causeProfile.vaccination_status === 'up_to_date';
         
-        if (requiresUpToDate && !petIsUpToDate) {
+        if (requiresUpToDate && !causeProfileIsUpToDate) {
           blockers.push(
-            `This campaign requires a verified profile. Your current status is: ${pet.vaccination_status}`
+            `This campaign requires a verified profile. Your current status is: ${causeProfile.vaccination_status}`
           );
         }
       }
@@ -60,25 +60,25 @@ export class PetCompatibilityService {
       const social = requirements.social_requirements;
 
       if (social.friendly_with_dogs !== undefined && social.friendly_with_dogs) {
-        if (pet.is_friendly_with_dogs === false) {
+        if (causeProfile.is_friendly_with_dogs === false) {
           blockers.push("This campaign requires openness to cross-organisation collaboration");
-        } else if (pet.is_friendly_with_dogs === null) {
+        } else if (causeProfile.is_friendly_with_dogs === null) {
           warnings.push("You haven't specified cross-organisation collaboration preference");
         }
       }
 
       if (social.friendly_with_cats !== undefined && social.friendly_with_cats) {
-        if (pet.is_friendly_with_cats === false) {
+        if (causeProfile.is_friendly_with_cats === false) {
           blockers.push("This campaign requires openness to small-business collaboration");
-        } else if (pet.is_friendly_with_cats === null) {
+        } else if (causeProfile.is_friendly_with_cats === null) {
           warnings.push("You haven't specified small-business collaboration preference");
         }
       }
 
       if (social.friendly_with_children !== undefined && social.friendly_with_children) {
-        if (pet.is_friendly_with_children === false) {
+        if (causeProfile.is_friendly_with_children === false) {
           blockers.push("This campaign requires family-accessible participation settings");
-        } else if (pet.is_friendly_with_children === null) {
+        } else if (causeProfile.is_friendly_with_children === null) {
           warnings.push("You haven't specified family-accessible participation preference");
         }
       }
@@ -95,7 +95,7 @@ export class PetCompatibilityService {
    * Get a compatibility score (0-100) for a profile
    */
   static getCompatibilityScore(
-    pet: Pet,
+    causeProfile: CauseProfile,
     requirements: {
       allowed_pet_sizes?: string[] | null;
       required_vaccination_status?: string | null;
@@ -106,7 +106,7 @@ export class PetCompatibilityService {
       } | null;
     }
   ): number {
-    const result = this.checkCompatibility(pet, requirements);
+    const result = this.checkCompatibility(causeProfile, requirements);
     
     if (!result.isCompatible) return 0;
     
@@ -121,7 +121,7 @@ export class PetCompatibilityService {
    * Generate a user-friendly message about compatibility
    */
   static getCompatibilityMessage(
-    pet: Pet,
+    causeProfile: CauseProfile,
     requirements: {
       allowed_pet_sizes?: string[] | null;
       required_vaccination_status?: string | null;
@@ -133,16 +133,16 @@ export class PetCompatibilityService {
       } | null;
     }
   ): string {
-    const result = this.checkCompatibility(pet, requirements);
+    const result = this.checkCompatibility(causeProfile, requirements);
 
     if (result.isCompatible && result.warnings.length === 0) {
-      return `✅ ${pet.name} meets all participation requirements for this campaign!`;
+      return `✅ ${causeProfile.name} meets all participation requirements for this campaign!`;
     }
 
     if (!result.isCompatible) {
-      return `❌ ${pet.name} cannot join this campaign:\n${result.blockers.join("\n")}`;
+      return `❌ ${causeProfile.name} cannot join this campaign:\n${result.blockers.join("\n")}`;
     }
 
-    return `⚠️ ${pet.name} can join, but please note:\n${result.warnings.join("\n")}`;
+    return `⚠️ ${causeProfile.name} can join, but please note:\n${result.warnings.join("\n")}`;
   }
 }

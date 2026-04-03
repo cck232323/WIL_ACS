@@ -19,8 +19,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground transition-smooth",
         link: "text-primary underline-offset-4 hover:underline transition-smooth",
         hero: "gradient-hero text-white border-0 shadow-glow hover:shadow-warm hover:scale-105 transition-bounce font-semibold",
-        pet: "bg-pet-coral text-white hover:bg-pet-orange shadow-warm transition-bounce",
-        activity: "bg-pet-blue text-white hover:bg-pet-ocean shadow-card transition-smooth",
+        cause: "bg-cause-coral text-white hover:bg-cause-orange shadow-warm transition-bounce",
+        activity: "bg-cause-blue text-white hover:bg-cause-ocean shadow-card transition-smooth",
       },
       size: {
         default: "h-10 px-4 py-2",

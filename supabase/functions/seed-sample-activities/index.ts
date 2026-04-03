@@ -23,7 +23,7 @@ interface SampleActivity {
   postcode: string;
   max_participants: number | null;
   activity_type: string;
-  allowed_pet_sizes: string[];
+  allowed_scope_levels: string[];
   required_vaccination_status: string;
   social_requirements: {
     friendly_with_dogs?: boolean;
@@ -36,8 +36,8 @@ interface SampleActivity {
 
 const sampleActivities: SampleActivity[] = [
   {
-    title: "Puppy Playdate in the Park",
-    description: "A relaxed afternoon where puppies can run, play, and socialize in a safe fenced area.",
+    title: "Community Clean-Up Day",
+    description: "Volunteer-led neighborhood clean-up focused on waste reduction, recycling education, and local pride.",
     date: "2025-10-15",
     time: "15:00",
     location: "Princes Park",
@@ -46,17 +46,18 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3053",
     max_participants: 20,
     activity_type: "park",
-    allowed_pet_sizes: ["small", "medium"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["small", "medium", "large", "extra_large"],
+    required_vaccination_status: "not_required",
     social_requirements: {
-      friendly_with_dogs: true
+      friendly_with_dogs: true,
+      friendly_with_children: true,
     },
     latitude: -37.7844,
     longitude: 144.9631
   },
   {
-    title: "Dog-Friendly Beach Walk",
-    description: "Group walk along the pet-friendly St. Kilda beach. Bring water and sunscreen!",
+    title: "Mental Health Awareness Walk",
+    description: "Guided community walk promoting mental health awareness, support pathways, and stigma reduction.",
     date: "2025-10-18",
     time: "09:00",
     location: "St. Kilda Beach",
@@ -65,36 +66,38 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3182",
     max_participants: 15,
     activity_type: "beach",
-    allowed_pet_sizes: ["small", "medium", "large", "extra_large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["small", "medium", "large", "extra_large"],
+    required_vaccination_status: "not_required",
     social_requirements: {
+      friendly_with_dogs: true,
       friendly_with_children: true
     },
     latitude: -37.8679,
     longitude: 144.9745
   },
   {
-    title: "Cat Social & Coffee Meetup",
-    description: "Bring your leashed or carrier-trained cats to mingle while owners enjoy coffee.",
+    title: "Local Business Networking Event",
+    description: "Small business owners, social advocates, and volunteers connect to build local impact partnerships.",
     date: "2025-10-20",
     time: "11:00",
-    location: "Cat Cafe Melbourne",
+    location: "Community Hub Melbourne",
     city: "Melbourne",
     state: "VIC",
     postcode: "3000",
     max_participants: 12,
     activity_type: "cafe",
-    allowed_pet_sizes: ["small", "medium"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["medium", "large", "extra_large"],
+    required_vaccination_status: "partial",
     social_requirements: {
-      friendly_with_cats: true
+      friendly_with_cats: true,
+      friendly_with_dogs: true,
     },
     latitude: -37.8136,
     longitude: 144.9631
   },
   {
-    title: "Halloween Pet Costume Parade",
-    description: "Dress up your pets for a fun community costume walk and photo contest.",
+    title: "Environmental Sustainability Forum",
+    description: "Panel discussion on local climate action, renewable initiatives, and community sustainability planning.",
     date: "2025-10-31",
     time: "17:00",
     location: "Federation Square",
@@ -103,17 +106,19 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3000",
     max_participants: null,
     activity_type: "event",
-    allowed_pet_sizes: ["small", "medium", "large", "extra_large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["small", "medium", "large", "extra_large"],
+    required_vaccination_status: "up_to_date",
     social_requirements: {
+      friendly_with_dogs: true,
+      friendly_with_cats: true,
       friendly_with_children: true
     },
     latitude: -37.8180,
     longitude: 144.9685
   },
   {
-    title: "Obedience Training Workshop",
-    description: "A beginner-friendly session led by a professional trainer to improve leash manners and commands.",
+    title: "Youth Empowerment Workshop",
+    description: "Skill-building workshop for youth leadership, civic participation, and community advocacy project design.",
     date: "2025-11-05",
     time: "14:00",
     location: "Royal Botanic Gardens",
@@ -122,17 +127,17 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3004",
     max_participants: 10,
     activity_type: "training",
-    allowed_pet_sizes: ["medium", "large", "extra_large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["small", "medium", "large"],
+    required_vaccination_status: "partial",
     social_requirements: {
-      friendly_with_dogs: true
+      friendly_with_children: true
     },
     latitude: -37.8304,
     longitude: 144.9796
   },
   {
-    title: "Sunday Morning Dog Yoga",
-    description: "Outdoor yoga session where pets can relax alongside owners.",
+    title: "Charity Fundraiser Brunch",
+    description: "Fundraising brunch supporting community welfare programs and local social enterprises.",
     date: "2025-11-09",
     time: "08:30",
     location: "Flagstaff Gardens",
@@ -141,17 +146,18 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3000",
     max_participants: 25,
     activity_type: "park",
-    allowed_pet_sizes: ["small", "medium", "large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["small", "medium", "large"],
+    required_vaccination_status: "not_required",
     social_requirements: {
+      friendly_with_cats: true,
       friendly_with_children: true
     },
     latitude: -37.8104,
     longitude: 144.9546
   },
   {
-    title: "Pet Adoption Awareness Picnic",
-    description: "Meet adoptable pets from local shelters and enjoy a picnic with fellow animal lovers.",
+    title: "Homelessness Awareness Campaign",
+    description: "Public awareness campaign and service referrals focused on housing insecurity and support access.",
     date: "2025-11-12",
     time: "12:00",
     location: "Carlton Gardens",
@@ -160,7 +166,7 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3053",
     max_participants: null,
     activity_type: "event",
-    allowed_pet_sizes: ["small", "medium", "large", "extra_large"],
+    allowed_scope_levels: ["small", "medium", "large", "extra_large"],
     required_vaccination_status: "not_required",
     social_requirements: {
       friendly_with_dogs: true,
@@ -170,8 +176,8 @@ const sampleActivities: SampleActivity[] = [
     longitude: 144.9717
   },
   {
-    title: "Agility Course Fun Day",
-    description: "Bring your dogs to try out tunnels, jumps, and weave poles in a safe agility setup.",
+    title: "Digital Literacy Workshop",
+    description: "Hands-on digital skills workshop for community members and small business owners.",
     date: "2025-11-16",
     time: "10:00",
     location: "Burnley Oval",
@@ -180,17 +186,17 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3121",
     max_participants: 18,
     activity_type: "training",
-    allowed_pet_sizes: ["medium", "large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["medium", "large"],
+    required_vaccination_status: "partial",
     social_requirements: {
-      friendly_with_dogs: true
+      friendly_with_cats: true
     },
     latitude: -37.8289,
     longitude: 145.0156
   },
   {
-    title: "Pet Photography Day",
-    description: "Professional photographer offering free portraits of pets and owners.",
+    title: "Cultural Diversity Celebration",
+    description: "Inclusive cultural event celebrating diverse communities through food, arts, and storytelling.",
     date: "2025-11-22",
     time: "13:00",
     location: "Treasury Gardens",
@@ -199,17 +205,19 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3002",
     max_participants: 30,
     activity_type: "event",
-    allowed_pet_sizes: ["small", "medium", "large", "extra_large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["small", "medium", "large", "extra_large"],
+    required_vaccination_status: "not_required",
     social_requirements: {
+      friendly_with_dogs: true,
+      friendly_with_cats: true,
       friendly_with_children: true
     },
     latitude: -37.8145,
     longitude: 144.9737
   },
   {
-    title: "Senior Dogs Meetup",
-    description: "A calm meetup for older dogs and their owners to share experiences and tips.",
+    title: "Senior Community Support Drive",
+    description: "Community outreach drive coordinating volunteers, resources, and services for older residents.",
     date: "2025-11-29",
     time: "16:00",
     location: "Edinburgh Gardens",
@@ -218,10 +226,10 @@ const sampleActivities: SampleActivity[] = [
     postcode: "3065",
     max_participants: 12,
     activity_type: "park",
-    allowed_pet_sizes: ["medium", "large", "extra_large"],
-    required_vaccination_status: "required",
+    allowed_scope_levels: ["medium", "large", "extra_large"],
+    required_vaccination_status: "not_required",
     social_requirements: {
-      friendly_with_dogs: true
+      friendly_with_children: true
     },
     latitude: -37.7837,
     longitude: 144.9873
@@ -277,7 +285,8 @@ serve(async (req) => {
         postcode: activity.postcode,
         max_participants: activity.max_participants,
         activity_type: activity.activity_type,
-        allowed_pet_sizes: activity.allowed_pet_sizes,
+        // Keep legacy DB column name for compatibility
+        allowed_pet_sizes: activity.allowed_scope_levels,
         required_vaccination_status: activity.required_vaccination_status,
         social_requirements: activity.social_requirements,
         latitude: activity.latitude,

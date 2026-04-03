@@ -34,7 +34,7 @@ const Navigation = () => {
             </Link>
             {user && (
               <>
-                <Link to="/pets" className="text-foreground hover:text-primary transition-smooth">
+                <Link to="/causes" className="text-foreground hover:text-primary transition-smooth">
                   My Causes
                 </Link>
                 <Link to="/profile" className="text-foreground hover:text-primary transition-smooth">
@@ -61,7 +61,7 @@ const Navigation = () => {
               <div className="flex items-center gap-3">
                 {!isMobile && <NotificationDropdown />}
                 <Link to="/profile">
-                  <Button variant="pet" className="transition-smooth flex items-center gap-2">
+                  <Button variant="cause" className="transition-smooth flex items-center gap-2">
                     <User className="w-4 h-4" />
                     Profile
                   </Button>
@@ -75,7 +75,7 @@ const Navigation = () => {
                   </Button>
                 </AuthModal>
                 <AuthModal>
-                  <Button variant="pet" className="transition-smooth">
+                  <Button variant="cause" className="transition-smooth">
                     Join Now
                   </Button>
                 </AuthModal>
@@ -115,7 +115,7 @@ const Navigation = () => {
               {user && (
                 <>
                   <Link 
-                    to="/pets" 
+                    to="/causes" 
                     className="block text-foreground hover:text-primary transition-smooth"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -153,7 +153,7 @@ const Navigation = () => {
               <div className="pt-3 space-y-2">
                 {user ? (
                   <Link to="/profile" onClick={() => setIsMenuOpen(false)}>
-                    <Button variant="pet" className="w-full transition-smooth flex items-center gap-2">
+                    <Button variant="cause" className="w-full transition-smooth flex items-center gap-2">
                       <User className="w-4 h-4" />
                       Profile
                     </Button>
@@ -166,7 +166,7 @@ const Navigation = () => {
                       </Button>
                     </AuthModal>
                     <AuthModal>
-                      <Button variant="pet" className="w-full transition-smooth">
+                      <Button variant="cause" className="w-full transition-smooth">
                         Join Now
                       </Button>
                     </AuthModal>

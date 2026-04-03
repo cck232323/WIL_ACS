@@ -12,10 +12,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { useSubmitHandler } from '@/hooks/useSubmitHandler';
 import { useAuth } from '@/contexts/AuthContext';
-import { PetService } from '@/lib/services/PetService';
-import { Pet, CreatePetDTO, UpdatePetDTO } from '@/lib/types/entities';
+import { CauseProfileService } from '@/lib/services/CauseProfileService';
+import { CauseProfile, CreateCauseProfileDTO, UpdateCauseProfileDTO } from '@/lib/types/entities';
 
-const petFormSchema = z.object({
+const causeProfileFormSchema = z.object({
   name: z.string().min(1, 'Please enter a cause name'),
   breed: z.string().optional(),
   age_years: z.number().min(0).max(30).optional(),
@@ -32,22 +32,22 @@ const petFormSchema = z.object({
   avatar_url: z.string().optional(),
 });
 
-type PetFormData = z.infer<typeof petFormSchema>;
+type CauseProfileFormData = z.infer<typeof causeProfileFormSchema>;
 
-interface PetFormDialogProps {
+interface CauseProfileFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  pet?: Pet | null;
+  causeProfile?: CauseProfile | null;
   onSuccess: () => void;
 }
 
-export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDialogProps) {
+export function CauseProfileFormDialog({ open, onOpenChange, causeProfile, onSuccess }: CauseProfileFormDialogProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
 
-  const form = useForm<PetFormData>({
-    resolver: zodResolver(petFormSchema),
+  const form = useForm<CauseProfileFormData>({
+    resolver: zodResolver(causeProfileFormSchema),
     defaultValues: {
       name: '',
       breed: '',
@@ -66,7 +66,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
     },
   });
 
-  const { handleSubmit: handlePetSubmit, isSubmitting } = useSubmitHandler({
+  const { handleSubmit: handleCauseProfileSubmit, isSubmitting } = useSubmitHandler({
     onSuccess: () => {
       onSuccess();
     },
@@ -75,22 +75,22 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
   });
 
   useEffect(() => {
-    if (pet) {
+    if (causeProfile) {
       form.reset({
-        name: pet.name,
-        breed: pet.breed || '',
-        age_years: pet.age_years || undefined,
-        age_months: pet.age_months || undefined,
-        gender: pet.gender || undefined,
-        weight_kg: pet.weight_kg || undefined,
-        size_category: pet.size_category || undefined,
-        personality_traits: pet.personality_traits?.join(', ') || '',
-        medical_notes: pet.medical_notes || '',
-        vaccination_status: pet.vaccination_status || undefined,
-        is_friendly_with_dogs: pet.is_friendly_with_dogs ?? true,
-        is_friendly_with_cats: pet.is_friendly_with_cats ?? true,
-        is_friendly_with_children: pet.is_friendly_with_children ?? true,
-        avatar_url: pet.avatar_url || '',
+        name: causeProfile.name,
+        breed: causeProfile.breed || '',
+        age_years: causeProfile.age_years || undefined,
+        age_months: causeProfile.age_months || undefined,
+        gender: causeProfile.gender || undefined,
+        weight_kg: causeProfile.weight_kg || undefined,
+        size_category: causeProfile.size_category || undefined,
+        personality_traits: causeProfile.personality_traits?.join(', ') || '',
+        medical_notes: causeProfile.medical_notes || '',
+        vaccination_status: causeProfile.vaccination_status || undefined,
+        is_friendly_with_dogs: causeProfile.is_friendly_with_dogs ?? true,
+        is_friendly_with_cats: causeProfile.is_friendly_with_cats ?? true,
+        is_friendly_with_children: causeProfile.is_friendly_with_children ?? true,
+        avatar_url: causeProfile.avatar_url || '',
       });
     } else {
       form.reset({
@@ -110,32 +110,37 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
         avatar_url: '',
       });
     }
-  }, [pet, form]);
+  }, [causeProfile, form]);
 
-  const onSubmit = async (data: PetFormData) => {
+  const onSubmit = async (data: CauseProfileFormData) => {
     if (!user) return;
 
-    await handlePetSubmit(async () => {
+    await handleCauseProfileSubmit(async () => {
       // 处理性格特征
       const personality_traits = data.personality_traits
         ? data.personality_traits.split(',').map(trait => trait.trim()).filter(Boolean)
         : [];
 
-      const petData = {
+      const causeProfileData = {
         ...data,
         personality_traits: personality_traits.length > 0 ? personality_traits : undefined,
       };
 
-      if (pet) {
-        // 更新宠物
-        await PetService.updatePet(pet.id, petData as UpdatePetDTO, user.id);
+      if (causeProfile) {
+        await CauseProfileService.updateCauseProfile(
+          causeProfile.id,
+          causeProfileData as UpdateCauseProfileDTO,
+          user.id
+        );
         toast({
           title: 'Cause Updated',
           description: `Successfully updated "${data.name}"`,
         });
       } else {
-        // Create new pet
-        await PetService.createPet(petData as CreatePetDTO, user.id);
+        await CauseProfileService.createCauseProfile(
+          causeProfileData as CreateCauseProfileDTO,
+          user.id
+        );
         toast({
           title: 'Cause Added',
           description: `Successfully added "${data.name}"`,
@@ -148,7 +153,7 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{pet ? 'Edit Cause Profile' : 'Add New Cause Profile'}</DialogTitle>
+          <DialogTitle>{causeProfile ? 'Edit Cause Profile' : 'Add New Cause Profile'}</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
@@ -436,8 +441,8 @@ export function PetFormDialog({ open, onOpenChange, pet, onSuccess }: PetFormDia
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={loading} className="btn-pet">
-                {loading ? 'Saving...' : pet ? 'Update' : 'Add Cause'}
+              <Button type="submit" disabled={loading} className="btn-cause">
+                {loading ? 'Saving...' : causeProfile ? 'Update' : 'Add Cause'}
               </Button>
             </div>
           </form>

@@ -34,7 +34,7 @@ export interface Activity {
   activity_type: string;
   latitude: number | null;
   longitude: number | null;
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes: string[] | null;
   required_vaccination_status: string | null;
   pet_type_restrictions: string[] | null;
@@ -102,7 +102,7 @@ export interface CreateActivityDTO {
   activity_type?: string;
   latitude?: number;
   longitude?: number;
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes?: string[];
   required_vaccination_status?: string;
   pet_type_restrictions?: string[];
@@ -129,7 +129,7 @@ export interface UpdateActivityDTO {
   activity_type?: string;
   latitude?: number;
   longitude?: number;
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes?: string[];
   required_vaccination_status?: string;
   pet_type_restrictions?: string[];
@@ -160,8 +160,8 @@ export interface UpdateProfileDTO {
   bio?: string;
 }
 
-// 宠物相关类型
-export interface Pet {
+// Cause profile types
+export interface CauseProfile {
   id: string;
   owner_id: string;
   name: string;
@@ -183,7 +183,7 @@ export interface Pet {
   profiles?: Pick<Profile, 'display_name' | 'username'>;
 }
 
-export interface CreatePetDTO {
+export interface CreateCauseProfileDTO {
   name: string;
   breed?: string;
   age_years?: number;
@@ -200,7 +200,7 @@ export interface CreatePetDTO {
   avatar_url?: string;
 }
 
-export interface UpdatePetDTO {
+export interface UpdateCauseProfileDTO {
   name?: string;
   breed?: string;
   age_years?: number;
@@ -340,7 +340,7 @@ export interface Group {
   postcode: string | null;
   city: string | null;
   state: string | null;
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes: string[] | null;
   required_vaccination_status: string | null;
   pet_type_restrictions: string[] | null;
@@ -366,7 +366,7 @@ export interface CreateGroupDTO {
   postcode?: string;
   city?: string;
   state?: string;
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes?: string[];
   required_vaccination_status?: string;
   pet_type_restrictions?: string[];
@@ -388,7 +388,7 @@ export interface UpdateGroupDTO {
   postcode?: string;
   city?: string;
   state?: string;
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes?: string[];
   required_vaccination_status?: string;
   pet_type_restrictions?: string[];

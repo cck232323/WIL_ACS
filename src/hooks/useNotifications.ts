@@ -44,7 +44,7 @@ export const useNotifications = () => {
         if (priority === 'high') {
           PushNotificationService.showLocalNotification(newNotification.title, {
             body: newNotification.message,
-            icon: '/petamant-logo.png',
+            icon: '/awarenet-logo.png',
             tag: newNotification.id,
           });
         }

@@ -25,7 +25,7 @@ export const createActivitySchema = z.object({
   activity_type: z.enum(['park', 'beach', 'indoor', 'cafe', 'trail', 'dog_park', 'event', 'other']).default('park'),
   latitude: z.number().min(-90).max(90).optional(),
   longitude: z.number().min(-180).max(180).optional(),
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes: z.array(z.enum(['small', 'medium', 'large', 'extra_large'])).optional(),
   required_vaccination_status: z.enum(['up_to_date', 'partial', 'none', 'not_required']).optional(),
   pet_type_restrictions: z.array(z.string()).optional(),
@@ -80,7 +80,7 @@ export const createGroupSchema = z.object({
   city: z.string().max(100).optional(),
   state: z.enum(['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT']).optional(),
   postcode: z.string().max(10).optional(),
-  // Pet restriction fields
+  // Participation requirement fields (legacy column names)
   allowed_pet_sizes: z.array(z.enum(['small', 'medium', 'large', 'extra_large'])).optional(),
   required_vaccination_status: z.enum(['up_to_date', 'partial', 'none', 'not_required']).optional(),
   pet_type_restrictions: z.array(z.string()).optional(),

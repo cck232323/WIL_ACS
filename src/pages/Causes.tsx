@@ -3,34 +3,34 @@ import { Plus, Heart, Globe, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
-import { PetService } from '@/lib/services/PetService';
-import { Pet } from '@/lib/types/entities';
-import { PetCard } from '@/components/PetCard';
-import { PetFormDialog } from '@/components/PetFormDialog';
+import { CauseProfileService } from '@/lib/services/CauseProfileService';
+import type { CauseProfile } from '@/lib/types/entities';
+import { CauseProfileCard } from '@/components/CauseProfileCard';
+import { CauseProfileFormDialog } from '@/components/CauseProfileFormDialog';
 import Navigation from '@/components/Navigation';
 import SEO from '@/components/SEO';
 
-export default function Pets() {
+export default function Causes() {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [pets, setPets] = useState<Pet[]>([]);
+  const [causeProfiles, setCauseProfiles] = useState<CauseProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editingPet, setEditingPet] = useState<Pet | null>(null);
+  const [editingCauseProfile, setEditingCauseProfile] = useState<CauseProfile | null>(null);
 
   useEffect(() => {
     if (user) {
-      fetchUserPets();
+      fetchUserCauseProfiles();
     }
   }, [user]);
 
-  const fetchUserPets = async () => {
+  const fetchUserCauseProfiles = async () => {
     if (!user) return;
-    
+
     try {
       setLoading(true);
-      const userPets = await PetService.getUserPets(user.id);
-      setPets(userPets);
+      const userCauseProfiles = await CauseProfileService.getUserCauseProfiles(user.id);
+      setCauseProfiles(userCauseProfiles);
     } catch (error: any) {
       toast({
         title: 'Failed to load causes',
@@ -42,28 +42,28 @@ export default function Pets() {
     }
   };
 
-  const handleAddPet = () => {
-    setEditingPet(null);
+  const handleAddCauseProfile = () => {
+    setEditingCauseProfile(null);
     setIsFormOpen(true);
   };
 
-  const handleEditPet = (pet: Pet) => {
-    setEditingPet(pet);
+  const handleEditCauseProfile = (causeProfile: CauseProfile) => {
+    setEditingCauseProfile(causeProfile);
     setIsFormOpen(true);
   };
 
-  const handleDeletePet = async (pet: Pet) => {
+  const handleDeleteCauseProfile = async (causeProfile: CauseProfile) => {
     if (!user) return;
-    
-    if (!confirm(`Are you sure you want to delete the cause profile "${pet.name}"?`)) return;
+
+    if (!confirm(`Are you sure you want to delete the cause profile "${causeProfile.name}"?`)) return;
 
     try {
-      await PetService.deletePet(pet.id, user.id);
+      await CauseProfileService.deleteCauseProfile(causeProfile.id, user.id);
       toast({
         title: 'Cause deleted successfully',
-        description: `"${pet.name}" has been removed from your causes`,
+        description: `"${causeProfile.name}" has been removed from your causes`,
       });
-      fetchUserPets();
+      fetchUserCauseProfiles();
     } catch (error: any) {
       toast({
         title: 'Failed to delete cause',
@@ -75,8 +75,8 @@ export default function Pets() {
 
   const handleFormSuccess = () => {
     setIsFormOpen(false);
-    setEditingPet(null);
-    fetchUserPets();
+    setEditingCauseProfile(null);
+    fetchUserCauseProfiles();
   };
 
   if (loading) {
@@ -97,16 +97,15 @@ export default function Pets() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/20 to-accent/20">
-      <SEO 
+      <SEO
         title="My Causes - Cause Management"
         description="Manage your causes on AwareNet. Create detailed cause profiles, track progress, and find the perfect campaigns for the issues you care about."
         keywords="cause profile, social cause, advocacy, cause management, social awareness"
         type="website"
       />
       <Navigation />
-      
+
       <div className="container-responsive section-spacing">
-        {/* Header Section */}
         <div className="text-center mb-12 animate-fade-in">
           <div className="flex justify-center mb-6">
             <div className="relative">
@@ -114,7 +113,7 @@ export default function Pets() {
                 <Globe className="w-12 h-12 text-white" />
               </div>
               <div className="absolute -top-2 -right-2">
-                <Heart className="w-6 h-6 text-pet-coral animate-bounce" />
+                <Heart className="w-6 h-6 text-cause-coral animate-bounce" />
               </div>
             </div>
           </div>
@@ -126,7 +125,7 @@ export default function Pets() {
           </p>
         </div>
 
-        {pets.length === 0 ? (
+        {causeProfiles.length === 0 ? (
           <div className="text-center py-16 animate-scale-in">
             <div className="max-w-md mx-auto card-glass rounded-3xl p-12">
               <div className="text-8xl mb-6 animate-bounce-in">🌍</div>
@@ -134,10 +133,10 @@ export default function Pets() {
               <p className="text-muted-foreground mb-8 leading-relaxed">
                 Add your first cause and start discovering impactful campaigns together!
               </p>
-              <Button 
-                onClick={handleAddPet} 
+              <Button
+                onClick={handleAddCauseProfile}
                 size="lg"
-                className="btn-pet flex items-center gap-3 text-lg px-8 py-4"
+                className="btn-cause flex items-center gap-3 text-lg px-8 py-4"
               >
                 <Plus className="h-5 w-5" />
                 Add Your First Cause
@@ -147,12 +146,11 @@ export default function Pets() {
           </div>
         ) : (
           <>
-            {/* Add Cause Button */}
             <div className="flex justify-center mb-12">
-              <Button 
-                onClick={handleAddPet} 
+              <Button
+                onClick={handleAddCauseProfile}
                 size="lg"
-                className="btn-pet flex items-center gap-3 text-lg px-8 py-4 hover-lift"
+                className="btn-cause flex items-center gap-3 text-lg px-8 py-4 hover-lift"
               >
                 <Plus className="h-5 w-5" />
                 Add New Cause
@@ -160,18 +158,17 @@ export default function Pets() {
               </Button>
             </div>
 
-            {/* Causes Grid */}
             <div className="responsive-grid-3 animate-slide-up">
-              {pets.map((pet, index) => (
-                <div 
-                  key={pet.id} 
+              {causeProfiles.map((causeProfile, index) => (
+                <div
+                  key={causeProfile.id}
                   className="animate-fade-in hover-lift"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <PetCard
-                    pet={pet}
-                    onEdit={handleEditPet}
-                    onDelete={handleDeletePet}
+                  <CauseProfileCard
+                    causeProfile={causeProfile}
+                    onEdit={handleEditCauseProfile}
+                    onDelete={handleDeleteCauseProfile}
                     showActions={true}
                   />
                 </div>
@@ -181,10 +178,10 @@ export default function Pets() {
         )}
       </div>
 
-      <PetFormDialog
+      <CauseProfileFormDialog
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
-        pet={editingPet}
+        causeProfile={editingCauseProfile}
         onSuccess={handleFormSuccess}
       />
     </div>

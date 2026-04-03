@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { PetService } from '@/lib/services/PetService';
+import { CauseProfileService } from '@/lib/services/CauseProfileService';
 import { ActivityService } from '@/lib/services/ActivityService';
-import { PetCompatibilityService } from '@/lib/services/PetCompatibilityService';
-import type { Activity, Pet } from '@/lib/types/entities';
+import { CauseProfileCompatibilityService } from '@/lib/services/CauseProfileCompatibilityService';
+import type { Activity, CauseProfile } from '@/lib/types/entities';
 
 interface ScoredActivity extends Activity {
   compatibilityScore: number;
-  matchingPet?: Pet;
+  matchingCauseProfile?: CauseProfile;
 }
 
 export const useRecommendedActivities = () => {
@@ -27,9 +27,9 @@ export const useRecommendedActivities = () => {
     try {
       setLoading(true);
       
-      // Fetch user's pets
-      const pets = await PetService.getUserPets(user.id);
-      if (pets.length === 0) {
+      // Fetch user's cause profiles
+      const causeProfiles = await CauseProfileService.getUserCauseProfiles(user.id);
+      if (causeProfiles.length === 0) {
         setRecommendedActivities([]);
         return;
       }
@@ -37,15 +37,15 @@ export const useRecommendedActivities = () => {
       // Fetch all activities
       const activities = await ActivityService.getActivities();
 
-      // Score each activity for each pet
+      // Score each activity for each cause profile
       const scoredActivities: ScoredActivity[] = [];
 
       activities.forEach(activity => {
         let bestScore = 0;
-        let bestPet: Pet | undefined;
+        let bestCauseProfile: CauseProfile | undefined;
 
-        pets.forEach(pet => {
-          const score = PetCompatibilityService.getCompatibilityScore(pet, {
+        causeProfiles.forEach(causeProfile => {
+          const score = CauseProfileCompatibilityService.getCompatibilityScore(causeProfile, {
             allowed_pet_sizes: activity.allowed_pet_sizes,
             required_vaccination_status: activity.required_vaccination_status,
             social_requirements: activity.social_requirements,
@@ -53,7 +53,7 @@ export const useRecommendedActivities = () => {
 
           if (score > bestScore) {
             bestScore = score;
-            bestPet = pet;
+            bestCauseProfile = causeProfile;
           }
         });
 
@@ -61,7 +61,7 @@ export const useRecommendedActivities = () => {
           scoredActivities.push({
             ...activity,
             compatibilityScore: bestScore,
-            matchingPet: bestPet,
+            matchingCauseProfile: bestCauseProfile,
           });
         }
       });

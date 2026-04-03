@@ -53,13 +53,13 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				pet: {
-					orange: 'hsl(var(--pet-orange))',
-					coral: 'hsl(var(--pet-coral))',
-					blue: 'hsl(var(--pet-blue))',
-					ocean: 'hsl(var(--pet-ocean))',
-					sage: 'hsl(var(--pet-sage))',
-					cream: 'hsl(var(--pet-cream))'
+				cause: {
+					orange: 'hsl(var(--cause-orange))',
+					coral: 'hsl(var(--cause-coral))',
+					blue: 'hsl(var(--cause-blue))',
+					ocean: 'hsl(var(--cause-ocean))',
+					sage: 'hsl(var(--cause-sage))',
+					cream: 'hsl(var(--cause-cream))'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',

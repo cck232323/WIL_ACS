@@ -1,11 +1,11 @@
 // Service Worker for Web Push Notifications
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {};
-  const title = data.title || 'Petamant Notification';
+  const title = data.title || 'AwareNet Notification';
   const options = {
     body: data.message || data.body || 'You have a new notification',
-    icon: '/petamant-logo.png',
-    badge: '/petamant-logo.png',
+    icon: '/awarenet-logo.png',
+    badge: '/awarenet-logo.png',
     data: data.data || {},
     tag: data.tag || 'default',
     requireInteraction: data.priority === 'high',

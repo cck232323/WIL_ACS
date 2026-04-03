@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Plus, Calendar, MapPin, Users, Edit, Trash2, Clock, XCircle, CheckCircle } from "lucide-react";
 import { format } from "date-fns";
 import Navigation from "@/components/Navigation";
-import { PetRestrictionFields } from "@/components/PetRestrictionFields";
+import { ParticipationRequirementFields } from "@/components/ParticipationRequirementFields";
 import { ImageUploadField } from "@/components/ImageUploadField";
 import CreateGroupDialog from "@/components/CreateGroupDialog";
 import { useProfileData } from "./ProfileData";
@@ -172,7 +172,7 @@ const ProfileView = () => {
                   </CardTitle>
                   <Dialog open={creatingActivity} onOpenChange={setCreatingActivity}>
                     <DialogTrigger asChild>
-                      <Button variant="pet" size="sm" className="flex items-center gap-2">
+                      <Button variant="cause" size="sm" className="flex items-center gap-2">
                         <Plus className="w-4 h-4" />
                         Create Campaign
                       </Button>
@@ -266,11 +266,11 @@ const ProfileView = () => {
                           />
                         </div>
                         
-                        <PetRestrictionFields
-                          allowedPetSizes={activityForm.allowed_pet_sizes}
-                          onAllowedPetSizesChange={(sizes) => setActivityForm({ ...activityForm, allowed_pet_sizes: sizes })}
-                          requiredVaccinationStatus={activityForm.required_vaccination_status}
-                          onRequiredVaccinationStatusChange={(status) => setActivityForm({ ...activityForm, required_vaccination_status: status })}
+                        <ParticipationRequirementFields
+                          allowedScopeLevels={activityForm.allowed_pet_sizes}
+                          onAllowedScopeLevelsChange={(sizes) => setActivityForm({ ...activityForm, allowed_pet_sizes: sizes })}
+                          requiredVerificationStatus={activityForm.required_vaccination_status}
+                          onRequiredVerificationStatusChange={(status) => setActivityForm({ ...activityForm, required_vaccination_status: status })}
                           socialRequirements={activityForm.social_requirements}
                           onSocialRequirementsChange={(requirements) => setActivityForm({ 
                             ...activityForm, 
@@ -388,7 +388,7 @@ const ProfileView = () => {
                     )}
                     <Dialog open={creatingMerchant} onOpenChange={setCreatingMerchant}>
                       <DialogTrigger asChild>
-                        <Button variant="pet" size="sm" className="flex items-center gap-2">
+                        <Button variant="cause" size="sm" className="flex items-center gap-2">
                           <Plus className="w-4 h-4" />
                           Create Merchant
                         </Button>
@@ -530,7 +530,7 @@ const ProfileView = () => {
                     onSuccess={fetchUserData}
                   />
                   <Button
-                    variant="pet"
+                    variant="cause"
                     size="sm"
                     className="flex items-center gap-2"
                     onClick={() => setCreatingGroup(true)}

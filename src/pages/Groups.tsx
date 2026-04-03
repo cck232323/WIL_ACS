@@ -196,7 +196,7 @@ const Groups = () => {
               </Button>
               
               {user && (
-                <Button onClick={() => setShowCreateDialog(true)} className="btn-pet">
+                <Button onClick={() => setShowCreateDialog(true)} className="btn-cause">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Community
                 </Button>
@@ -222,7 +222,7 @@ const Groups = () => {
                 Be the first to create a group in your area!
               </p>
               {user && (
-                <Button onClick={() => setShowCreateDialog(true)} className="btn-pet">
+                <Button onClick={() => setShowCreateDialog(true)} className="btn-cause">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Community
                 </Button>
@@ -276,7 +276,7 @@ const Groups = () => {
                     </div>
                   </div>
 
-                  {user && !group.is_member && group.creator_id !== user.id && (
+                  {/* {user && !group.is_member && group.creator_id !== user.id && (
                     <div className="mb-3">
                       <Select
                         value={joinRoles[group.id] || 'member'}
@@ -297,10 +297,10 @@ const Groups = () => {
                         </SelectContent>
                       </Select>
                     </div>
-                  )}
+                  )} */}
 
                   <Button 
-                    className="w-full btn-pet"
+                    className="w-full btn-cause"
                     onClick={(e) => {
                       e.stopPropagation();
                       if (group.is_member || group.creator_id === user?.id) {

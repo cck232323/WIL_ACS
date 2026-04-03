@@ -23,7 +23,7 @@ CREATE TABLE public.activities (
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
 );
 
--- Create pets table for pet information
+-- Create cause profile table (legacy name: pets)
 CREATE TABLE public.pets (
   id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
   owner_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
@@ -94,7 +94,7 @@ ON public.activities FOR UPDATE USING (auth.uid() = creator_id);
 CREATE POLICY "Users can delete their own activities" 
 ON public.activities FOR DELETE USING (auth.uid() = creator_id);
 
--- Pets policies
+-- Cause profile policies (legacy table name: pets)
 CREATE POLICY "Users can view their own pets" 
 ON public.pets FOR SELECT USING (auth.uid() = owner_id);
 

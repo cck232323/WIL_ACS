@@ -36,13 +36,13 @@ export default function ForMerchants() {
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
               {user ? (
-                <Button className="btn-pet" size="lg" onClick={() => navigate("/merchant")}>
+                <Button className="btn-cause" size="lg" onClick={() => navigate("/merchant")}>
                   Open Business Dashboard
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               ) : (
                 <AuthModal>
-                  <Button className="btn-pet" size="lg">
+                  <Button className="btn-cause" size="lg">
                     Create a business profile
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Button>

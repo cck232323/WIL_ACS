@@ -82,7 +82,7 @@ const SeedData = () => {
           <Card className="card-glass">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <Sparkles className="w-8 h-8 text-pet-orange" />
+                <Sparkles className="w-8 h-8 text-cause-orange" />
                 <div>
                   <CardTitle className="text-2xl">Seed Sample Campaigns</CardTitle>
                   <CardDescription className="mt-2">
@@ -110,7 +110,7 @@ const SeedData = () => {
                     </ul>
                   </div>
 
-                  <div className="bg-pet-orange/10 border border-pet-orange/20 rounded-lg p-4">
+                  <div className="bg-cause-orange/10 border border-cause-orange/20 rounded-lg p-4">
                     <p className="text-sm">
                       <strong>Note:</strong> All campaigns will be created with you as the organizer. 
                       These are sample campaigns across major locations to support testing and demos.
@@ -120,7 +120,7 @@ const SeedData = () => {
                   <Button
                     onClick={handleSeedActivities}
                     disabled={isLoading}
-                    className="w-full btn-pet text-lg py-6"
+                    className="w-full btn-cause text-lg py-6"
                     size="lg"
                   >
                     {isLoading ? (

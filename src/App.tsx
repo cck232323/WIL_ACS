@@ -8,7 +8,7 @@ import Index from "./pages/Index";
 import AdminDashboard from "./pages/AdminDashboard";
 import Profile from "./pages/Profile";
 import PublicProfile from "./pages/PublicProfile";
-import Pets from "./pages/Pets";
+import Causes from "./pages/Causes";
 import Activities from "./pages/Activities";
 import ActivityDetail from "./pages/ActivityDetail";
 import ActivityRegistration from "./pages/ActivityRegistration";
@@ -35,7 +35,7 @@ const App = () => (
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:identifier" element={<PublicProfile />} />
-            <Route path="/pets" element={<Pets />} />
+            <Route path="/causes" element={<Causes />} />
             <Route path="/activities" element={<Activities />} />
             <Route path="/activities/:id" element={<ActivityDetail />} />
             <Route path="/activities/:id/register" element={<ActivityRegistration />} />

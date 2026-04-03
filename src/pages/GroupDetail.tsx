@@ -212,7 +212,7 @@ const GroupDetail = () => {
                             <SelectItem value="admin">Admin</SelectItem>
                           </SelectContent>
                         </Select>
-                        <Button onClick={handleJoinGroup} className="btn-pet">
+                        <Button onClick={handleJoinGroup} className="btn-cause">
                           Join Group
                         </Button>
                       </div>
@@ -266,7 +266,7 @@ const GroupDetail = () => {
                   <Button
                     onClick={handleCreatePost}
                     disabled={!newPostContent.trim() || isSubmitting}
-                    className="btn-pet"
+                    className="btn-cause"
                   >
                     <Send className="w-4 h-4 mr-2" />
                     Post

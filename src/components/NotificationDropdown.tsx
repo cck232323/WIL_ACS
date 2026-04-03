@@ -39,9 +39,9 @@ const NotificationDropdown = () => {
     switch (type) {
       case 'activity_comment':
       case 'comment_reply':
-        return <MessageCircle className="w-4 h-4 text-pet-blue" />;
+        return <MessageCircle className="w-4 h-4 text-cause-blue" />;
       default:
-        return <Bell className="w-4 h-4 text-pet-orange" />;
+        return <Bell className="w-4 h-4 text-cause-orange" />;
     }
   };
 

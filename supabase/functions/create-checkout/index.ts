@@ -48,7 +48,7 @@ serve(async (req) => {
     const orderId = String(body?.orderId || "").trim();
     if (!orderId) return json({ error: "Missing orderId" }, 400);
 
-    const origin = req.headers.get("origin") || "https://petamant.com";
+    const origin = req.headers.get("origin") || "https://awarenet.com";
 
     // Service role for DB reads/writes
     const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
@@ -75,7 +75,7 @@ serve(async (req) => {
           price_data: {
             currency: (order.currency || "AUD").toLowerCase(),
             product_data: {
-              name: "Pet activity registration",
+              name: "Campaign registration",
             },
             unit_amount: Number(order.amount_cents),
           },

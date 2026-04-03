@@ -98,7 +98,7 @@ const Activities = () => {
               </p>
               {user && (
                 <Link to="/profile">
-                  <Button variant="pet" size="lg" className="btn-pet">
+                  <Button variant="cause" size="lg" className="btn-cause">
                     Create Campaign
                   </Button>
                 </Link>
@@ -123,19 +123,19 @@ const Activities = () => {
                         <p className="text-muted-foreground mb-4 line-clamp-2">{activity.description}</p>
                         
                         <div className="flex flex-wrap gap-3 mb-4">
-                          <div className="flex items-center gap-2 px-3 py-1 bg-pet-orange/10 text-pet-orange rounded-full text-sm">
+                          <div className="flex items-center gap-2 px-3 py-1 bg-cause-orange/10 text-cause-orange rounded-full text-sm">
                             <MapPin className="w-4 h-4" />
                             {activity.location}
                           </div>
-                          <div className="flex items-center gap-2 px-3 py-1 bg-pet-blue/10 text-pet-blue rounded-full text-sm">
+                          <div className="flex items-center gap-2 px-3 py-1 bg-cause-blue/10 text-cause-blue rounded-full text-sm">
                             <Calendar className="w-4 h-4" />
                             {format(new Date(activity.activity_date), 'MMM dd, yyyy • HH:mm')}
                           </div>
-                          <div className="flex items-center gap-2 px-3 py-1 bg-pet-cream/30 text-pet-ocean rounded-full text-sm">
+                          <div className="flex items-center gap-2 px-3 py-1 bg-cause-cream/30 text-cause-ocean rounded-full text-sm">
                             {formatPrice(activity.price_cents, activity.currency)}
                           </div>
                           {activity.max_participants && (
-                            <div className="flex items-center gap-2 px-3 py-1 bg-pet-sage/10 text-pet-sage rounded-full text-sm">
+                            <div className="flex items-center gap-2 px-3 py-1 bg-cause-sage/10 text-cause-sage rounded-full text-sm">
                               <Users className="w-4 h-4" />
                               Max {activity.max_participants} participants
                             </div>
@@ -152,11 +152,12 @@ const Activities = () => {
                     <div className="flex flex-col gap-3 mt-6">
                       <div className="flex gap-2">
                         <Link to={`/activities/${activity.id}`} className="flex-1">
-                          <Button variant="outline" className="w-full hover:border-pet-orange hover:text-pet-orange transition-all">
+                          <Button variant="outline" className="w-full hover:border-cause-orange hover:text-cause-orange transition-all">
                             View Details
                           </Button>
                         </Link>
                         {user ? (
+
                           user.id === activity.creator_id ? (
                             <div className="flex-1">
                               <Button className="w-full btn-pet opacity-80" disabled>
@@ -170,9 +171,10 @@ const Activities = () => {
                               </Button>
                             </Link>
                           )
+
                         ) : (
                           <AuthModal onSuccess={() => navigate(`/activities/${activity.id}/register`)}>
-                            <Button className="w-full btn-pet">
+                            <Button className="w-full btn-cause">
                               {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                             </Button>
                           </AuthModal>

@@ -57,10 +57,10 @@ const FeaturedActivities = () => {
     >
       {/* Decorative background elements */}
       <div className="absolute inset-0 opacity-40">
-        <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-gradient-to-br from-pet-sage/20 to-pet-blue/15 blur-3xl"></div>
-        <div className="absolute top-32 right-16 w-40 h-40 rounded-full bg-gradient-to-br from-pet-coral/15 to-pet-ocean/12 blur-3xl"></div>
-        <div className="absolute bottom-20 left-1/4 w-36 h-36 rounded-full bg-gradient-to-br from-pet-cream/25 to-pet-sage/15 blur-3xl"></div>
-        <div className="absolute bottom-32 right-1/3 w-28 h-28 rounded-full bg-gradient-to-br from-pet-blue/18 to-pet-coral/12 blur-2xl"></div>
+        <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-gradient-to-br from-cause-sage/20 to-cause-blue/15 blur-3xl"></div>
+        <div className="absolute top-32 right-16 w-40 h-40 rounded-full bg-gradient-to-br from-cause-coral/15 to-cause-ocean/12 blur-3xl"></div>
+        <div className="absolute bottom-20 left-1/4 w-36 h-36 rounded-full bg-gradient-to-br from-cause-cream/25 to-cause-sage/15 blur-3xl"></div>
+        <div className="absolute bottom-32 right-1/3 w-28 h-28 rounded-full bg-gradient-to-br from-cause-blue/18 to-cause-coral/12 blur-2xl"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-gradient-to-br from-primary/5 to-secondary/8 blur-3xl"></div>
       </div>
       
@@ -102,7 +102,7 @@ const FeaturedActivities = () => {
                   <div className="flex items-center justify-between mb-3">
                     <Badge 
                       variant="secondary" 
-                      className="bg-pet-cream text-pet-orange border-pet-orange/20"
+                      className="bg-cause-cream text-cause-orange border-cause-orange/20"
                     >
                       Campaign
                     </Badge>
@@ -120,21 +120,21 @@ const FeaturedActivities = () => {
                   
                   <div className="space-y-2">
                     <div className="flex items-center text-sm text-muted-foreground">
-                      <MapPin className="w-4 h-4 mr-2 text-pet-coral" />
+                      <MapPin className="w-4 h-4 mr-2 text-cause-coral" />
                       {activity.location}
                     </div>
                     <div className="flex items-center text-sm text-muted-foreground">
-                      <Clock className="w-4 h-4 mr-2 text-pet-blue" />
+                      <Clock className="w-4 h-4 mr-2 text-cause-blue" />
                       {format(new Date(activity.activity_date), 'MMM dd, yyyy • HH:mm')}
                     </div>
                     {activity.max_participants && (
                       <div className="flex items-center text-sm text-muted-foreground">
-                        <Users className="w-4 h-4 mr-2 text-pet-sage" />
+                        <Users className="w-4 h-4 mr-2 text-cause-sage" />
                         Max {activity.max_participants} participants
                       </div>
                     )}
                     <div className="flex items-center text-sm text-muted-foreground">
-                      <Star className="w-4 h-4 mr-2 text-pet-cream" />
+                      <Star className="w-4 h-4 mr-2 text-cause-cream" />
                       {formatPrice(activity.price_cents, activity.currency)}
                     </div>
                   </div>
@@ -147,11 +147,11 @@ const FeaturedActivities = () => {
                 <CardFooter className="pt-4">
                   <div className="w-full space-y-2">
                     <div className="flex justify-between items-center">
-                      <Badge variant="outline" className="text-pet-ocean border-pet-ocean/30">
+                      <Badge variant="outline" className="text-cause-ocean border-cause-ocean/30">
                         Upcoming
                       </Badge>
                       <Link to={`/activities/${activity.id}`}>
-                        <Button variant="pet" size="sm" className="transition-bounce">
+                        <Button variant="cause" size="sm" className="transition-bounce">
                           View Details
                         </Button>
                       </Link>

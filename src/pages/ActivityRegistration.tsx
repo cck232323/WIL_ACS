@@ -173,7 +173,7 @@ const ActivityRegistration = () => {
             <CardContent className="py-12">
               <p className="text-muted-foreground text-lg">Campaign not found</p>
               <Link to="/activities">
-              <Button variant="pet" className="mt-4">
+              <Button variant="cause" className="mt-4">
                   Back to Campaigns
                 </Button>
               </Link>
@@ -269,7 +269,7 @@ const ActivityRegistration = () => {
                 <div className="flex gap-4 pt-4">
                   <Button 
                     type="submit" 
-                    variant="pet" 
+                    variant="cause" 
                     className="flex-1"
                     disabled={isSubmitting || paymentProcessing || !formData.ownerName.trim()}
                   >

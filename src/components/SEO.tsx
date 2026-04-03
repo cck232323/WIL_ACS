@@ -14,7 +14,7 @@ const SEO = ({
   title, 
   description, 
   keywords = "social awareness, campaigns, community advocacy, social change, small business, social issues",
-  image = "/petamant-logo.png",
+  image = "/awarenet-logo.png",
   type = "website",
   structuredData
 }: SEOProps) => {

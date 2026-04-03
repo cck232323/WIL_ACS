@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://petamant.com/sitemap.xml
+Sitemap: https://awarenet.com/sitemap.xml

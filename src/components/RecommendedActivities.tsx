@@ -16,7 +16,7 @@ const RecommendedActivities = () => {
   return (
     <div className="mb-12 animate-fade-in">
       <div className="flex items-center gap-3 mb-6">
-        <Sparkles className="w-6 h-6 text-pet-orange" />
+        <Sparkles className="w-6 h-6 text-cause-orange" />
         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
           Recommended for You
         </h2>
@@ -32,12 +32,12 @@ const RecommendedActivities = () => {
             <CardContent className="p-6">
               {/* Compatibility Badge */}
               <div className="flex justify-between items-start mb-4">
-                <Badge className="bg-gradient-to-r from-pet-orange to-pet-coral text-white border-0">
+                <Badge className="bg-gradient-to-r from-cause-orange to-cause-coral text-white border-0">
                   {activity.compatibilityScore}% Match
                 </Badge>
-                {activity.matchingPet && (
+                {activity.matchingCauseProfile && (
                   <span className="text-xs text-muted-foreground">
-                    Aligned with {activity.matchingPet.name}
+                    Aligned with {activity.matchingCauseProfile.name}
                   </span>
                 )}
               </div>
@@ -55,11 +55,11 @@ const RecommendedActivities = () => {
               {/* Activity Details */}
               <div className="space-y-2 mb-4">
                 <div className="flex items-center gap-2 text-xs">
-                  <MapPin className="w-4 h-4 text-pet-orange flex-shrink-0" />
+                  <MapPin className="w-4 h-4 text-cause-orange flex-shrink-0" />
                   <span className="text-muted-foreground truncate">{activity.location}</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <Calendar className="w-4 h-4 text-pet-blue flex-shrink-0" />
+                  <Calendar className="w-4 h-4 text-cause-blue flex-shrink-0" />
                   <span className="text-muted-foreground">
                     {format(new Date(activity.activity_date), 'MMM dd, yyyy • HH:mm')}
                   </span>
@@ -68,7 +68,7 @@ const RecommendedActivities = () => {
 
               {/* Action Button */}
               <Link to={`/activities/${activity.id}`} className="block">
-                <Button className="w-full btn-pet">
+                <Button className="w-full btn-cause">
                   View Details
                 </Button>
               </Link>

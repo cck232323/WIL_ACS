@@ -1,23 +1,28 @@
-import { Pet } from '@/lib/types/entities';
+import type { CauseProfile } from '@/lib/types/entities';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Heart, Edit, Trash2, Crown, Shield, Star } from 'lucide-react';
 
-interface PetCardProps {
-  pet: Pet;
-  onEdit?: (pet: Pet) => void;
-  onDelete?: (pet: Pet) => void;
+interface CauseProfileCardProps {
+  causeProfile: CauseProfile;
+  onEdit?: (causeProfile: CauseProfile) => void;
+  onDelete?: (causeProfile: CauseProfile) => void;
   showActions?: boolean;
 }
 
-export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardProps) {
+export function CauseProfileCard({
+  causeProfile,
+  onEdit,
+  onDelete,
+  showActions = false,
+}: CauseProfileCardProps) {
   const getAgeDisplay = () => {
-    if (!pet.age_years && !pet.age_months) return 'Timeline not specified';
+    if (!causeProfile.age_years && !causeProfile.age_months) return 'Timeline not specified';
     
-    const years = pet.age_years || 0;
-    const months = pet.age_months || 0;
+    const years = causeProfile.age_years || 0;
+    const months = causeProfile.age_months || 0;
     
     if (years === 0) return `${months} mo active`;
     if (months === 0) return `${years} yr active`;
@@ -31,7 +36,7 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
       large: 'Statewide',
       extra_large: 'National'
     };
-    return pet.size_category ? sizeMap[pet.size_category] : '';
+    return causeProfile.size_category ? sizeMap[causeProfile.size_category] : '';
   };
 
   const getVaccinationBadge = () => {
@@ -42,12 +47,12 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
       unknown: { label: 'Not Set', variant: 'outline' as const, icon: Shield }
     };
     
-    return pet.vaccination_status ? statusMap[pet.vaccination_status] : null;
+    return causeProfile.vaccination_status ? statusMap[causeProfile.vaccination_status] : null;
   };
 
   const getGenderIcon = () => {
-    if (pet.gender === 'male') return 'P';
-    if (pet.gender === 'female') return 'S';
+    if (causeProfile.gender === 'male') return 'P';
+    if (causeProfile.gender === 'female') return 'S';
     return 'E';
   };
 
@@ -57,25 +62,25 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <Avatar className="h-16 w-16 border-2 border-pet-coral/20 shadow-card">
-                <AvatarImage src={pet.avatar_url || ''} alt={pet.name} />
+              <Avatar className="h-16 w-16 border-2 border-cause-coral/20 shadow-card">
+                <AvatarImage src={causeProfile.avatar_url || ''} alt={causeProfile.name} />
                 <AvatarFallback className="text-xl font-bold gradient-accent text-white">
-                  {pet.name.charAt(0).toUpperCase()}
+                  {causeProfile.name.charAt(0).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
-              {pet.gender && (
-                <div className="absolute -top-1 -right-1 bg-pet-blue text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">
+              {causeProfile.gender && (
+                <div className="absolute -top-1 -right-1 bg-cause-blue text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">
                   {getGenderIcon()}
                 </div>
               )}
             </div>
             <div>
-              <h3 className="font-bold text-xl text-foreground group-hover:text-pet-orange transition-colors">
-                {pet.name}
+              <h3 className="font-bold text-xl text-foreground group-hover:text-cause-orange transition-colors">
+                {causeProfile.name}
               </h3>
               <p className="text-sm text-muted-foreground flex items-center gap-2">
-                <Crown className="w-4 h-4 text-pet-coral" />
-                {pet.breed || 'General issue'} • {getAgeDisplay()}
+                <Crown className="w-4 h-4 text-cause-coral" />
+                {causeProfile.breed || 'General issue'} • {getAgeDisplay()}
               </p>
             </div>
           </div>
@@ -85,15 +90,15 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => onEdit?.(pet)}
-                className="h-8 w-8 p-0 hover:bg-pet-orange/10 hover:text-pet-orange"
+                onClick={() => onEdit?.(causeProfile)}
+                className="h-8 w-8 p-0 hover:bg-cause-orange/10 hover:text-cause-orange"
               >
                 <Edit className="h-4 w-4" />
               </Button>
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => onDelete?.(pet)}
+                onClick={() => onDelete?.(causeProfile)}
                 className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
               >
                 <Trash2 className="h-4 w-4" />
@@ -107,13 +112,13 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
         {/* Basic Info */}
         <div className="flex flex-wrap gap-2">
           {getSizeDisplay() && (
-            <Badge variant="outline" className="text-xs bg-pet-blue/10 text-pet-blue border-pet-blue/20">
+          <Badge variant="outline" className="text-xs bg-cause-blue/10 text-cause-blue border-cause-blue/20">
               {getSizeDisplay()}
             </Badge>
           )}
-          {pet.weight_kg && (
-            <Badge variant="outline" className="text-xs bg-pet-sage/10 text-pet-sage border-pet-sage/20">
-              Priority {pet.weight_kg}
+          {causeProfile.weight_kg && (
+            <Badge variant="outline" className="text-xs bg-cause-sage/10 text-cause-sage border-cause-sage/20">
+              Priority {causeProfile.weight_kg}
             </Badge>
           )}
         </div>
@@ -140,36 +145,36 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
 
         {/* Friendship Indicators */}
         <div className="grid grid-cols-3 gap-2">
-          <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-pet-coral/10 to-pet-orange/10">
-            <Heart className={`h-5 w-5 mb-1 ${pet.is_friendly_with_dogs ? 'text-pet-coral' : 'text-gray-300'}`} />
+          <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-cause-coral/10 to-cause-orange/10">
+            <Heart className={`h-5 w-5 mb-1 ${causeProfile.is_friendly_with_dogs ? 'text-cause-coral' : 'text-gray-300'}`} />
             <span className="text-xs font-medium">NGOs</span>
           </div>
-          <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-pet-blue/10 to-pet-ocean/10">
-            <Heart className={`h-5 w-5 mb-1 ${pet.is_friendly_with_cats ? 'text-pet-blue' : 'text-gray-300'}`} />
+          <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-cause-blue/10 to-cause-ocean/10">
+            <Heart className={`h-5 w-5 mb-1 ${causeProfile.is_friendly_with_cats ? 'text-cause-blue' : 'text-gray-300'}`} />
             <span className="text-xs font-medium">SMBs</span>
           </div>
-          <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-pet-sage/10 to-pet-cream/10">
-            <Heart className={`h-5 w-5 mb-1 ${pet.is_friendly_with_children ? 'text-pet-sage' : 'text-gray-300'}`} />
+          <div className="flex flex-col items-center p-2 rounded-lg bg-gradient-to-br from-cause-sage/10 to-cause-cream/10">
+            <Heart className={`h-5 w-5 mb-1 ${causeProfile.is_friendly_with_children ? 'text-cause-sage' : 'text-gray-300'}`} />
             <span className="text-xs font-medium">Families</span>
           </div>
         </div>
 
         {/* Personality Traits */}
-        {pet.personality_traits && pet.personality_traits.length > 0 && (
+        {causeProfile.personality_traits && causeProfile.personality_traits.length > 0 && (
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Star className="w-4 h-4 text-pet-orange" />
+              <Star className="w-4 h-4 text-cause-orange" />
               <p className="text-xs font-medium text-foreground">Focus Tags</p>
             </div>
             <div className="flex flex-wrap gap-1">
-              {pet.personality_traits.slice(0, 3).map((trait, index) => (
-                <Badge key={index} variant="secondary" className="text-xs bg-pet-cream text-pet-orange">
+              {causeProfile.personality_traits.slice(0, 3).map((trait, index) => (
+                <Badge key={index} variant="secondary" className="text-xs bg-cause-cream text-cause-orange">
                   {trait}
                 </Badge>
               ))}
-              {pet.personality_traits.length > 3 && (
-                <Badge variant="secondary" className="text-xs bg-pet-cream text-pet-orange">
-                  +{pet.personality_traits.length - 3}
+              {causeProfile.personality_traits.length > 3 && (
+                <Badge variant="secondary" className="text-xs bg-cause-cream text-cause-orange">
+                  +{causeProfile.personality_traits.length - 3}
                 </Badge>
               )}
             </div>
@@ -177,11 +182,11 @@ export function PetCard({ pet, onEdit, onDelete, showActions = false }: PetCardP
         )}
 
         {/* Medical Notes */}
-        {pet.medical_notes && (
+        {causeProfile.medical_notes && (
           <div className="bg-secondary/10 rounded-lg p-3">
             <p className="text-xs font-medium text-foreground mb-1">Action Notes</p>
             <p className="text-xs text-muted-foreground line-clamp-2">
-              {pet.medical_notes}
+              {causeProfile.medical_notes}
             </p>
           </div>
         )}

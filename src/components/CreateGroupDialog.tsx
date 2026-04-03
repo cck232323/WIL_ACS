@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
-import { PetRestrictionFields } from "@/components/PetRestrictionFields";
+import { ParticipationRequirementFields } from "@/components/ParticipationRequirementFields";
 import { ImageUploadField } from "@/components/ImageUploadField";
 
 interface CreateGroupDialogProps {
@@ -248,11 +248,11 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
             </Label>
           </div>
 
-          <PetRestrictionFields
-            allowedPetSizes={formData.allowed_pet_sizes}
-            onAllowedPetSizesChange={(sizes) => setFormData({ ...formData, allowed_pet_sizes: sizes })}
-            requiredVaccinationStatus={formData.required_vaccination_status}
-            onRequiredVaccinationStatusChange={(status) => setFormData({ ...formData, required_vaccination_status: status })}
+          <ParticipationRequirementFields
+            allowedScopeLevels={formData.allowed_pet_sizes}
+            onAllowedScopeLevelsChange={(sizes) => setFormData({ ...formData, allowed_pet_sizes: sizes })}
+            requiredVerificationStatus={formData.required_vaccination_status}
+            onRequiredVerificationStatusChange={(status) => setFormData({ ...formData, required_vaccination_status: status })}
             socialRequirements={formData.social_requirements}
             onSocialRequirementsChange={(requirements) => setFormData({ 
               ...formData, 
@@ -280,7 +280,7 @@ const CreateGroupDialog = ({ open, onOpenChange, onSuccess }: CreateGroupDialogP
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting} className="btn-pet">
+            <Button type="submit" disabled={isSubmitting} className="btn-cause">
               {isSubmitting ? "Creating..." : "Create Community"}
             </Button>
           </div>

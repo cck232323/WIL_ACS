@@ -304,7 +304,7 @@ const ActivityDetail = () => {
               <div className="mb-3 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1 px-2 py-1 bg-secondary/30 rounded-lg">
                   <Reply className="w-3 h-3" />
-                  Reply to <span className="font-medium text-pet-orange">@{parentUsername}</span>
+                  Reply to <span className="font-medium text-cause-orange">@{parentUsername}</span>
                 </span>
               </div>
             )}
@@ -321,7 +321,7 @@ const ActivityDetail = () => {
                 <div>
                   <button
                     onClick={() => navigate(`/profile/${comment.profiles?.username || comment.user_id}`)}
-                    className="font-semibold text-foreground hover:text-pet-orange transition-colors cursor-pointer"
+                    className="font-semibold text-foreground hover:text-cause-orange transition-colors cursor-pointer"
                   >
                     {comment.profiles?.display_name}
                   </button>
@@ -340,7 +340,7 @@ const ActivityDetail = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setReplyTo(replyTo === comment.id ? null : comment.id)}
-                  className="text-pet-orange hover:text-pet-coral hover:bg-pet-orange/10"
+                  className="text-cause-orange hover:text-cause-coral hover:bg-cause-orange/10"
                 >
                   <Reply className="w-4 h-4 mr-1" />
                   Reply
@@ -382,7 +382,7 @@ const ActivityDetail = () => {
                     onClick={() => submitReply(comment.id)}
                     size="sm"
                     disabled={!replyContent.trim() || isSubmittingReply}
-                    className="btn-pet"
+                    className="btn-cause"
                   >
                     <Send className="w-4 h-4 mr-1" />
                     Post Reply
@@ -434,7 +434,7 @@ const ActivityDetail = () => {
             <CardContent className="py-12">
               <p className="text-muted-foreground text-lg">Campaign not found</p>
               <Link to="/activities">
-              <Button variant="pet" className="mt-4">
+              <Button variant="cause" className="mt-4">
                   Back to Campaigns
                 </Button>
               </Link>
@@ -479,24 +479,24 @@ const ActivityDetail = () => {
                   )}
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                    <div className="flex items-center gap-3 p-3 bg-pet-orange/10 rounded-xl">
-                      <MapPin className="w-5 h-5 text-pet-orange flex-shrink-0" />
+                    <div className="flex items-center gap-3 p-3 bg-cause-orange/10 rounded-xl">
+                      <MapPin className="w-5 h-5 text-cause-orange flex-shrink-0" />
                       <span className="text-sm font-medium">{activity.location}</span>
                     </div>
-                    <div className="flex items-center gap-3 p-3 bg-pet-blue/10 rounded-xl">
-                      <Calendar className="w-5 h-5 text-pet-blue flex-shrink-0" />
+                    <div className="flex items-center gap-3 p-3 bg-cause-blue/10 rounded-xl">
+                      <Calendar className="w-5 h-5 text-cause-blue flex-shrink-0" />
                       <span className="text-sm font-medium">
                         {format(new Date(activity.activity_date), 'EEEE, MMM dd, yyyy • HH:mm')}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 p-3 bg-pet-cream/30 rounded-xl">
+                    <div className="flex items-center gap-3 p-3 bg-cause-cream/30 rounded-xl">
                       <span className="text-sm font-medium">
                         Price: {formatPrice(activity.price_cents, activity.currency)}
                       </span>
                     </div>
                     {activity.max_participants && (
-                      <div className="flex items-center gap-3 p-3 bg-pet-sage/10 rounded-xl">
-                        <Users className="w-5 h-5 text-pet-sage flex-shrink-0" />
+                      <div className="flex items-center gap-3 p-3 bg-cause-sage/10 rounded-xl">
+                        <Users className="w-5 h-5 text-cause-sage flex-shrink-0" />
                         <span className="text-sm font-medium">
                           Max {activity.max_participants} participants
                         </span>
@@ -531,7 +531,7 @@ const ActivityDetail = () => {
                         </div>
                       ) : (
                         <Link to={`/activities/${activity.id}/register`}>
-                          <Button size="lg" className="w-full btn-pet text-lg">
+                          <Button size="lg" className="w-full btn-cause text-lg">
                             {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                           </Button>
                         </Link>
@@ -540,13 +540,13 @@ const ActivityDetail = () => {
                   )}
                   {!user && (
                     <AuthModal onSuccess={() => navigate(`/activities/${activity.id}/register`)}>
-                      <Button size="lg" className="w-full btn-pet text-lg">
+                      <Button size="lg" className="w-full btn-cause text-lg">
                         {activity.price_cents > 0 ? 'Pay & Register' : 'Join Campaign'}
                       </Button>
                     </AuthModal>
                   )}
                   <Link to="/activities">
-                    <Button variant="outline" className="w-full hover:border-pet-orange hover:text-pet-orange">
+                    <Button variant="outline" className="w-full hover:border-cause-orange hover:text-cause-orange">
                       Back to Campaigns
                     </Button>
                   </Link>
@@ -587,14 +587,14 @@ const ActivityDetail = () => {
                         onClick={() => navigate(`/profile/${registration.username || registration.user_id}`)}
                         className="flex flex-col items-center gap-3 p-4 bg-secondary/20 rounded-2xl hover:bg-secondary/40 transition-all duration-300 hover:scale-105 cursor-pointer group"
                       >
-                        <Avatar className="w-16 h-16 border-2 border-pet-orange/20 group-hover:border-pet-orange/60 transition-colors">
+                        <Avatar className="w-16 h-16 border-2 border-cause-orange/20 group-hover:border-cause-orange/60 transition-colors">
                           <AvatarImage src={`https://api.dicebear.com/7.x/initials/svg?seed=${registration.display_name || 'User'}`} />
                           <AvatarFallback className="bg-gradient-accent text-white text-lg font-bold">
                             {(registration.display_name || 'U').charAt(0).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
                         <div className="text-center w-full">
-                          <p className="font-semibold text-sm text-foreground truncate group-hover:text-pet-orange transition-colors">
+                          <p className="font-semibold text-sm text-foreground truncate group-hover:text-cause-orange transition-colors">
                             {registration.display_name || 'Unknown'}
                           </p>
                           {registration.username && (
@@ -632,7 +632,7 @@ const ActivityDetail = () => {
                   <Button
                     onClick={submitComment}
                     disabled={!newComment.trim() || isSubmittingComment}
-                    className="btn-pet"
+                    className="btn-cause"
                   >
                     <Send className="w-4 h-4 mr-2" />
                     Post Comment

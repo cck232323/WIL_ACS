@@ -137,7 +137,7 @@ const PublicProfile = () => {
               <h2 className="text-xl font-semibold mb-4">User not found</h2>
               <p className="text-muted-foreground mb-6">The user profile you're looking for doesn't exist.</p>
               <Link to="/activities">
-                <Button variant="pet">
+                <Button variant="cause">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back to Campaigns
                 </Button>
@@ -171,7 +171,7 @@ const PublicProfile = () => {
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                 <Avatar className="w-20 h-20">
                   <AvatarImage src={profile.avatar_url || undefined} alt={profile.display_name || 'User'} />
-                  <AvatarFallback className="text-2xl bg-gradient-to-r from-pet-orange to-pet-coral text-white">
+                  <AvatarFallback className="text-2xl bg-gradient-to-r from-cause-orange to-cause-coral text-white">
                     {profile.display_name?.charAt(0).toUpperCase() || 'U'}
                   </AvatarFallback>
                 </Avatar>
@@ -190,13 +190,13 @@ const PublicProfile = () => {
                   {/* User Stats */}
                   {userStats && (
                     <div className="flex flex-wrap gap-4 mt-4">
-                      <Badge variant="secondary" className="bg-pet-blue/10 text-pet-blue border-pet-blue/20">
+                      <Badge variant="secondary" className="bg-cause-blue/10 text-cause-blue border-cause-blue/20">
                         {userStats.activitiesCreated} Campaigns Created
                       </Badge>
-                      <Badge variant="secondary" className="bg-pet-sage/10 text-pet-sage border-pet-sage/20">
+                      <Badge variant="secondary" className="bg-cause-sage/10 text-cause-sage border-cause-sage/20">
                         {userStats.activitiesJoined} Campaigns Joined
                       </Badge>
-                      <Badge variant="secondary" className="bg-pet-coral/10 text-pet-coral border-pet-coral/20">
+                      <Badge variant="secondary" className="bg-cause-coral/10 text-cause-coral border-cause-coral/20">
                         {userStats.commentsPosted} Comments Posted
                       </Badge>
                     </div>
@@ -229,9 +229,9 @@ const PublicProfile = () => {
                       to={`/activities/${activity.id}`}
                       className="block group"
                     >
-                      <div className="p-4 border border-border rounded-xl hover:border-pet-orange/50 hover:bg-secondary/20 transition-all duration-200">
+                      <div className="p-4 border border-border rounded-xl hover:border-cause-orange/50 hover:bg-secondary/20 transition-all duration-200">
                         <div className="flex justify-between items-start mb-2">
-                          <h3 className="font-semibold text-foreground group-hover:text-pet-orange transition-colors">
+                          <h3 className="font-semibold text-foreground group-hover:text-cause-orange transition-colors">
                             {activity.title}
                           </h3>
                           <Badge 

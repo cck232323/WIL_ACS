@@ -39,22 +39,22 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
     
-    /* Custom Petamant Design Tokens */
-    --pet-orange: 25 95% 53%;
-    --pet-coral: 15 85% 65%;
-    --pet-blue: 200 100% 70%;
-    --pet-ocean: 210 85% 60%;
-    --pet-sage: 140 25% 75%;
-    --pet-cream: 45 60% 95%;
+    /* Custom AwareNet Design Tokens */
+    --cause-orange: 25 95% 53%;
+    --cause-coral: 15 85% 65%;
+    --cause-blue: 200 100% 70%;
+    --cause-ocean: 210 85% 60%;
+    --cause-sage: 140 25% 75%;
+    --cause-cream: 45 60% 95%;
     
     /* Beautiful Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--pet-coral)), hsl(var(--pet-orange)), hsl(var(--pet-blue)));
-    --gradient-card: linear-gradient(180deg, hsl(var(--background)), hsl(var(--pet-cream)));
-    --gradient-accent: linear-gradient(90deg, hsl(var(--pet-orange)), hsl(var(--pet-coral)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--cause-coral)), hsl(var(--cause-orange)), hsl(var(--cause-blue)));
+    --gradient-card: linear-gradient(180deg, hsl(var(--background)), hsl(var(--cause-cream)));
+    --gradient-accent: linear-gradient(90deg, hsl(var(--cause-orange)), hsl(var(--cause-coral)));
     
     /* Elegant Shadows */
-    --shadow-warm: 0 10px 40px -10px hsl(var(--pet-orange) / 0.25);
-    --shadow-glow: 0 0 30px hsl(var(--pet-coral) / 0.3);
+    --shadow-warm: 0 10px 40px -10px hsl(var(--cause-orange) / 0.25);
+    --shadow-glow: 0 0 30px hsl(var(--cause-coral) / 0.3);
     --shadow-card: 0 4px 20px -5px hsl(var(--foreground) / 0.1);
     
     /* Smooth Animations */
@@ -109,10 +109,10 @@ All colors MUST be HSL.
     --ring: 25 95% 53%;
     
     /* Dark mode gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--pet-coral) / 0.8), hsl(var(--pet-orange)), hsl(var(--pet-blue) / 0.7));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--cause-coral) / 0.8), hsl(var(--cause-orange)), hsl(var(--cause-blue) / 0.7));
     --gradient-card: linear-gradient(180deg, hsl(var(--card)), hsl(var(--muted)));
-    --shadow-warm: 0 10px 40px -10px hsl(var(--pet-orange) / 0.4);
-    --shadow-glow: 0 0 30px hsl(var(--pet-coral) / 0.5);
+    --shadow-warm: 0 10px 40px -10px hsl(var(--cause-orange) / 0.4);
+    --shadow-glow: 0 0 30px hsl(var(--cause-coral) / 0.5);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -176,11 +176,11 @@ All colors MUST be HSL.
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-pet-orange via-pet-coral to-pet-blue bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cause-orange via-cause-coral to-cause-blue bg-clip-text text-transparent;
   }
 
-  .btn-pet {
-    @apply bg-gradient-to-r from-pet-orange to-pet-coral text-white shadow-warm hover:shadow-glow transform hover:scale-105 transition-all duration-300;
+  .btn-cause {
+    @apply bg-gradient-to-r from-cause-orange to-cause-coral text-white shadow-warm hover:shadow-glow transform hover:scale-105 transition-all duration-300;
   }
 
   /* Responsive grid utilities */
@@ -208,7 +208,7 @@ All colors MUST be HSL.
 
   /* Comment highlighting */
   .highlight-comment {
-    @apply ring-2 ring-pet-orange ring-opacity-50 bg-pet-orange/5;
+    @apply ring-2 ring-cause-orange ring-opacity-50 bg-cause-orange/5;
     animation: highlight-pulse 2s ease-in-out;
   }
 

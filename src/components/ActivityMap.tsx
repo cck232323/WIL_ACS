@@ -101,7 +101,7 @@ const ActivityMap = ({ latitude, longitude, location, title }: ActivityMapProps)
       <Card className="card-glass">
         <CardContent className="p-6">
           <div className="flex items-center gap-3 text-muted-foreground">
-            <MapPin className="w-5 h-5 text-pet-orange" />
+            <MapPin className="w-5 h-5 text-cause-orange" />
             <div>
               <p className="text-sm font-medium">Location</p>
               <p className="text-base">{location}</p>
@@ -125,7 +125,7 @@ const ActivityMap = ({ latitude, longitude, location, title }: ActivityMapProps)
         />
         <div className="p-4 bg-background/50 backdrop-blur-sm">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="w-4 h-4 text-pet-orange" />
+            <MapPin className="w-4 h-4 text-cause-orange" />
             <span>{location}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-2">

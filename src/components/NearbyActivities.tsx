@@ -15,7 +15,7 @@ const NearbyActivities = () => {
   return (
     <div className="mb-12 animate-fade-in">
       <div className="flex items-center gap-3 mb-6">
-        <Navigation className="w-6 h-6 text-pet-blue" />
+        <Navigation className="w-6 h-6 text-cause-blue" />
         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
           Nearby Campaigns
         </h2>
@@ -32,7 +32,7 @@ const NearbyActivities = () => {
               {/* Distance Badge */}
               {activity.distance !== undefined && (
                 <div className="mb-4">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-pet-blue/10 text-pet-blue rounded-full text-xs font-medium">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-cause-blue/10 text-cause-blue rounded-full text-xs font-medium">
                     <Navigation className="w-3 h-3" />
                     {activity.distance.toFixed(1)} km away
                   </span>
@@ -52,11 +52,11 @@ const NearbyActivities = () => {
               {/* Activity Details */}
               <div className="space-y-2 mb-4">
                 <div className="flex items-center gap-2 text-xs">
-                  <MapPin className="w-4 h-4 text-pet-orange flex-shrink-0" />
+                  <MapPin className="w-4 h-4 text-cause-orange flex-shrink-0" />
                   <span className="text-muted-foreground truncate">{activity.location}</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <Calendar className="w-4 h-4 text-pet-blue flex-shrink-0" />
+                  <Calendar className="w-4 h-4 text-cause-blue flex-shrink-0" />
                   <span className="text-muted-foreground">
                     {format(new Date(activity.activity_date), 'MMM dd, yyyy • HH:mm')}
                   </span>
@@ -65,7 +65,7 @@ const NearbyActivities = () => {
 
               {/* Action Button */}
               <Link to={`/activities/${activity.id}`} className="block">
-                <Button className="w-full btn-pet">
+                <Button className="w-full btn-cause">
                   View Details
                 </Button>
               </Link>

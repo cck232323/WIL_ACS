@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Globe, Users, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-pets.jpg";
+import heroImage from "@/assets/hero-causes.jpg";
 
 const Hero = () => {
   return (
@@ -39,17 +39,17 @@ const Hero = () => {
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-card transition-bounce hover:bg-white/15">
-            <Globe className="w-8 h-8 mx-auto mb-3 text-pet-coral" />
+            <Globe className="w-8 h-8 mx-auto mb-3 text-cause-coral" />
             <div className="text-3xl font-bold mb-1">10K+</div>
             <div className="text-white/80">Causes Supported</div>
           </div>
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-card transition-bounce hover:bg-white/15">
-            <Users className="w-8 h-8 mx-auto mb-3 text-pet-blue" />
+            <Users className="w-8 h-8 mx-auto mb-3 text-cause-blue" />
             <div className="text-3xl font-bold mb-1">5K+</div>
             <div className="text-white/80">Active Advocates</div>
           </div>
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 shadow-card transition-bounce hover:bg-white/15">
-            <Calendar className="w-8 h-8 mx-auto mb-3 text-pet-sage" />
+            <Calendar className="w-8 h-8 mx-auto mb-3 text-cause-sage" />
             <div className="text-3xl font-bold mb-1">500+</div>
             <div className="text-white/80">Campaigns</div>
           </div>
