@@ -1,5 +1,14 @@
 import { supabase } from '@/integrations/supabase/client';
 
+let notificationChannelSequence = 0;
+
+const createNotificationChannelName = (userId: string) => {
+  const uniqueSuffix = globalThis.crypto?.randomUUID?.()
+    ?? `${Date.now()}-${++notificationChannelSequence}-${Math.random().toString(36).slice(2)}`;
+
+  return `notifications-${userId}-${uniqueSuffix}`;
+};
+
 export interface Notification {
   id: string;
   user_id: string;
@@ -65,7 +74,8 @@ export class NotificationService {
     userId: string,
     onNotification: (notification: Notification) => void
   ) {
-    const channelName = `notifications-${userId}-${Date.now()}`;
+    const channelName = createNotificationChannelName(userId);
+
     return supabase
       .channel(channelName)
       .on(
