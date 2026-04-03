@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdminRole } from "@/hooks/useAdminRole";
+import { useIsMobile } from "@/hooks/use-mobile";
 import AuthModal from "./AuthModal";
 import NotificationDropdown from "./NotificationDropdown";
 
@@ -11,6 +12,7 @@ const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useAuth();
   const { isAdmin } = useAdminRole();
+  const isMobile = useIsMobile();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-card">
@@ -57,7 +59,7 @@ const Navigation = () => {
           <div className="hidden md:flex items-center space-x-4">
             {user ? (
               <div className="flex items-center gap-3">
-                <NotificationDropdown />
+                {!isMobile && <NotificationDropdown />}
                 <Link to="/profile">
                   <Button variant="pet" className="transition-smooth flex items-center gap-2">
                     <User className="w-4 h-4" />
@@ -82,7 +84,7 @@ const Navigation = () => {
           </div>
 
           <div className="flex items-center gap-2 md:hidden">
-            {user && <NotificationDropdown />}
+            {user && isMobile && <NotificationDropdown />}
             <Button 
               variant="ghost" 
               size="icon"
