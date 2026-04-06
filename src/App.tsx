@@ -19,6 +19,8 @@ import MerchantDashboard from "./pages/MerchantDashboard";
 import ForMerchants from "./pages/ForMerchants";
 import Pricing from "./pages/Pricing";
 import PaymentSuccess from "./pages/PaymentSuccess";
+import Businesses from "./pages/Businesses";
+import BusinessDetail from "./pages/BusinessDetail";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +43,8 @@ const App = () => (
             <Route path="/activities/:id/register" element={<ActivityRegistration />} />
             <Route path="/groups" element={<Groups />} />
             <Route path="/groups/:id" element={<GroupDetail />} />
+            <Route path="/businesses" element={<Businesses />} />
+            <Route path="/businesses/:id" element={<BusinessDetail />} />
             <Route path="/seed-data" element={<SeedData />} />
             <Route path="/merchant" element={<MerchantDashboard />} />
             <Route path="/for-merchants" element={<ForMerchants />} />

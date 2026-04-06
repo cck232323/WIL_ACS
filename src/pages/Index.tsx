@@ -3,10 +3,13 @@ import { useLocation } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import FeaturedActivities from "@/components/FeaturedActivities";
+import CommunityHome from "@/components/CommunityHome";
 import SEO from "@/components/SEO";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
   const location = useLocation();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (!location.hash) return;
@@ -48,6 +51,7 @@ const Index = () => {
       <Navigation />
       <div className="pt-16">
         <Hero />
+        {user && <CommunityHome />}
         <FeaturedActivities />
       </div>
     </div>
