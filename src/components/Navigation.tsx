@@ -32,6 +32,9 @@ const Navigation = () => {
             <Link to="/groups" className="text-foreground hover:text-primary transition-smooth">
               Communities
             </Link>
+            <Link to="/businesses" className="text-foreground hover:text-primary transition-smooth">
+              Businesses
+            </Link>
             {user && (
               <>
                 <Link to="/causes" className="text-foreground hover:text-primary transition-smooth">
