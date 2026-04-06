@@ -19,6 +19,8 @@ export class MerchantService {
           address: data.address || null,
           website_url: data.website_url || null,
           logo_url: data.logo_url || null,
+          status: 'active',
+          verification_status: 'unverified',
         })
         .select('*')
         .single();
