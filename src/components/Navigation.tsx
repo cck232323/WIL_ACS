@@ -115,6 +115,13 @@ const Navigation = () => {
               >
                 Communities
               </Link>
+              <Link 
+                to="/businesses" 
+                className="block text-foreground hover:text-primary transition-smooth"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Businesses
+              </Link>
               {user && (
                 <>
                   <Link 
