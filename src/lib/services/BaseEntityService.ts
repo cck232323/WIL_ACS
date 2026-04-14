@@ -73,7 +73,7 @@ export abstract class BaseEntityService<T extends IEntity> {
   protected async create(data: Partial<T>): Promise<T> {
     const { data: created, error } = await this.client
       .from(this.tableName)
-      .insert(data)
+      .insert(data as any)
       .select()
       .single();
 
@@ -91,7 +91,7 @@ export abstract class BaseEntityService<T extends IEntity> {
   protected async update(id: string, data: Partial<T>): Promise<T> {
     const { data: updated, error } = await this.client
       .from(this.tableName)
-      .update(data)
+      .update(data as any)
       .eq('id', id)
       .select()
       .single();
