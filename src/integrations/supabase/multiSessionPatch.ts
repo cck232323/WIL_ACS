@@ -151,6 +151,27 @@ export function installMultiSessionStorage() {
     // eslint-disable-next-line no-console
     console.warn("[multiSessionPatch] Tab conflict detection unavailable:", err);
   }
+
+  // ---- Patch navigator.locks: isolate Supabase auth refresh locks per-tab ----
+  try {
+    const nav: any = typeof navigator !== "undefined" ? navigator : null;
+    if (nav && nav.locks && typeof nav.locks.request === "function") {
+      const origRequest = nav.locks.request.bind(nav.locks);
+      nav.locks.request = (name: string, ...rest: any[]) => {
+        const isSbLock =
+          typeof name === "string" &&
+          (name.startsWith("sb-") ||
+            name.startsWith("lock:sb-") ||
+            name.includes("auth-token") ||
+            name.includes("supabase"));
+        const finalName = isSbLock ? `${name}__tab_${tabId}` : name;
+        return origRequest(finalName, ...rest);
+      };
+    }
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[multiSessionPatch] Could not patch navigator.locks:", err);
+  }
 }
 
 // Hold a reference to the ORIGINAL BroadcastChannel for our internal claim channel,
