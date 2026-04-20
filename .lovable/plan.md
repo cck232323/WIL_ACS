@@ -1,87 +1,99 @@
 
-问题分析:
+## 问题诊断
 
-当前 `src/integrations/supabase/client.ts` 使用 `localStorage` 作为 auth storage。所有标签页/窗口在同一浏览器配置下共享 `localStorage`,导致:
-- A 标签页登录账号 X → localStorage 写入 session
-- B 标签页登录账号 Y → localStorage 覆盖为 Y
-- A 标签页刷新 → 自动变成账号 Y
+上一次的 patch 把 Supabase auth token 从 `localStorage` 重定向到了 `sessionStorage`（带 tabId 前缀）。理论上每个标签页 sessionStorage 隔离，但用户反馈**同一浏览器不同窗口仍强制账号统一**。
 
-但用户说"多端口、多设备"也冲突。多设备(不同浏览器/电脑)本不应该共享 localStorage,所以"多设备冲突"很可能是因为:
-1. 预览域名 `id-preview--xxx.lovable.app` 和发布域名 `waggle-meet.lovable.app` 各自独立,但同一域名跨设备因 Supabase 默认 single session 行为也会刷 token 抢占。
-2. 更核心: Supabase 默认 storageKey 全局相同,加上 `autoRefreshToken` 在多个标签并发刷新会让某一个 refresh token 失效(日志已出现 `refresh_token_not_found`)。
+根本原因有两个：
 
-**但 client.ts 是受保护的自动生成文件,不能直接改。** 需要换思路:在浏览器层做隔离,让每个标签页/窗口拥有独立的 session 存储。
+### 1. `sessionStorage` 在"复制标签页"时会被克隆
+当用户用 Ctrl+T 新开标签或从书签打开新窗口时，sessionStorage 是空的 → 会生成新 tabId ✓ 正常。
+但如果用户用 **Ctrl+Click 链接 / 中键点击 / 复制标签页** 打开新窗口，浏览器会**复制 sessionStorage**（包括 `__tab_id`），导致两个标签共享同一个 tabId 前缀，session 就又冲突了。
 
-解决方案:
+### 2. Supabase 的 BroadcastChannel 跨标签同步
+Supabase JS v2 默认开启 `BroadcastChannel`（基于 `storageKey`）在所有同源标签间广播 auth 事件。即使 storage 隔离了，A 标签登录时会广播 `SIGNED_IN` 事件，B 标签的 client 收到后会**用 A 的 session 覆盖自己**。这才是"强制账号统一"的真正元凶。
 
-不修改 `client.ts`(受保护),而是创建一个**辅助 supabase 客户端**用于多账号并行场景,或者更简单 — 通过 `AuthContext` 层面提供一个**每标签页独立 session storage 适配器**,在 App 启动时把 `localStorage` 中的 session 复制到 `sessionStorage` 并接管。
+### 3. 还有一个细节
+当前 patch 只拦截 `sb-*-auth-token`，但 Supabase 还会写 `sb-*-auth-token-code-verifier` 等辅助键，部分场景下漏拦截会导致 PKCE 流程错乱。
 
-但最干净的官方做法是改 `client.ts` 的 storage 为 `sessionStorage` 或带前缀的隔离 storage。鉴于该文件标记为"do not edit",我会:
+## 解决方案
 
-**方案: 创建 `src/integrations/supabase/multiSessionPatch.ts`,在 `main.tsx` 引入,在客户端初始化前替换 `localStorage` 的 supabase auth key 行为,使每个标签页拥有独立 session。**
+需要做三件事：
 
-实现步骤:
+### A. 屏蔽 BroadcastChannel（核心修复）
+在 patch 文件中再覆盖 `window.BroadcastChannel`，对名称包含 `sb-` 或 `supabase` 的频道返回一个 no-op 实例。这样不同标签的 Supabase client 不再互相通知，session 完全独立。
 
-1. **新建 `src/integrations/supabase/multiSessionPatch.ts`**
-   - 导出一个 `installMultiSessionStorage()` 函数
-   - 给当前标签页生成/获取一个 `tabId`(存在 `sessionStorage`)
-   - 用 `Proxy` 包装 `window.localStorage`,拦截以 `sb-` 开头的 auth key 读写,改为读写 `sb-<tabId>-...` 的 sessionStorage 键
-   - 这样每个标签拥有完全独立的 session,互不覆盖
+### B. 修复 tabId 复制问题
+检测 sessionStorage 中的 `__tab_id` 是否同时被另一个活跃标签占用：
+- 用 `BroadcastChannel`（自己的，非 sb-）做一次 ping，如果 100ms 内有人响应同 tabId，就重新生成
+- 或更简单：把 tabId 与 `performance.timeOrigin` 绑定，重复时强制重建
 
-2. **修改 `src/main.tsx`**
-   - 在 `import App` 之前调用 `installMultiSessionStorage()`,确保 supabase client 初始化时已经看到隔离后的 storage
+### C. 扩大拦截范围
+把 `isAuthKey` 的判断从 `includes("-auth-token")` 改成 `startsWith("sb-")`，覆盖所有 Supabase 写入的 key（token、code-verifier、provider-token 等）。
 
-3. **修改 `src/contexts/AuthContext.tsx`**
-   - 不需要改逻辑,onAuthStateChange 自然按隔离后的 session 工作
-   - 仅在 `signOut` 后清理当前 tab 的 sessionStorage 残留(可选)
+## 文件改动
 
-4. **不改动文件**
-   - `src/integrations/supabase/client.ts`(受保护)
-   - `src/integrations/supabase/types.ts`(受保护)
-   - 其他业务代码
+**仅修改一个文件**：`src/integrations/supabase/multiSessionPatch.ts`
 
-技术细节:
+不动其他业务文件，不动 client.ts，不动 main.tsx（已经在引入了）。
+
+## 关键代码片段
 
 ```typescript
-// multiSessionPatch.ts (核心思路)
-export function installMultiSessionStorage() {
-  let tabId = sessionStorage.getItem('__tab_id');
-  if (!tabId) {
-    tabId = crypto.randomUUID();
-    sessionStorage.setItem('__tab_id', tabId);
-  }
-  const prefix = `tab-${tabId}-`;
-  const isAuthKey = (k: string) => k.startsWith('sb-') && k.includes('-auth-token');
+// 1. 扩大拦截范围
+const isSupabaseKey = (k: string) =>
+  typeof k === "string" && k.startsWith("sb-");
 
-  const original = window.localStorage;
-  const wrapped: Storage = {
-    getItem: (k) => isAuthKey(k) ? sessionStorage.getItem(prefix + k) : original.getItem(k),
-    setItem: (k, v) => isAuthKey(k) ? sessionStorage.setItem(prefix + k, v) : original.setItem(k, v),
-    removeItem: (k) => isAuthKey(k) ? sessionStorage.removeItem(prefix + k) : original.removeItem(k),
-    clear: () => original.clear(),
-    key: (i) => original.key(i),
-    get length() { return original.length; },
-  };
-  Object.defineProperty(window, 'localStorage', { value: wrapped, configurable: true });
+// 2. 检测 tabId 冲突，复制标签时重建
+const claimChannel = new BroadcastChannel("__tab_id_claim");
+let tabId = sessionStorage.getItem("__tab_id");
+if (tabId) {
+  // 询问是否有别的标签正在用同一个 tabId
+  const conflict = await new Promise<boolean>((resolve) => {
+    const handler = (e: MessageEvent) => {
+      if (e.data?.type === "claim_ack" && e.data.tabId === tabId) resolve(true);
+    };
+    claimChannel.addEventListener("message", handler);
+    claimChannel.postMessage({ type: "claim", tabId });
+    setTimeout(() => { claimChannel.removeEventListener("message", handler); resolve(false); }, 80);
+  });
+  if (conflict) tabId = null; // 强制重建
 }
+// 响应其他标签的 claim
+claimChannel.addEventListener("message", (e) => {
+  if (e.data?.type === "claim" && e.data.tabId === sessionStorage.getItem("__tab_id")) {
+    claimChannel.postMessage({ type: "claim_ack", tabId: e.data.tabId });
+  }
+});
+
+// 3. 关键：屏蔽 Supabase 的 BroadcastChannel 跨标签同步
+const OriginalBC = window.BroadcastChannel;
+window.BroadcastChannel = class PatchedBC extends OriginalBC {
+  constructor(name: string) {
+    if (name.startsWith("sb-") || name.includes("supabase")) {
+      // 返回一个隔离的、唯一名称的频道，让 Supabase 永远收不到其他标签的消息
+      super(`${name}__tab_${sessionStorage.getItem("__tab_id")}`);
+    } else {
+      super(name);
+    }
+  }
+} as any;
 ```
 
-效果:
-- 每个标签页/窗口都有独立 `tabId`,session token 写入隔离的 sessionStorage 命名空间
-- A 标签登录账号 X,B 标签登录账号 Y,互不影响
-- 关闭标签页后该 session 自动消失(符合多账号测试场景)
-- 不同设备本来就不共享 storage,顺带也解决跨设备 token 抢占(因为不再写 localStorage,广播事件不会触发其他设备/标签强制刷新)
+由于 `installMultiSessionStorage()` 目前是同步函数，但 tabId 冲突检测需要异步等待 80ms。处理方式：把异步检测放在后台进行，初始时**先用临时 tabId** 启动，检测到冲突后再 `location.reload()`（仅在确实冲突时）。或者更简单：**直接在每次启动时无条件重建 tabId**——代价是同标签刷新会丢失登录，需要重新登录。
 
-边界:
-- 同一标签刷新:sessionStorage 保留,session 仍在 ✓
-- 关闭标签:session 消失,需要重新登录(多账号测试这是预期)
-- 如果用户希望"关闭标签也保留登录",可后续增加一个 opt-in 开关
+**取舍方案**：保留 tabId 持久化（刷新不丢登录），通过"心跳广播"在启动后 200ms 内检测冲突，发现冲突则重建 tabId 并清空当前 sessionStorage 中的 sb-* 数据，然后触发一次 `supabase.auth.getSession()` 让 AuthContext 自然变为未登录态（无需 reload）。
 
-风险:
-- 替换 `window.localStorage` 必须在 supabase client 模块加载前执行,所以必须在 `main.tsx` 顶部、`import App` 之前
+## 预期效果
 
-文件改动总结:
-- 新增: `src/integrations/supabase/multiSessionPatch.ts`
-- 修改: `src/main.tsx`(顶部增加一行 import + 调用)
-- 不改: 其他任何业务文件
+| 场景 | 之前 | 修复后 |
+|---|---|---|
+| 同浏览器新开标签登录账号 B | A 标签被覆盖为 B | A、B 各自独立 ✓ |
+| 同浏览器复制标签 | 共享 session | 检测到冲突自动隔离 ✓ |
+| 同标签刷新 | 保持登录 | 保持登录 ✓ |
+| 跨设备 | 互不影响 | 互不影响 ✓ |
+| Ctrl+点击链接打开新标签 | 继承同账号 | 新标签变未登录态（符合多账号测试预期）✓ |
 
+## 风险
+
+- 屏蔽 BroadcastChannel 后，同标签的 logout 不会广播到"其他标签"——但本来就是要这个隔离效果。
+- 如果用户期望"在 A 标签 logout 同时 B 标签也 logout"，这个方案会破坏该行为。但根据用户需求"多账号并行登录"，这正是想要的。
