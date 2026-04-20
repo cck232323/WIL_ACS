@@ -1,52 +1,50 @@
 /**
- * Multi-session storage patch for Supabase auth.
+ * Multi-session storage + BroadcastChannel patch for Supabase auth.
  *
- * Replaces window.localStorage's behavior for Supabase auth-token keys
- * (anything matching `sb-*-auth-token`) so that each browser tab has its
- * own isolated session stored in sessionStorage under a per-tab prefix.
+ * Goals:
+ * 1. Each tab/window has its own isolated Supabase session (no cross-tab override).
+ * 2. Block Supabase's internal BroadcastChannel cross-tab auth sync.
+ * 3. Detect duplicated sessionStorage (Ctrl+Click / duplicate tab) and rebuild tabId.
+ * 4. Intercept ALL `sb-*` keys (not only `-auth-token`), covering PKCE verifiers etc.
  *
- * This allows logging into multiple accounts in parallel across tabs
- * without them overwriting each other.
- *
- * MUST be called BEFORE the Supabase client module is imported.
+ * MUST run BEFORE the Supabase client module is imported.
  */
 export function installMultiSessionStorage() {
   if (typeof window === "undefined") return;
-  // Guard against double-install
   if ((window as any).__multiSessionStorageInstalled) return;
   (window as any).__multiSessionStorageInstalled = true;
 
+  const genId = () =>
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
   let tabId = sessionStorage.getItem("__tab_id");
   if (!tabId) {
-    tabId =
-      typeof crypto !== "undefined" && "randomUUID" in crypto
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    tabId = genId();
     sessionStorage.setItem("__tab_id", tabId);
   }
-  const prefix = `tab-${tabId}-`;
+  let prefix = `tab-${tabId}-`;
 
-  const isAuthKey = (k: string) =>
-    typeof k === "string" && k.startsWith("sb-") && k.includes("-auth-token");
+  const isSupabaseKey = (k: string) =>
+    typeof k === "string" && k.startsWith("sb-");
 
   const original = window.localStorage;
 
   const wrapped: Storage = {
     getItem(key: string) {
-      if (isAuthKey(key)) {
-        return sessionStorage.getItem(prefix + key);
-      }
+      if (isSupabaseKey(key)) return sessionStorage.getItem(prefix + key);
       return original.getItem(key);
     },
     setItem(key: string, value: string) {
-      if (isAuthKey(key)) {
+      if (isSupabaseKey(key)) {
         sessionStorage.setItem(prefix + key, value);
         return;
       }
       original.setItem(key, value);
     },
     removeItem(key: string) {
-      if (isAuthKey(key)) {
+      if (isSupabaseKey(key)) {
         sessionStorage.removeItem(prefix + key);
         return;
       }
@@ -69,9 +67,107 @@ export function installMultiSessionStorage() {
       configurable: true,
     });
   } catch (err) {
-    // If we can't redefine localStorage, fail silently — users will fall back
-    // to default single-session behavior.
     // eslint-disable-next-line no-console
     console.warn("[multiSessionPatch] Could not patch localStorage:", err);
   }
+
+  // ---- Patch BroadcastChannel: isolate any Supabase channel per-tab ----
+  try {
+    if (typeof window.BroadcastChannel === "function") {
+      const OriginalBC = window.BroadcastChannel;
+      const PatchedBC = function (name: string) {
+        const isSb =
+          typeof name === "string" &&
+          (name.startsWith("sb-") ||
+            name.includes("supabase") ||
+            name.includes("auth-token"));
+        const finalName = isSb ? `${name}__tab_${tabId}` : name;
+        return new OriginalBC(finalName);
+      } as unknown as typeof BroadcastChannel;
+      PatchedBC.prototype = OriginalBC.prototype;
+      (window as any).BroadcastChannel = PatchedBC;
+    }
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[multiSessionPatch] Could not patch BroadcastChannel:", err);
+  }
+
+  // ---- Detect duplicated tabId (Ctrl+Click / duplicate tab clones sessionStorage) ----
+  try {
+    const claimChannel = new OriginalBCRef("__tab_id_claim");
+    let conflictDetected = false;
+
+    const onMsg = (e: MessageEvent) => {
+      const data = e.data;
+      if (!data || typeof data !== "object") return;
+      // Another tab asks: "is this tabId mine?" — respond if it matches ours
+      if (data.type === "claim" && data.tabId === tabId && data.from !== tabId) {
+        claimChannel.postMessage({ type: "claim_ack", tabId, from: tabId });
+      }
+      // We get an ack for our own tabId from a different sender → conflict
+      if (
+        data.type === "claim_ack" &&
+        data.tabId === tabId &&
+        data.from !== tabId
+      ) {
+        conflictDetected = true;
+      }
+    };
+    claimChannel.addEventListener("message", onMsg);
+
+    // Announce ourselves
+    claimChannel.postMessage({ type: "claim", tabId, from: tabId });
+
+    setTimeout(() => {
+      if (!conflictDetected) return;
+      // Clear sb-* entries written under the old (shared) prefix in sessionStorage
+      const oldPrefix = prefix;
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        if (k && k.startsWith(oldPrefix) && k.slice(oldPrefix.length).startsWith("sb-")) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => sessionStorage.removeItem(k));
+
+      // Rebuild tabId for this tab
+      const newId = genId();
+      sessionStorage.setItem("__tab_id", newId);
+      tabId = newId;
+      prefix = `tab-${newId}-`;
+      // eslint-disable-next-line no-console
+      console.info(
+        "[multiSessionPatch] Detected duplicated tab — rebuilt tabId, this tab is now signed out."
+      );
+      // Force the app to pick up the now-empty session
+      try {
+        window.dispatchEvent(new Event("storage"));
+      } catch {
+        /* noop */
+      }
+    }, 200);
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn("[multiSessionPatch] Tab conflict detection unavailable:", err);
+  }
 }
+
+// Hold a reference to the ORIGINAL BroadcastChannel for our internal claim channel,
+// so our handshake doesn't get name-mangled by the patched version above.
+const OriginalBCRef: typeof BroadcastChannel =
+  typeof window !== "undefined" && typeof window.BroadcastChannel === "function"
+    ? window.BroadcastChannel
+    : (class {
+        constructor() {}
+        postMessage() {}
+        close() {}
+        addEventListener() {}
+        removeEventListener() {}
+        onmessage: any = null;
+        onmessageerror: any = null;
+        name = "";
+        dispatchEvent() {
+          return false;
+        }
+      } as any);
