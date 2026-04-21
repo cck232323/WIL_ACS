@@ -4,6 +4,24 @@ import { NotFoundError, ForbiddenError, ValidationError, handleSupabaseError } f
 import { createActivitySchema, updateActivitySchema, activityFilterSchema } from "@/lib/validations/schemas";
 
 export class ActivityService {
+  private static async geocodeLocation(location: string): Promise<{ lat: number; lon: number } | null> {
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(location)}&format=json&limit=1`;
+      const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) return null;
+      const json = await res.json();
+      if (Array.isArray(json) && json.length > 0) {
+        const lat = parseFloat(json[0].lat);
+        const lon = parseFloat(json[0].lon);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) return { lat, lon };
+      }
+      return null;
+    } catch (e) {
+      console.warn('Geocoding failed:', e);
+      return null;
+    }
+  }
+
   static async createActivity(data: CreateActivityDTO, userId: string): Promise<Activity> {
     const validatedData = createActivitySchema.parse(data);
     
@@ -14,6 +32,16 @@ export class ActivityService {
     const activityDate = new Date(validatedData.activity_date);
     if (activityDate <= new Date()) {
       throw new ValidationError("Activity date must be in the future");
+    }
+
+    let latitude = validatedData.latitude ?? null;
+    let longitude = validatedData.longitude ?? null;
+    if ((latitude === null || longitude === null) && validatedData.location) {
+      const geo = await this.geocodeLocation(validatedData.location);
+      if (geo) {
+        latitude = geo.lat;
+        longitude = geo.lon;
+      }
     }
 
     try {
@@ -30,6 +58,8 @@ export class ActivityService {
           merchant_id: validatedData.merchant_id || null,
           price_cents: validatedData.price_cents ?? 0,
           currency: validatedData.currency || 'AUD',
+          latitude,
+          longitude,
           review_status: 'pending',
         })
         .select('*')
