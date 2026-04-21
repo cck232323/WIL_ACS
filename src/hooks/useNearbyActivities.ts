@@ -68,27 +68,18 @@ export const useNearbyActivities = (maxDistance: number = 10) => {
       const activities = await ActivityService.getActivities();
 
       const activitiesWithDistance: NearbyActivity[] = activities
-        .map(activity => {
-          if (activity.latitude && activity.longitude) {
-            const distance = calculateDistance(
-              userLocation.lat,
-              userLocation.lng,
-              activity.latitude,
-              activity.longitude
-            );
-            return { ...activity, distance } as NearbyActivity;
-          }
-          return activity as NearbyActivity;
-        })
-        .filter(activity => {
-          const dist = (activity as NearbyActivity).distance;
-          return !dist || dist <= maxDistance;
-        })
-        .sort((a, b) => {
-          const distA = (a as NearbyActivity).distance || Infinity;
-          const distB = (b as NearbyActivity).distance || Infinity;
-          return distA - distB;
-        });
+        .filter(a => typeof a.latitude === 'number' && typeof a.longitude === 'number')
+        .map(a => ({
+          ...a,
+          distance: calculateDistance(
+            userLocation.lat,
+            userLocation.lng,
+            a.latitude as number,
+            a.longitude as number
+          ),
+        }) as NearbyActivity)
+        .filter(a => typeof a.distance === 'number' && a.distance <= maxDistance)
+        .sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity));
 
       setNearbyActivities(activitiesWithDistance);
     } catch (err) {
