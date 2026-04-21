@@ -30,22 +30,22 @@ const AuthModal = ({ children, onSuccess, redirectPath }: { children: React.Reac
         
         // 提供更友好的错误信息
         if (error.message.includes('Invalid login credentials')) {
-          errorMessage = "邮箱或密码不正确，请检查后重试";
+          errorMessage = "Your email address or password is incorrect. Please check and try again.";
         } else if (error.message.includes('Email not confirmed')) {
-          errorMessage = "请先确认您的邮箱地址";
+          errorMessage = "Please confirm your email address first.";
         } else if (error.message.includes('Too many requests')) {
-          errorMessage = "登录请求过于频繁，请稍后再试";
+          errorMessage = "Too many login requests, please try again later.";
         }
         
         toast({
-          title: "登录失败",
+          title: "Login failed",
           description: errorMessage,
           variant: "destructive",
         });
       } else {
         toast({
-          title: "登录成功",
-          description: "欢迎回来！",
+          title: "Login sucess",
+          description: "Welcome back！",
         });
         setIsOpen(false);
         if (onSuccess) {
