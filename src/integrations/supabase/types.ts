@@ -766,12 +766,82 @@ export type Database = {
       }
     }
     Functions: {
+      create_activity_order: {
+        Args: { activity_id_param: string }
+        Returns: {
+          activity_id: string
+          amount_cents: number
+          created_at: string
+          currency: string
+          id: string
+          merchant_id: string | null
+          paid_at: string | null
+          payment_provider: string | null
+          payment_reference: string | null
+          refunded_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_refund: {
+        Args: {
+          amount_cents_param: number
+          order_id_param: string
+          reason_param: string
+        }
+        Returns: {
+          amount_cents: number
+          created_at: string
+          id: string
+          order_id: string
+          processed_at: string | null
+          reason: string | null
+          status: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "refunds"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      mark_order_paid: {
+        Args: { order_id_param: string }
+        Returns: {
+          activity_id: string
+          amount_cents: number
+          created_at: string
+          currency: string
+          id: string
+          merchant_id: string | null
+          paid_at: string | null
+          payment_provider: string | null
+          payment_reference: string | null
+          refunded_at: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
     }
     Enums: {
