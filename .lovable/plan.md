@@ -2,56 +2,56 @@
 
 ## 问题诊断
 
-付费 Campaign 注册时报错 `Could not find the function public.create_activity_order(activity_id_param) in the schema cache`。
+用户在 Vercel 部署版（`wil-acs.vercel.app`）付费 Campaign 流程中：
+1. 点击 **Pay & Register** → 跳转 Stripe Checkout
+2. 在 Stripe 页面点浏览器 **Back** 按钮 → 返回 `/activities/374ddc94-...` → **404: NOT_FOUND**
 
-**根因**: 云端 Supabase 数据库里**不存在**这三个 RPC 函数：
-- `public.create_activity_order(uuid)`
-- `public.mark_order_paid(uuid)`  
-- `public.create_refund(uuid, int, text)`
+### 根本原因
 
-虽然 `supabase/migrations/20260201000000_merchant_commerce.sql` 里写了它们的定义,但该 migration 在云端从未被应用（migrations 文件夹按项目规则是只读的）。`orders` 表本身存在,但触发"创建订单"的 RPC 函数缺失,所以前端调用 `supabase.rpc('create_activity_order')` 直接 404。
+这**不是** Supabase / Stripe 的问题，是 **Vercel 的 SPA fallback 配置缺失**。
 
-`OrderService.markOrderPaid` 和 `createRefund` 同样会失败,只是当前流程还没走到。
+- 项目用 React Router（`BrowserRouter`），所有路由都由前端 JS 处理。
+- 浏览器 Back 让 Vercel 直接收到对 `/activities/:id` 的 GET 请求，Vercel 在文件系统找不到 `activities/374ddc94-...html`，于是返回它自己的 **404: NOT_FOUND** 页（截图里那张白色卡片就是 Vercel 默认 404，不是我们应用的 NotFound 页）。
+- Lovable 自家的 `.lovable.app` 域名有内置 SPA fallback，所以同样操作在 `waggle-meet.lovable.app` 不会 404 —— 只有 Vercel 部署版会复现。
+- 项目仓库里目前**没有** `vercel.json`,所以 Vercel 没有任何 rewrites 规则把未知路径回退到 `index.html`。
+
+> 注：Stripe `success_url` / `cancel_url` 一般指向 `/payment-success` 等路由，同样会受这个问题影响 —— 哪怕用户付完款，从 Stripe 跳回时也可能 404。所以这一修同时解决了多个潜在 404。
 
 ## 解决方案
 
-通过新建一个数据库 migration,补齐这三个 RPC 函数,使付费 Campaign 注册→创建订单→Stripe 跳转→标记已付→（必要时退款）整个链路打通。
+在仓库根目录新增一个 `vercel.json`,配置 SPA rewrite：所有未匹配静态资源的请求都 fallback 到 `/index.html`,交给 React Router 处理。
 
-## 实施步骤
+### 文件改动
 
-**1. 新建 migration**:补齐三个函数
+**新建 `vercel.json`**:
 
-- `create_activity_order(activity_id_param uuid) returns public.orders`
-  - 校验登录、活动存在、`price_cents > 0`、必须挂在 merchant 下
-  - `INSERT INTO orders (...) ON CONFLICT (user_id, activity_id) DO UPDATE SET updated_at = now() RETURNING *`
-  - 兼容现有 unique 约束,重复点击复用 pending 订单
-  - `SECURITY DEFINER`、`SET search_path = public`
+```json
+{
+  "rewrites": [
+    { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
+  ]
+}
+```
 
-- `mark_order_paid(order_id_param uuid) returns public.orders`
-  - 仅本人 + status='pending' 才能改为 'paid'、写 `paid_at`
-  - 用于 Stripe 回调成功后由 `confirm-checkout` edge function 调用
+说明：
+- `(?!.*\.)` 排除所有带文件扩展名的路径(如 `/assets/foo.js`、`/favicon.ico`、`/sw.js`),避免静态资源被误改写。
+- 其余所有路径(`/activities/xxx`、`/payment-success`、`/groups/xxx` …) 全部回退到 `index.html`,React Router 接管。
+- 不影响 `/api/*`(本项目无),也不影响 Lovable 自家域名(那边有内置 fallback,`vercel.json` 只在 Vercel 上生效)。
 
-- `create_refund(order_id_param uuid, amount_cents_param int, reason_param text) returns public.refunds`
-  - 校验调用者是该 merchant 的 owner/admin
-  - 写 refund + 把 order 改为 'refunded'
+### 不改的内容
 
-**2. 验证现有 RLS 与字段**
-- `orders` 表已有 RLS（用户/商家可查、用户可建）— SECURITY DEFINER 函数会以函数所有者身份绕过 RLS,无需额外策略
-- `refunds` 表当前缺少 INSERT 策略,但 SECURITY DEFINER 的 INSERT 不受 RLS 限制 ✓
-
-**3. 不改的内容**
-- 不改 `OrderService.ts`（前端调用签名已正确）
-- 不改 `ActivityRegistration.tsx`
-- 不动 `client.ts` / `types.ts`
-- 不改 edge functions（`create-checkout`/`confirm-checkout` 现有逻辑保留）
+- 不改任何 React 代码 —— `NotFound.tsx`、`App.tsx` 路由表已经正确,只是请求根本没机会到 React。
+- 不改 Supabase / 边缘函数 —— 与本问题无关。
+- 不改 `cancel_url` / `success_url` —— 修复 fallback 后这些路径自动可用。
 
 ## 验收
 
-- 在 `/activities/.../register` 选择付费活动 → 点击「Pay & Register」→ 不再出现 schema cache 错误
-- 跳转到 Stripe Checkout 页
-- 支付成功回调后 order 状态变 paid,registration 创建成功
+1. 部署后再次走付费流程 → 跳到 Stripe → 点 Back
+2. 应正确回到 Activity Detail 页面(React Router 渲染),不再出现 Vercel 404
+3. 直接在地址栏输入 `https://wil-acs.vercel.app/activities/任意id` 也应能正常加载
+4. 静态资源(`/assets/*.js`、`/favicon.ico`、`/sw.js`)仍按原样 200 返回,未被改写
 
 ## 风险
 
-- 若该 Campaign 没有挂 `merchant_id`,函数会抛 `Paid activities must belong to a merchant` —— 这是预期校验。如果用户的测试 campaign 没绑定商家会暴露另一个数据问题（需要后续在「创建付费活动」流程里强制选商家）。本次先按设计抛清晰错误。
+- 极低。该 rewrite 是 Vercel 部署 React SPA 的官方推荐写法,与现有路由完全兼容。
 
